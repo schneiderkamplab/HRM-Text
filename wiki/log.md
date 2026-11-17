@@ -3291,3 +3291,5 @@ target. DFM8 stays gated on a verified DFM7 and is not enabled. See
 - 2026-11-17: Reviewed and packaged source for main and a second B200 node; see [node deployment](pages/model-architecture/node2-deployment.md) for test evidence, external prerequisites and the push boundary.
 
 - 2026-11-17: Verified pushed node2 checkout; found existing DFM11 and matching tokenizer, started bounded full-content verification and only required checkpoint transfers; remote SSH interruption recorded in node deployment runbook.
+
+- 2026-11-17: Reconnected node2 on2740; respected3GB cgroup limit, repaired41 runtime packages and resumed serialized artifact preparation. CPU import qualification remains pending after filesystem timeout.

@@ -2,7 +2,7 @@
   "node_id": "node2",
   "ssh": {
     "host": "ssh.cloud.sdu.dk",
-    "port": 2426,
+    "port": 2740,
     "user": "ucloud",
     "ed25519_fingerprint": "SHA256:XbZvj6OCPyJRByMzQYuRazuqGYzQQvMGI3WVSPam2tw"
   },
@@ -25,5 +25,10 @@
     "transformer48-dfm11-causal-targetonly-epoch1",
     "B-dfm11-mixedlm-lrauto-bpwarmup-targetonly-epoch1",
     "transformer48-dfm11-mixedlm-targetonly-epoch1"
-  ]
+  ],
+  "cpu_preparation": {
+    "memory_limit_bytes": 2999996416,
+    "max_concurrent_heavy_operations": 1,
+    "gpu_model_loading": false
+  }
 }

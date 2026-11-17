@@ -121,3 +121,32 @@ SSH dropped during checkpoint transfer and a new connection to port2426 timed
 out. Destination worker state is unknown; recheck hostname/boot identity, existing
 hash/transfer processes and receipts before resuming. Do not start duplicate
 workers merely because SSH timed out. No training ownership or launch changed.
+
+## Reconnection and CPU memory limit — 2026-11-17
+
+User supplied port2740, presenting the same approved ED25519 key. New allocation
+`j-12465631-job-0`, boot ID `d97f42c2-280e-43e9-b167-7bed9a444cde`, has cgroup
+memory.max2999996416 bytes (~2.79GiB); host-wide `free` is not the allocation
+limit. Prior worker processes are gone. Three completed remote epoch0 index
+hashes survive; the source token hash continues independently.
+
+Prepare only one heavy operation at a time. Installed41 missing runtime package
+pins into the isolated hrm-node2 overlay, with single download/install/build
+concurrency and a2GiB virtual-memory ceiling. The unavailable nvidia-nsys-cli
+2026.5.1.161 profiler is excluded explicitly; it is not a training dependency.
+No model weights or checkpoint tensors were loaded on this CPU allocation.
+
+A guarded torch/Transformers import timed out after180s in filesystem I/O wait,
+with observed RSS~508MiB and no cgroup OOM events. The test process exited;
+environment qualification remains pending, not passed. File cache accounts for
+most observed cgroup usage and is distinct from process RSS. Do not launch
+full-size tests until the GPU allocation has sufficient host memory.
+
+`scripts/continue_node2_transfers.py` resumes only manifest-selected checkpoint
+files, then the CUDA runtime bundle, verifies their hashes, and resumes the
+remote DFM11 checksum worker. Remote work is serialized and uses small buffers;
+transfers are capped32MiB/s. An exclusive source-side lock and remote live-worker
+check prevent duplicate transfers/hash workers. Receipts/logs remain under
+`logs/deployment/node2-20261117/`; failed stages remain explicit. No training
+starts automatically after this transfer pipeline, and source queue ownership
+has not changed. The node profile now records port2740 and the CPU memory limit.
