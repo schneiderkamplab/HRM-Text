@@ -85,3 +85,39 @@ root without relying on editable installs; its subprocess regression passes.
 Push dry-runs reached GitHub authentication but this shell has no credentials.
 The user must push dfm-evals main first, then parent main. No force push is
 required. Tokenizer assets remain intentionally untracked in data_io.
+
+## Remote preparation after user push — 2026-11-17
+
+Verified origin main598c5d1 and dfm-evals main ef46ff1; the CPU node pulled the
+parent revision and updated submodules. Rendered all15 recipe snapshots with
+launch disabled. Existing DFM11 tokens.npy is894383372988 bytes and its four
+epoch0 indices each1884165816 bytes, matching source sizes. Historical receipt
+`logs/dfm11_transfer/complete.json` records the prior rsync and shape validation.
+Tokenizer and template SHA256 match source exactly. Metadata differs in local
+paths, not training-length/vocabulary settings. Do not retransmit the corpus.
+
+Full SHA256 verification is running independently on both nodes using
+`scripts/hash_deployment_files.py`, one low-priority64MiB/s reader per node.
+Receipts live under `logs/deployment/node2-20261117/dfm11-*-hashes/`. Completed
+files are resumable only with unchanged stat signatures; interrupted files are
+rehashable. This is full content verification, not a sampled fingerprint. The
+full token file takes several hours. At least the first two index hashes matched
+before the connection loss; do not claim full dataset equality yet.
+
+Only26 required B continuation checkpoint/config files (22.52GB) were selected
+for transfer: causal/target-only100K and causal/all-token LR-auto150K. A separate
+375MB CUDA suspension runtime bundle contains the qualified NCCL shim/library,
+CUDA runtime, Redis/SSL libraries and checkpoint executable, with SHA256 manifest.
+Transfers use bounded rates and resumable partial files, without deletion mirroring.
+
+Remote hrm has matching major PyTorch2.11/FA4/vLLM/Transformers versions but42
+source package entries are missing from its inventory. Created an isolated
+hrm-node2 venv inheriting the base packages read-only, plus torchrun wrapper.
+Editable scheduler installation first failed on incomplete cached pathspec; a
+no-cache/copy-mode retry was started. Package pins and logs are retained locally.
+Environment completion and import validation remain pending.
+
+SSH dropped during checkpoint transfer and a new connection to port2426 timed
+out. Destination worker state is unknown; recheck hostname/boot identity, existing
+hash/transfer processes and receipts before resuming. Do not start duplicate
+workers merely because SSH timed out. No training ownership or launch changed.

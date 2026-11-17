@@ -3289,3 +3289,5 @@ target. DFM8 stays gated on a verified DFM7 and is not enabled. See
 - 2026-11-17: Started isolated additional-node preparation; inventory and approved SSH pin recorded in the node2 deployment runbook.
 
 - 2026-11-17: Reviewed and packaged source for main and a second B200 node; see [node deployment](pages/model-architecture/node2-deployment.md) for test evidence, external prerequisites and the push boundary.
+
+- 2026-11-17: Verified pushed node2 checkout; found existing DFM11 and matching tokenizer, started bounded full-content verification and only required checkpoint transfers; remote SSH interruption recorded in node deployment runbook.
