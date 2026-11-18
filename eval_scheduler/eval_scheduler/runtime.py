@@ -15,7 +15,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from threading import Lock, local
+from threading import Lock, local, get_ident
 from typing import Callable, Iterable
 from urllib.request import urlopen
 
@@ -53,6 +53,15 @@ def client_cpu_lease(budget, lease):
 
 def prepare_client_command(argv, env):
     from .environments import without_project_sync
+    env = os.environ.copy() if env is None else dict(env)
+    # Isolate temporary-directory metadata traffic from the container-wide /tmp.
+    # Keep explicit operator overrides, including scheduler launch-time TMPDIR.
+    scratch_root = env.get("EVAL_SCHEDULER_TMP_ROOT")
+    if scratch_root or not env.get("TMPDIR"):
+        base = Path(scratch_root) if scratch_root else Path('/var/tmp') / f'hrm-eval-{os.getuid()}'
+        scratch = base / str(os.getpid()) / str(get_ident())
+        scratch.mkdir(parents=True, exist_ok=True, mode=0o700)
+        env["TMPDIR"] = str(scratch)
     argv = without_project_sync(argv)
     allocation = getattr(_client_cpu, "allocation", None)
     if allocation is None:
@@ -1373,8 +1382,11 @@ def start_native_proxy(
     try:
         wait_for_server(f"http://{job.metadata['host']}:{port}/health",
                         expected_model=model_name, timeout=120, process=proc)
-    except Exception:
-        terminate(proc)
+    except Exception as error:
+        try:
+            terminate(proc)
+        except subprocess.TimeoutExpired as cleanup_error:
+            error.add_note(f"Proxy cleanup also timed out: {cleanup_error}")
         raise
     return proc, base_url, log_path
 

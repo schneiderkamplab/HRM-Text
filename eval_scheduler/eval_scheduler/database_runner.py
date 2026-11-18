@@ -196,6 +196,15 @@ class DatabaseRunner:
     def _dispatch_batch(self, ready, executor, futures):
         """Reserve local resources, then perform one token-fenced DB claim."""
         reserved, claims, submitted = [], {}, set()
+        def publication_key(job):
+            md = job.metadata
+            if md.get('log_wandb') and md.get('wandb_run_id'):
+                return (md.get('wandb_project'), md['wandb_run_id'])
+            return None
+        # Writers serialize on an interprocess run lock. Do not allocate CPU
+        # leases to a queue of processes that can only wait for that same lock.
+        publishers = {publication_key(claim.job) for claim, _, kind in futures.values()
+                      if kind == 'cpu'} - {None}
         counts = {kind: sum(k == kind for _, _, k in futures.values())
                   for kind in ('wait', 'client')}
         try:
@@ -203,6 +212,9 @@ class DatabaseRunner:
                 if self.stopping():
                     break
                 kind = 'wait' if job.action == Action.WAIT_CHECKPOINT else ('client' if job.action in CLIENTS else 'cpu')
+                key = publication_key(job) if kind == 'cpu' else None
+                if key is not None and key in publishers:
+                    continue
                 if kind == 'wait' and counts['wait'] >= self.checkpoint_wait_slots:
                     continue
                 if kind == 'client' and counts['client'] >= self.max_clients:
@@ -214,6 +226,8 @@ class DatabaseRunner:
                 if kind != 'wait' and lease is None:
                     continue
                 reserved.append((job, lease, kind))
+                if key is not None:
+                    publishers.add(key)
                 if kind in counts:
                     counts[kind] += 1
             if reserved and not self.stopping():

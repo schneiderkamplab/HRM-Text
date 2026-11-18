@@ -453,3 +453,35 @@ def test_cpu_publication_dispatches_while_training_is_active(tmp_path):
     ], execute)
     assert runner.run() == 'done'
     assert all(j.status == JobStatus.DONE for j in store.load_jobs())
+
+
+def test_same_run_publishers_do_not_starve_gpu_clients(tmp_path):
+    inference_started = threading.Event()
+    writer_lock = threading.Lock()
+    active = 0
+    peak = 0
+
+    def execute(j, *args):
+        nonlocal active, peak
+        if j.job_id == 'inference':
+            inference_started.set()
+            return 0
+        with writer_lock:
+            active += 1
+            peak = max(peak, active)
+        try:
+            assert inference_started.wait(2), 'Publication leases starved inference'
+            time.sleep(.01)
+        finally:
+            with writer_lock:
+                active -= 1
+        return 0
+
+    jobs = [job(f'publish-{i}', metadata={
+        'log_wandb': True, 'wandb_project': 'test', 'wandb_run_id': 'same-run'})
+        for i in range(8)]
+    jobs.append(job('inference', Action.EVAL_DFM))
+    runner, store, _ = setup(tmp_path, jobs, execute)
+    assert runner.run() == 'done'
+    assert peak == 1
+    assert all(j.status == JobStatus.DONE for j in store.load_jobs())

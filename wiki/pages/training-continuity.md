@@ -4,7 +4,7 @@ title: Training Continuity Across Evaluations
 description: Evaluation and administrative failures must not strand the next training segment.
 status: stable
 confidence: high
-last_updated: 2026-11-10
+last_updated: 2026-11-18
 tags: [training, scheduler, operations, recovery]
 ---
 # Training Continuity Across Evaluations
@@ -507,3 +507,43 @@ rows in the combined DB to depend on every inference row in their own block,
 in terminal mode, and made both builders enforce that invariant. Teardown
 must never preempt still-runnable inference from another suite in the block.
 Ready training continues to take priority once all GPU work is terminal.
+
+## Temporary-directory and publication admission recovery (2026-11-18)
+
+Sandwich200K inference stalled when container-wide `/tmp` metadata operations
+blocked. Even a tiny mkdir/write/unlink probe hung there; `/var/tmp` and
+`/dev/shm` completed immediately. Proxy readiness failures were masked by a
+second timeout while terminating blocked processes. Replacing only the eval
+process tree released the stall; all old processes exited and `/tmp` responded
+again. The trainer's29 launcher/supervisor/rank/data-worker processes were
+preserved in CUDA-offloaded state. Completed eval receipts were retained.
+
+Set runner `TMPDIR` to an existing directory under `/var/tmp`. Set
+`EVAL_SCHEDULER_TMP_ROOT` to a client scratch root; runtime allocates separate
+PID/thread directories beneath it. Without explicit settings, clients default
+to `/var/tmp/hrm-eval-<uid>/<pid>/<thread>`. Explicit TMPDIR remains respected
+unless the dedicated client root is supplied. This avoids global `/tmp`
+metadata contention. Preserve the original readiness exception if cleanup
+also times out. An initial patch mishandled `env=None` in CPU merge callers;
+this was corrected and those failed merges requeued, not marked successful.
+
+A second bottleneck was119 CPU publishers waiting for one W&B run lock,
+leaving only five inference clients able to acquire CPU leases. Database
+admission now serializes CPU jobs declaring `log_wandb` by project/run before
+claiming or allocating cores; the existing cross-process writer lock remains.
+GPU clients and different runs can continue concurrently. Targeted proxy,
+CPU-budget, tokenizer-path and database-runner suites:70 passed, including
+missing-env propagation and a publisher-starvation regression.
+
+Recovery receipts/backups: `logs/scheduler/dfm11_architecture_comparison_20261110/tmp-recovery-20261118/`.
+Current runner output: `runner-publication-recovery-20261118.log`. Source
+Sandwich remains held for its200K evaluations, with250K next. Both source B
+continuations assigned to mimir remain held on this node to prevent duplicates.
+
+User-requested `/tmp` cleanup removed2088 stale generated entries (mostly empty
+W&B directories;75 files,95058bytes). Live process FD/cwd/maps/environment paths,
+locks, sockets, named working files, caches and other users' entries were
+preserved. W&B generated entries required age>24h and absent recorded PIDs;
+generic temporary/torchelastic entries required age>7days and no newer contents.
+Cleanup was sequential and its full manifest is `tmp-cleanup.json` in the
+recovery receipt directory. Do not indiscriminately remove `/tmp` or live locks.

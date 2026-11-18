@@ -75,13 +75,20 @@ If new information contradicts an existing page, do not silently overwrite it. M
 
 - **CRITICAL**: Prepend `PATH="/home/ucloud/miniforge3/envs/hrm/bin:$PATH"` so `torchrun` and `ninja` are on PATH.
 - Always use `--persistent-vllm` for efficiency (reuses vLLM servers across eval shards).
+- Put scheduler scratch under `/var/tmp`, not the shared container `/tmp`.
+  Set `TMPDIR` for the runner and `EVAL_SCHEDULER_TMP_ROOT` for isolated client
+  scratch. CPU W&B publishers must be admitted one per run; lock waiters must
+  not consume the CPU leases needed by GPU clients. See [training continuity](wiki/pages/training-continuity.md).
 - Dedicated generator-only evaluation uses `vllm_gpu_memory_utilization=0.95` and calibrated task batches. Co-located judge tasks retain `0.85` for the generator plus their 16 GiB judge reserve; never allocate 0.95 plus a judge on the same GPU. Reduced utilization for temporary GPU co-tenancy is a one-off override, never a new plan default.
 - **Validate the combined memory budget before dispatch**: generator allocation + judge reserve + other resident allocations must fit actual GPU capacity with headroom. Never apply a utilization override indiscriminately to paired and unpaired jobs. An impossible budget is a configuration error, not transient occupancy; do not repeatedly defer it.
 - **Verify progress after every eval handoff or resource change**: server health alone is insufficient. Check live requests/completed examples, GPU activity and scheduler progress. If runnable work makes no progress for five minutes, investigate immediately; do not wait for the user or keep quoting the old ETA. Preserve explicit user pauses and never restore training onto occupied GPUs. See [stall prevention](wiki/pages/training-continuity.md#evaluation-memory-and-stall-prevention-2026-11-10).
 - Launch detached with `setsid` so the runner survives shell timeouts.
 
 ```bash
+mkdir -p /var/tmp/hrm-eval-$UID
 cd /work/dfm/HRM-Text && \
+TMPDIR=/var/tmp/hrm-eval-$UID \
+EVAL_SCHEDULER_TMP_ROOT=/var/tmp/hrm-eval-$UID/clients \
 PATH="/home/ucloud/miniforge3/envs/hrm/bin:$PATH" \
 setsid /home/ucloud/miniforge3/envs/hrm/bin/python -m eval_scheduler run \
   --plan-dir logs/scheduler/<PLAN_DIR> \
