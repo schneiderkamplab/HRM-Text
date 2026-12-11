@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:dfm_mimir/chat_widgets.dart';
 import 'package:dfm_mimir/markdown_text.dart';
+import 'package:dfm_mimir/web_links.dart';
 
 Widget page(Widget child) => MaterialApp(
   home: Scaffold(
@@ -11,6 +12,21 @@ Widget page(Widget child) => MaterialApp(
 );
 
 void main() {
+  testWidgets('literal user URLs are clickable without interpreting Markdown', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      page(
+        const LiteralLinkText(
+          '**literal** https://www.språkmodellklynge.no/summit/',
+        ),
+      ),
+    );
+    final text = tester.widget<SelectableText>(find.byType(SelectableText));
+    final spans = text.textSpan!.children!.cast<TextSpan>();
+    expect(spans.first.text, '**literal** ');
+    expect(spans[1].recognizer, isNotNull);
+  });
   testWidgets('assistant markdown supports basic blocks on narrow layouts', (
     tester,
   ) async {
@@ -74,6 +90,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('https://example.invalid'), findsOneWidget);
     expect(find.text('Copy link'), findsOneWidget);
+    expect(find.text('Open in browser'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

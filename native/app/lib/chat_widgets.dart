@@ -1,3 +1,5 @@
+import 'web_links.dart';
+
 import 'package:flutter/material.dart';
 
 import 'markdown_text.dart';
@@ -51,7 +53,7 @@ class ChatMessage extends StatelessWidget {
           ),
           const SizedBox(height: 9),
           if (role == 'user')
-            SelectableText(
+            LiteralLinkText(
               content,
               style: const TextStyle(fontSize: 15, height: 1.5),
             )

@@ -381,7 +381,7 @@ class _SettingsViewState extends State<SettingsView> {
       title: 'Privacy',
       children: [
         const SettingsHelp(
-          'Ordinary chat stays on your device. Optional model downloads, web search and confirmed feedback use online services. Search providers may retain queries.',
+          'Ordinary chat stays on your device. Optional model downloads, web search, page reading and confirmed feedback use online services. Search providers and websites may retain requests.',
         ),
         TextButton.icon(
           icon: const Icon(Icons.open_in_new),
@@ -432,7 +432,7 @@ class _SettingsViewState extends State<SettingsView> {
       ],
     ),
     SettingsSection(
-      title: 'Web search',
+      title: 'Web search and page reading',
       children: [SearchSettings(search: s.search, onChanged: s.save)],
     ),
   ];

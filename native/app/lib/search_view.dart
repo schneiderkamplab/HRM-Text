@@ -17,6 +17,9 @@ class SearchSettings extends StatefulWidget {
 
 class _SearchSettingsState extends State<SearchSettings> {
   final keyInput = TextEditingController();
+  late final urlInput = TextEditingController(
+    text: widget.search.searxngEndpoint,
+  );
   bool remember = true, saving = false, loading = true, visible = false;
   String? error;
   @override
@@ -37,6 +40,7 @@ class _SearchSettingsState extends State<SearchSettings> {
   @override
   void dispose() {
     keyInput.dispose();
+    urlInput.dispose();
     super.dispose();
   }
 
@@ -65,9 +69,21 @@ class _SearchSettingsState extends State<SearchSettings> {
       children: [
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
+          title: const Text('Allow web page reading'),
+          subtitle: const Text(
+            'Off by default. Lets Mimir read HTTP/HTTPS pages directly. Requested URLs go to those websites. No search key is required.',
+          ),
+          value: widget.search.pageReadingEnabled,
+          onChanged: (value) {
+            widget.search.setPageReadingEnabled(value);
+            widget.onChanged();
+          },
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
           title: const Text('Allow online search'),
           subtitle: const Text(
-            'Off by default. Allows Mimir to search through the Mimir service and Jina AI. Only search queries are sent, but they may include details from your chat.',
+            'Off by default. Search queries go to your selected provider and its search engines. Queries may include details from your chat.',
           ),
           value: widget.search.enabled,
           onChanged: (v) {
@@ -77,48 +93,107 @@ class _SearchSettingsState extends State<SearchSettings> {
           },
         ),
         if (widget.search.enabled) ...[
-          SettingsValue(
-            'Key status',
-            widget.search.configured
-                ? 'Search key configured'
-                : 'No search key configured',
-          ),
-          TextField(
-            controller: keyInput,
-            obscureText: !visible,
-            obscuringCharacter: '*',
-            autocorrect: false,
-            enableSuggestions: false,
-            enabled: !saving && !loading,
-            decoration: settingsInput('Search key').copyWith(
-              hintText: 'mimir_<hex>',
-              suffixIcon: IconButton(
-                tooltip: visible ? 'Hide search key' : 'Show search key',
-                icon: Icon(visible ? Icons.visibility_off : Icons.visibility),
-                onPressed: saving || loading
-                    ? null
-                    : () => setState(() => visible = !visible),
+          DropdownButtonFormField<SearchProvider>(
+            initialValue: widget.search.provider,
+            decoration: settingsInput('Search provider'),
+            items: const [
+              DropdownMenuItem(
+                value: SearchProvider.mimir,
+                child: Text('Mimir service (mimir_* key)'),
               ),
-            ),
-          ),
-          CheckboxListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Remember key in secure storage'),
-            value: remember,
-            onChanged: saving ? null : (v) => setState(() => remember = v!),
-          ),
-          Wrap(
-            children: [
-              FilledButton.tonal(
-                onPressed: saving || loading ? null : () => save(keyInput.text),
-                child: const Text('Save search key'),
-              ),
-              TextButton(
-                onPressed: saving || loading ? null : () => save(''),
-                child: const Text('Forget search key'),
+              DropdownMenuItem(
+                value: SearchProvider.searxng,
+                child: Text('SearXNG (free, no key)'),
               ),
             ],
+            onChanged: loading
+                ? null
+                : (value) {
+                    if (value == null) return;
+                    widget.search.configureProvider(
+                      value,
+                      widget.search.searxngEndpoint,
+                    );
+                    setState(() {
+                      visible = false;
+                      error = null;
+                    });
+                    widget.onChanged();
+                  },
           ),
+          const SizedBox(height: 12),
+          if (widget.search.provider == SearchProvider.searxng) ...[
+            TextField(
+              controller: urlInput,
+              autocorrect: false,
+              enableSuggestions: false,
+              decoration: settingsInput('SearXNG search URL'),
+            ),
+            const SettingsHelp(
+              'Queries are sent directly to this instance. No Mimir or Jina key is sent. The instance must support JSON results. HTTP sends queries unencrypted; use HTTPS where available.',
+            ),
+            FilledButton.tonal(
+              onPressed: () {
+                try {
+                  widget.search.configureProvider(
+                    SearchProvider.searxng,
+                    urlInput.text,
+                  );
+                  setState(() => error = null);
+                  widget.onChanged();
+                } on FormatException catch (e) {
+                  setState(() => error = e.message);
+                }
+              },
+              child: const Text('Save search URL'),
+            ),
+          ] else ...[
+            const SettingsHelp('Search through the Mimir service and Jina AI.'),
+            SettingsValue(
+              'Key status',
+              widget.search.configured
+                  ? 'Search key configured'
+                  : 'No search key configured',
+            ),
+            TextField(
+              controller: keyInput,
+              obscureText: !visible,
+              obscuringCharacter: '*',
+              autocorrect: false,
+              enableSuggestions: false,
+              enabled: !saving && !loading,
+              decoration: settingsInput('Search key').copyWith(
+                hintText: 'mimir_<hex>',
+                suffixIcon: IconButton(
+                  tooltip: visible ? 'Hide search key' : 'Show search key',
+                  icon: Icon(visible ? Icons.visibility_off : Icons.visibility),
+                  onPressed: saving || loading
+                      ? null
+                      : () => setState(() => visible = !visible),
+                ),
+              ),
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Remember key in secure storage'),
+              value: remember,
+              onChanged: saving ? null : (v) => setState(() => remember = v!),
+            ),
+            Wrap(
+              children: [
+                FilledButton.tonal(
+                  onPressed: saving || loading
+                      ? null
+                      : () => save(keyInput.text),
+                  child: const Text('Save search key'),
+                ),
+                TextButton(
+                  onPressed: saving || loading ? null : () => save(''),
+                  child: const Text('Forget search key'),
+                ),
+              ],
+            ),
+          ],
           if (error != null)
             Text(
               error!,

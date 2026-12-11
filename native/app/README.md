@@ -283,22 +283,59 @@ fenced code blocks. Text remains selectable. User prompts remain literal, and
 stored/shared transcripts retain their original Markdown source.
 
 Rendering is offline. Images become text placeholders rather than fetching
-remote resources or reading local files. Tapping a link shows its address and a
-Copy link action; it does not open a browser or make a network request.
+remote resources or reading local files. Tapping a link shows its address, Copy link, and (for HTTP/HTTPS) Open in browser.
+Opening requires an explicit tap; rendering alone makes no network requests.
+User messages remain literal text, with HTTP/HTTPS URLs clickable.
 
 The former saved 1.0 default upgrades to 1.1 once. Other saved values are
 preserved; explicitly selecting 1.0 afterwards still disables the penalty.
 
 ## Optional web search
 
-Enable **Allow online search** and enter a Mimir search key in settings. The
-model can call `web_search(query)` during a reply, then use the results to answer
-with sources. Search is available through the model during chat. Only queries go to the
-Mimir service and Jina AI; model-generated queries may include chat details.
-At most two searches run per answer, and Stop cancels searching too.
-Search stays off by default. Keys can be remembered in secure storage or used
-only for the current session; no keys are bundled or included in feedback.
-See the [search runbook](../../services/feedback/SEARCH.md) for service setup.
+In **Settings → Online → Search**, enable **Allow online search**, then choose:
+
+- **Mimir service**: supply a `mimir_*` key. Queries go through the Mimir Worker
+  to Jina AI; the provider credential remains server-side.
+- **SearXNG**: no API key is required. Queries go directly to the configured
+  instance. Default: `http://130.225.164.228:8000/search/search`. The app adds
+  `q` and `format=json`; optional URL parameters such as `engines=wikipedia`
+  are preserved. Save a custom HTTP/HTTPS search URL to use another instance.
+
+The model calls the same `web_search(query)` tool with either provider, with at
+most two searches per answer. Stop, disabling search or changing providers
+cancels the request. Search remains off by default. Existing installations retain
+the Mimir provider. Provider and URL are saved locally; Mimir keys remain in
+secure storage/session memory and are never sent to SearXNG or feedback.
+
+Queries may include chat details. HTTP sends them unencrypted; prefer HTTPS when
+available. Apple ATS and Android cleartext access permit user-selected HTTP
+instances; built-in feedback/model download/service URLs remain HTTPS. Search
+uses the existing Apple URLSession transport (no new TLS implementation).
+Responses are bounded to 1 MiB for SearXNG, with at most five normalized results.
+Instances must enable JSON output; HTTP errors, redirects and malformed results
+fail without silently switching providers. No manual search UI is added.
+
+Offline verification: `flutter test` and `flutter analyze`. Explicit live
+platform smoke: `flutter test integration_test/search_provider_test.dart -d macos`
+(or an iOS simulator device ID). It sends only a fixed public test query.
+See the [search runbook](../../services/feedback/SEARCH.md) for Mimir service setup.
+
+### Reading provided URLs
+
+Enable **Settings → Online → Allow web page reading** to give the model
+`read_url(url)`. This independent setting defaults to off, is saved locally,
+and needs neither online search nor a search key. It fetches HTML/plain text directly from the destination,
+including internationalized domains such as `språkmodellklynge.no`, then uses
+readable page text in its reply. The UI shows “reading a page” during retrieval.
+Search and page reading share the existing two-request-per-answer limit.
+
+No scripts, images or other subresources are fetched, and no search credentials
+or browser cookies are sent. Up to three explicit redirects are allowed, with
+HTTP(S)/credential validation at every hop and no HTTPS→HTTP downgrade. Responses
+are capped at 1 MiB and 10,000 extracted text characters; truncation is disclosed
+to the model. PDF files, authenticated sites and JavaScript-only pages are not
+supported. Stop or disabling page reading cancels page requests. Page text
+is untrusted reference material and chat-template delimiters are escaped.
 
 ## iOS TestFlight
 
