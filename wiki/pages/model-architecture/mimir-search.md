@@ -225,3 +225,17 @@ being prepared with unchanged v1.5 Q4_K_M weights. Page reading stays model-driv
 the user intends to train tool use, not add automatic URL retrieval. Privacy text
 now covers direct SearXNG and website requests and the default HTTP transport.
 Publication and Apple submission are not yet verified.
+
+
+### 0.1.6 packaging progress
+
+87 Flutter tests and analysis pass. Signed iOS and macOS 0.1.6 (15) archives
+passed the OS-TLS, model, entitlement, symbol and credential-marker audits.
+iOS upload succeeded; macOS upload and desktop packages remain in progress.
+Privacy page deployment succeeded. Windows CI needed `unzip` installed before
+flutter-action (runner no longer supplied it). Android Vulkan compilation required
+linking ggml-vulkan to the SPIRV-Headers CMake interface target in the app runtime,
+because its headers no longer share the Vulkan SDK include root. No hardware
+qualification follows from compilation. Full OKF validation after pulling main
+found an existing oversized request-shared-eval-scheduler concept; unrelated to
+the app changes. App Store Connect is signed out, so review submission is pending.
