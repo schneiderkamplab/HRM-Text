@@ -296,15 +296,15 @@ In **Settings → Online → Search**, enable **Allow online search**, then choo
 
 - **Mimir service**: supply a `mimir_*` key. Queries go through the Mimir Worker
   to Jina AI; the provider credential remains server-side.
-- **SearXNG**: no API key is required. Queries go directly to the configured
+- **SearXNG (default)**: no API key is required. Queries go directly to the configured
   instance. Default: `http://130.225.164.228:8000/search/search`. The app adds
   `q` and `format=json`; optional URL parameters such as `engines=wikipedia`
   are preserved. Save a custom HTTP/HTTPS search URL to use another instance.
 
 The model calls the same `web_search(query)` tool with either provider, with at
 most two searches per answer. Stop, disabling search or changing providers
-cancels the request. Search remains off by default. Existing installations retain
-the Mimir provider. Provider and URL are saved locally; Mimir keys remain in
+cancels the request. Search remains off by default. Explicit saved provider choices are preserved; settings without a provider use
+SearXNG. Provider and URL are saved locally; Mimir keys remain in
 secure storage/session memory and are never sent to SearXNG or feedback.
 
 Queries may include chat details. HTTP sends them unencrypted; prefer HTTPS when
