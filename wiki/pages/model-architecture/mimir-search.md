@@ -4,7 +4,7 @@ title: Optional Mimir web search
 description: Opt-in app search through a Cloudflare Worker with private D1 mapping to Jina credentials.
 tags: [mimir, search, cloudflare, privacy]
 status: draft
-last_updated: 2026-12-11
+last_updated: 2026-12-12
 confidence: high
 ---
 # Optional Mimir search — unreleased 0.1.4
@@ -239,3 +239,18 @@ because its headers no longer share the Vulkan SDK include root. No hardware
 qualification follows from compilation. Full OKF validation after pulling main
 found an existing oversized request-shared-eval-scheduler concept; unrelated to
 the app changes. App Store Connect is signed out, so review submission is pending.
+
+### 2026-12-12 — 0.1.6 distribution
+
+Supersedes the packaging and sign-in status above. [GitHub release](https://github.com/schneiderkamplab/HRM-Text/releases/tag/dfm-mimir-v0.1.6)
+published with four packages and four verified SHA-256 sidecars. CI run
+48801463312 produced the Linux and Windows CPU bundles. All manifest hashes
+matched. Windows reported a dirty checkout during packaging. Normalize CRLF
+in Windows checksum files before checking with macOS shasum.
+
+SDU iOS and macOS 0.1.5 are Ready for Distribution after manual release of
+Mac build 14. Both 0.1.6 builds (15) uploaded and show Ready to Submit in
+TestFlight following OS-only encryption answers. Creating either store version
+requires the SDU Account Holder to accept the updated Apple Developer Program
+License Agreement. No 0.1.6 App Review submission yet. Apple also displayed
+mainland China security assessment and AIGC filing notices for January 31, 2027.
