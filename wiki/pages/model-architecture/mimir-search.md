@@ -4,7 +4,7 @@ title: Optional Mimir web search
 description: Opt-in app search through a Cloudflare Worker with private D1 mapping to Jina credentials.
 tags: [mimir, search, cloudflare, privacy]
 status: draft
-last_updated: 2026-12-12
+last_updated: 2026-12-14
 confidence: high
 ---
 # Optional Mimir search — unreleased 0.1.4
@@ -254,3 +254,10 @@ TestFlight following OS-only encryption answers. Creating either store version
 requires the SDU Account Holder to accept the updated Apple Developer Program
 License Agreement. No 0.1.6 App Review submission yet. Apple also displayed
 mainland China security assessment and AIGC filing notices for January 31, 2027.
+
+### 2026-12-14 — Apple review submissions
+
+Supersedes the December 12 agreement blocker. SDU submitted DFM Mimir
+0.1.6 build 15 for [iOS](https://appstoreconnect.apple.com/apps/6818524811/distribution/reviewsubmissions/details/c2f2a706-5008-4697-9e9d-1c7d7143eeb9)
+and [macOS](https://appstoreconnect.apple.com/apps/6818524811/distribution/reviewsubmissions/details/6a1225af-79b2-4652-aba1-824d89f9b0f4).
+Both showed Waiting for Review with automatic release after approval.

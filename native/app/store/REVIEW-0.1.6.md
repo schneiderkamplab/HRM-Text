@@ -19,4 +19,4 @@ What's New: Optional key-free SearXNG search, configurable search provider and U
 independently controlled web page reading, and clickable links in chat. Online
 features remain off by default. Existing provider choices are preserved.
 
-Submission state: Both builds are Ready to Submit in TestFlight. As of 12 December 2026, Apple requires the SDU Account Holder to accept the updated Apple Developer Program License Agreement before creating either App Store version.
+On 14 December 2026, Apple confirmed both submissions for build 15. Both showed Waiting for Review with automatic release after approval. The macOS review notes included the loopback test command from build 14.
