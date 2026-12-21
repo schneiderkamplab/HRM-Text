@@ -71,6 +71,7 @@ class DataConfig(pydantic.BaseModel):
     path: str
     validation_path: Optional[str] = None
     target_only: bool = True  # Only supervise Answer.
+    preserve_epoch_tail: bool = False
     homogeneous_categories: bool = False
     routing_categories: bool = False
 
@@ -84,6 +85,8 @@ class PretrainConfig(pydantic.BaseModel):
     global_batch_size: int
     epochs: int
     gradient_accumulation_steps: int = pydantic.Field(default=1, ge=1)
+    prelude_packing_world_size: Optional[int] = pydantic.Field(default=None, ge=1)
+    prelude_allow_topology_migration: bool = False
     gradient_clip_norm: Optional[float] = pydantic.Field(default=None, gt=0)
     gradient_skip_norm: Optional[float] = pydantic.Field(default=None, gt=0)
     gradient_skip_max_consecutive: int = pydantic.Field(default=3, ge=1)
@@ -91,6 +94,7 @@ class PretrainConfig(pydantic.BaseModel):
 
     lr: float
     lr_auto: bool = True
+    lr_auto_scaling: Literal["inverse", "sqrt"] = "inverse"
     lr_piecewise_points: Optional[list[tuple[int, float]]] = None
     lr_rewarm_steps: int = pydantic.Field(default=0, ge=0)
     lr_rewarm_stages: int = pydantic.Field(default=1, ge=1)
@@ -109,13 +113,14 @@ class PretrainConfig(pydantic.BaseModel):
     weight_decay: float
     beta1: float
     beta2: float
-    optimizer: Literal['adam_atan2', 'muon'] = 'adam_atan2'
+    optimizer: Literal['adam_atan2', 'muon', 'adamw'] = 'adam_atan2'
+    adamw_eps: float = pydantic.Field(default=1e-8, gt=0)
     muon_momentum: float = pydantic.Field(default=0.95, ge=0, lt=1)
     muon_ns_steps: int = pydantic.Field(default=5, ge=1)
     muon_lr_scale: float = pydantic.Field(default=1.0, gt=0)
     ema: Optional[float] = None
     fwd_bwd_dtype: str = "bfloat16"
-    activation_checkpointing: Literal["none", "full", "l_only", "h_only"] = "none"
+    activation_checkpointing: Literal["none", "full", "alternating", "every_sixth", "every_twelfth", "prelude_middle", "prelude_half_middle", "prelude_eight_middle", "l_only", "h_only"] = "none"
     accelerator_type: AcceleratorType = "sm100"
     distributed_strategy: Literal["fsdp", "ddp", "none"] = "fsdp"
     fsdp_params_precision: Literal["fp32", "bf16"] = "fp32"
@@ -169,6 +174,7 @@ class PretrainConfig(pydantic.BaseModel):
     suspend_poll_interval_steps: int = pydantic.Field(default=10, ge=1)
     suspend_wait_poll_seconds: float = pydantic.Field(default=2, gt=0)
     dataloader_prefetch_factor: int = pydantic.Field(default=8, ge=1)  # Batches prefetched by the (single) dataloader worker.
+    dataloader_prefetch_threads: int = pydantic.Field(default=1, ge=1)
     log_interval: int = 5
     validation_interval: int = 0
     validation_batches: int = 0
@@ -254,9 +260,11 @@ def create_dataloader(
 ):
     dataset = V1Dataset(V1DatasetConfig(
         seed=config.seed,
+        prefetch_threads=config.dataloader_prefetch_threads,
 
         dataset_path=dataset_path or config.data.path,
-        drop_last_batch=drop_last_batch,
+        drop_last_batch=drop_last_batch and not config.data.preserve_epoch_tail,
+        preserve_epoch_tail=config.data.preserve_epoch_tail,
 
         target_only=config.data.target_only,
         mixed_lm=getattr(config.arch, "attn_type", "prefixlm") == "mixedlm",
@@ -264,6 +272,7 @@ def create_dataloader(
         batch_max_length=local_batch_size,
         rank=rank,
         num_replicas=world_size,
+        virtual_num_replicas=config.prelude_packing_world_size,
         homogeneous_categories=config.data.homogeneous_categories if dataset_path is None else False,
         routing_categories=config.data.routing_categories if dataset_path is None else False,
     ))
@@ -275,8 +284,12 @@ def create_dataloader(
         "pin_memory": config.accelerator_type in ("sm90", "sm100", "rocm"),
     }
     if num_workers > 0:
+        # Count the worker's outstanding futures against the queue budget.
+        queued = config.dataloader_prefetch_factor - (config.dataloader_prefetch_threads - 1)
+        if queued < 1:
+            raise ValueError("dataloader_prefetch_factor must cover dataloader_prefetch_threads")
         dataloader_kwargs |= {
-            "prefetch_factor": config.dataloader_prefetch_factor,
+            "prefetch_factor": queued,
             "persistent_workers": True,  # NOTE: Required for correct epoch handling
         }
     dataloader = DataLoader(**dataloader_kwargs)
@@ -416,6 +429,8 @@ def create_model_and_carry(config: PretrainConfig, train_metadata: V1DatasetMeta
             "activation_checkpointing": config.activation_checkpointing,
         }
     )
+    if config.arch.name == 'prelude@PreludeModel' and config.resume_checkpoint_path:
+        model_cfg['hf_import'] = False
     fwd_bwd_dtype = getattr(torch, config.fwd_bwd_dtype)
     is_v2 = config.arch.name == 'baselines.hrm_v2@HierarchicalReasoningModel'
     if (config.data.homogeneous_categories or config.data.routing_categories) and not is_v2:
@@ -503,6 +518,17 @@ def create_model_and_carry(config: PretrainConfig, train_metadata: V1DatasetMeta
         optimizer_cls, optimizer_params = MuonAdamW, model.named_parameters()
         optimizer_options = dict(momentum=config.muon_momentum, ns_steps=config.muon_ns_steps,
                                  muon_lr_scale=config.muon_lr_scale)
+    if config.optimizer == 'adamw':
+        if config.ema is not None or config.lr_auto or any(
+            value is not None for value in configured_module_rates(config).values()
+        ):
+            raise ValueError('Native AdamW requires no EMA or per-module/invocation LR scaling')
+        if any(p.dtype != torch.float32 for p in model.parameters()):
+            raise ValueError('Native AdamW requires FP32 master parameters and optimizer state')
+        optim = torch.optim.AdamW(model.parameters(), lr=0.0,
+                                 betas=(config.beta1, config.beta2), eps=config.adamw_eps,
+                                 weight_decay=config.weight_decay)
+        return model, carry, optim
     optim = optimizer_cls(optimizer_params, **optimizer_options,
                       lr=0.0,
                       betas=(config.beta1, config.beta2),
@@ -515,6 +541,10 @@ def create_model_and_carry(config: PretrainConfig, train_metadata: V1DatasetMeta
 
 
 def init_train(config: PretrainConfig, rank: int, world_size: int, device: Optional[torch.device] = None):
+    if config.prelude_packing_world_size is not None:
+        if (config.arch.name != 'prelude@PreludeModel'
+                or config.prelude_packing_world_size != world_size * config.gradient_accumulation_steps):
+            raise ValueError('Prelude virtual packs must equal world size times accumulation')
     set_accelerator_type(config.accelerator_type)
     if device is None:
         device = torch_device_for_accelerator(config.accelerator_type, local_rank=rank)
@@ -715,6 +745,18 @@ def load_train_checkpoint(config: PretrainConfig, train_state: TrainState, rank:
 
     assert config.resume_checkpoint_path is not None
     metadata = load_checkpoint_metadata(config.resume_checkpoint_path, resume_state.tag)
+    if config.arch.name == 'prelude@PreludeModel':
+        from models.prelude import training_contract, validate_training_contract
+        validate_training_contract(metadata.get('prelude_training_contract'),
+                                   training_contract(config, train_state.total_steps),
+                                   allow_topology_migration=config.prelude_allow_topology_migration)
+        previous_contract = metadata.get('prelude_training_contract', {})
+        current_contract = training_contract(config, train_state.total_steps)
+        if previous_contract.get('world_size') != current_contract['world_size']:
+            if (metadata.get('carry_policy') != 'none'
+                    or resume_state.start_row_cursor is None
+                    or metadata.get('global_row_cursor_in_epoch') is None):
+                raise ValueError('Prelude topology migration requires stateless carry and an exact saved row cursor')
     previous_config = os.path.join(config.resume_checkpoint_path, 'all_config.yaml')
     previous = {}
     if os.path.isfile(previous_config):
@@ -1217,10 +1259,23 @@ def train_accumulated_batches(
         assert metrics is not None
         return metrics, False
 
+    # Prelude uses exact AdamW, including epsilon: convert the FSDP SUM
+    # representation to the supervised-token mean before clipping/optimization.
+    prelude_mean_gradients = (
+        config.arch.name == 'prelude@PreludeModel'
+        and isinstance(train_state.model, FSDPModule)
+        and dist.is_available() and dist.is_initialized()
+    )
+    if prelude_mean_gradients:
+        with torch.no_grad():
+            for parameter in train_state.model.parameters():
+                if parameter.grad is not None:
+                    parameter.grad.div_(dist.get_world_size())
+
     optimizer_step_skipped = False
     if config.gradient_clip_norm is not None or config.gradient_skip_norm is not None:
         summed_gradient_scale = 1.0
-        if isinstance(train_state.model, FSDPModule) and dist.is_available() and dist.is_initialized():
+        if not prelude_mean_gradients and isinstance(train_state.model, FSDPModule) and dist.is_available() and dist.is_initialized():
             # This FSDP2 path intentionally disables gradient division because
             # Adam is scale-invariant. Keep the public clipping threshold in
             # mean-gradient units so it remains comparable to DDP/non-sharded
@@ -1412,11 +1467,14 @@ def save_checkpoint_metadata(
         "local_world_size": int(os.environ.get("LOCAL_WORLD_SIZE", 1)),
         "carry_policy": carry_policy,
         "carry_schema_version": 1,
-        "cycle_sampling": cycle_contract(config, train_state.total_steps),
+        "cycle_sampling": cycle_contract(config, getattr(train_state, "total_steps", config.training_total_steps)),
         "fsdp_shard_degree": config.fsdp_shard_degree,
         "fsdp_reshard_after_forward": config.fsdp_reshard_after_forward,
         "fsdp_accumulation_sync_mode": config.fsdp_accumulation_sync_mode,
     }
+    if config.arch.name == 'prelude@PreludeModel':
+        from models.prelude import training_contract
+        metadata['prelude_training_contract'] = training_contract(config, train_state.total_steps)
     if hasattr(train_state, '_cycle_resume_contract_change'):
         metadata['cycle_sampling_continuation'] = train_state._cycle_resume_contract_change
     if config.lr_rewarm_steps:
@@ -1455,31 +1513,41 @@ def save_train_checkpoint(
     if config.checkpoint_path is None:
         return
 
-    if config.checkpoint_format == "sharded":
-        save_sharded_train_state(config, train_state, tag)
-    elif config.checkpoint_format == "unsharded":
-        save_unsharded_train_state(config, train_state, tag, rank)
-    else:
-        raise ValueError(f"Unsupported checkpoint_format: {config.checkpoint_format}")
+    from training_suspend.checkpoint_diagnostics import phase
+    if torch.cuda.is_available():
+        # DCP object collectives can lazily allocate NCCL P2P buffers outside
+        # PyTorch's allocator. Release unused training cache before that setup.
+        with phase("checkpoint.release_cache", tag=tag, step=train_state.step):
+            torch.cuda.synchronize()
+            torch.cuda.empty_cache()
+    with phase("checkpoint.payload", tag=tag, step=train_state.step, kind=checkpoint_kind):
+        if config.checkpoint_format == "sharded":
+            save_sharded_train_state(config, train_state, tag)
+        elif config.checkpoint_format == "unsharded":
+            save_unsharded_train_state(config, train_state, tag, rank)
+        else:
+            raise ValueError(f"Unsupported checkpoint_format: {config.checkpoint_format}")
 
     carry_policy: Literal["none", "per_rank"] = "none" if train_state.carry is None else "per_rank"
     if carry_policy == "per_rank":
         torch.save(train_state.carry, os.path.join(config.checkpoint_path, f"carry_{tag}.{rank}.pt"))
     if dist.is_available() and dist.is_initialized():
-        dist.barrier()
-    save_checkpoint_metadata(
-        config,
-        train_state,
-        tag,
-        epoch,
-        batch_in_epoch,
-        rank,
-        checkpoint_kind,
-        local_batch_size,
-        resume_info,
-        batch_in_epoch_exact,
-        carry_policy,
-    )
+        with phase("checkpoint.barrier", tag=tag, step=train_state.step):
+            dist.barrier()
+    with phase("checkpoint.metadata", tag=tag, step=train_state.step):
+        save_checkpoint_metadata(
+            config,
+            train_state,
+            tag,
+            epoch,
+            batch_in_epoch,
+            rank,
+            checkpoint_kind,
+            local_batch_size,
+            resume_info,
+            batch_in_epoch_exact,
+            carry_policy,
+        )
 
 
 def _ephemeral_step_from_name(name: str) -> Optional[int]:
@@ -1796,7 +1864,9 @@ def launch(hydra_config: DictConfig):
             )
             if resume_info is not None:
                 accumulation_resume_info = resume_info
-            if len(accumulation_batches) < config.gradient_accumulation_steps:
+            epoch_tail = (config.data.preserve_epoch_tail and resume_info is not None
+                          and resume_info.get("epoch_end", False))
+            if len(accumulation_batches) < config.gradient_accumulation_steps and not epoch_tail:
                 continue
 
             prewarm_cycle_variants(config, train_state, accumulation_batches)
@@ -2012,6 +2082,10 @@ def launch(hydra_config: DictConfig):
                 if val_metrics is not None:
                     val_metrics = reduce_metrics(val_metrics, prefix="val/")
                     if RANK == 0:
+                        if config.experiment_metrics_output:
+                            from models.experiment_diagnostics import append_jsonl
+                            append_jsonl(config.experiment_metrics_output + ".validation.jsonl",
+                                         {"step": train_state.step, **val_metrics})
                         training_wandb.log(val_metrics, train_state.step)
 
             del metrics

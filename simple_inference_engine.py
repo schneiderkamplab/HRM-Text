@@ -32,10 +32,10 @@ class InferenceCheckpoint:
     tokenizer: PreTrainedTokenizer
     tokenizer_info: dict[str, Any]
 
-    def tokenize_prompt(self, condition: str, prompt: str) -> np.ndarray:
+    def tokenize_prompt(self, condition: str, prompt: str | list[dict[str, str]]) -> np.ndarray:
         if self.tokenizer_info.get("template_mode") == "jinja_chat_template":
             token_ids = self.tokenizer.apply_chat_template(
-                [{"role": "user", "content": prompt}],
+                prompt if isinstance(prompt, list) else [{"role": "user", "content": prompt}],
                 tokenize=True,
                 add_generation_prompt=True,
                 enable_thinking=self.tokenizer_info.get("enable_thinking", False),
@@ -45,6 +45,8 @@ class InferenceCheckpoint:
             token_array = np.asarray(token_ids, dtype=np.int64)
             return token_array[0] if token_array.ndim == 2 else token_array
 
+        if isinstance(prompt, list):
+            raise ValueError("Structured messages require the training chat template")
         condition_tokens = "".join(self.tokenizer_info["condition_mapping"][c] for c in condition.split(","))
         if "boq" in self.tokenizer_info and "eoq" in self.tokenizer_info:
             text = f'{self.tokenizer_info["boq"]}{condition_tokens}{prompt}{self.tokenizer_info["eoq"]}'

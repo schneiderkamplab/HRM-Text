@@ -9,6 +9,39 @@ from vllm.model_executor.layers.attention import Attention
 from models.baselines.sandwich import DiagonalInjection
 
 
+class DelayedCrossAttention(nn.Module):
+    """Shared projections, separate paged KV slots for each loop and coda."""
+    def __init__(self, cfg, cache_config, prefix):
+        super().__init__()
+        d = cfg.hidden_size
+        self.width = d
+        self.eps = cfg.rms_norm_eps
+        self.gqkv_proj = nn.Module()
+        self.gqkv_proj.gate_query = h.MergedColumnParallelLinear(d, [d, d], bias=False,
+            prefix=f'{prefix}.gqkv_proj.gate_query')
+        self.gqkv_proj.key_value = h.MergedColumnParallelLinear(d, [d, d], bias=False,
+            prefix=f'{prefix}.gqkv_proj.key_value')
+        self.o_proj = h.RowParallelLinear(d, d, bias=False, prefix=f'{prefix}.o_proj')
+        hd = d // cfg.num_attention_heads
+        self.rotary_emb = h.get_rope(head_size=hd, max_position=cfg.max_position_embeddings,
+            rope_parameters=cfg.rope_parameters)
+        self.attn_per_step = nn.ModuleList([h.PrefillPrefixLMAttention(
+            num_heads=cfg.num_attention_heads, head_size=hd, scale=hd**-.5,
+            num_kv_heads=cfg.num_attention_heads, cache_config=cache_config,
+            prefix=f'{prefix}.layers.{i}.attn') for i in range(cfg.recurrence + 1)])
+
+    def forward(self, positions, x, source, cycle):
+        receiver = torch.nn.functional.rms_norm(x, (self.width,), eps=self.eps)
+        memory = torch.nn.functional.rms_norm(source, (self.width,), eps=self.eps)
+        gq, _ = self.gqkv_proj.gate_query(receiver)
+        kv, _ = self.gqkv_proj.key_value(memory)
+        g, q = gq.chunk(2, dim=-1)
+        k, v = kv.chunk(2, dim=-1)
+        q, k = self.rotary_emb(positions, q, k)
+        attended = self.attn_per_step[cycle](q, k, v)
+        return self.o_proj(torch.sigmoid(g) * attended)[0]
+
+
 class SandwichModel(nn.Module):
     def __init__(self, *, vllm_config, prefix='model'):
         super().__init__()
@@ -27,7 +60,11 @@ class SandwichModel(nn.Module):
             local.num_layers_per_stack = p+r+c
             self.layers.append(h.HrmTextDecoderLayer(local, i, 'H',
                 cache_config=vllm_config.cache_config, prefix=f'{prefix}.layers.{i}'))
-        self.injection = DiagonalInjection(cfg.hidden_size)
+        self.injection_mode = getattr(cfg, 'sandwich_injection', 'diagonal')
+        if self.injection_mode not in ('diagonal', 'delayed_cross_attention'):
+            raise ValueError('Unknown Sandwich injection mode')
+        self.injection = (DelayedCrossAttention(cfg, vllm_config.cache_config, f'{prefix}.injection')
+            if self.injection_mode == 'delayed_cross_attention' else DiagonalInjection(cfg.hidden_size))
         self.final_norm = h.RMSNorm(cfg.hidden_size, eps=cfg.rms_norm_eps, has_weight=False)
 
     def embed_input_ids(self, input_ids):
@@ -36,6 +73,18 @@ class SandwichModel(nn.Module):
     def forward(self, input_ids, positions, intermediate_tensors=None, inputs_embeds=None):
         x = self.embed_input_ids(input_ids) if inputs_embeds is None else inputs_embeds
         p, r, t = self.config.prelude_layers, self.config.core_layers, self.config.recurrence
+        if self.injection_mode == 'delayed_cross_attention':
+            source = x
+            for i in range(p):
+                x = self.layers[i](positions, x, 0)
+            for cycle in range(t + 1):
+                incoming = x
+                x = x + self.injection(positions, x, source, cycle)
+                source = incoming
+                start, count = (p, r) if cycle < t else (p+r, self.config.coda_layers)
+                for i in range(start, start+count):
+                    x = self.layers[i](positions, x, cycle if cycle < t else 0)
+            return self.final_norm(x)
         source = None
         for step, physical in enumerate(self.execution_order):
             if step == p:

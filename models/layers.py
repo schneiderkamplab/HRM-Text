@@ -116,8 +116,12 @@ class Cache(NamedTuple):
 
 
 class Attention(nn.Module):
-    def __init__(self, hidden_size, head_dim, num_heads, num_key_value_heads, attn_type, prefixlm_fa4_impl="seqused", prefixlm_fa4_grad_mask_impl="triton", prefixlm_fa4_output_combine_impl="triton", init_std_in=None, init_std_out=None, **kwargs):
+    def __init__(self, hidden_size, head_dim, num_heads, num_key_value_heads, attn_type, prefixlm_fa4_impl="seqused", prefixlm_fa4_grad_mask_impl="triton", prefixlm_fa4_output_combine_impl="triton", init_std_in=None, init_std_out=None, attention_output_gate=True, **kwargs):
         super().__init__()
+        if num_key_value_heads <= 0 or num_heads % num_key_value_heads:
+            raise ValueError("Query heads must be divisible by a positive KV head count")
+        self.gate_heads = num_heads if attention_output_gate else 0
+        self.projected_heads = self.gate_heads + num_heads + 2 * num_key_value_heads
         self.head_dim = head_dim
         self.num_heads = num_heads
         self.num_key_value_heads = num_key_value_heads
@@ -126,7 +130,7 @@ class Attention(nn.Module):
         self.prefixlm_fa4_grad_mask_impl = prefixlm_fa4_grad_mask_impl
         self.prefixlm_fa4_output_combine_impl = prefixlm_fa4_output_combine_impl
 
-        self.gqkv_proj = LinearInit(hidden_size, self.head_dim, batch_out_features=(2 * self.num_heads + 2 * self.num_key_value_heads, ),
+        self.gqkv_proj = LinearInit(hidden_size, self.head_dim, batch_out_features=(self.projected_heads, ),
                                    bias=False, init_std=init_std_in, **kwargs)
         self.o_proj = LinearInit(head_dim * num_heads, hidden_size,
                                  bias=False, init_std=init_std_out, **kwargs)
@@ -180,8 +184,8 @@ class Attention(nn.Module):
         gqkv = self.gqkv_proj(hidden_states)
 
         # Split head (last dimension of projected qkv)
-        gqkv = rearrange(gqkv, "... (h hd) -> ... h hd", h=2 * self.num_heads + 2 * self.num_key_value_heads)
-        gate, query, key, value = gqkv.split((self.num_heads, self.num_heads, self.num_key_value_heads, self.num_key_value_heads), dim=-2)
+        gqkv = rearrange(gqkv, "... (h hd) -> ... h hd", h=self.projected_heads)
+        gate, query, key, value = gqkv.split((self.gate_heads, self.num_heads, self.num_key_value_heads, self.num_key_value_heads), dim=-2)
         # query, key, value: [..., seq_len, num_heads, head_dim]
         # RoPE
         if cos_sin is not None:
@@ -191,10 +195,12 @@ class Attention(nn.Module):
         if stability_diagnostics is not None:
             if stability_scope is None:
                 raise ValueError("stability_scope is required when diagnostics are enabled")
-            gate_values = torch.sigmoid(gate)
+            gate_stats = ()
+            if self.gate_heads:
+                gate_values = torch.sigmoid(gate)
+                gate_stats = (("gate_logits", gate), ("gate_values", gate_values))
             for name, projected in (
-                ("gate_logits", gate),
-                ("gate_values", gate_values),
+                *gate_stats,
                 ("query", query),
                 ("key", key),
                 ("value", value),
@@ -205,12 +211,13 @@ class Attention(nn.Module):
                 stability_diagnostics.record_last_dim_rms(
                     f"activation/{stability_scope}/{name}_head_rms", projected
                 )
-            stability_diagnostics.record_fraction(
-                f"activation/{stability_scope}/gate_near_zero", gate_values < 0.01
-            )
-            stability_diagnostics.record_fraction(
-                f"activation/{stability_scope}/gate_near_one", gate_values > 0.99
-            )
+            if self.gate_heads:
+                stability_diagnostics.record_fraction(
+                    f"activation/{stability_scope}/gate_near_zero", gate_values < 0.01
+                )
+                stability_diagnostics.record_fraction(
+                    f"activation/{stability_scope}/gate_near_one", gate_values > 0.99
+                )
             if query.shape[-2] == key.shape[-2]:
                 aligned_qk_score = (query * key).sum(dim=-1) / math.sqrt(self.head_dim)
                 stability_diagnostics.record_tensor(
@@ -242,10 +249,12 @@ class Attention(nn.Module):
                                                    seq_info.get('cache_batch_indices'))
 
         # attn_output: [..., seq_len, num_heads, head_dim]
-        attn_output = rearrange(torch.sigmoid(gate) * attn_output, "... h hd -> ... (h hd)")  # type: ignore
+        if self.gate_heads:
+            attn_output = torch.sigmoid(gate) * attn_output
+        attn_output = rearrange(attn_output, "... h hd -> ... (h hd)")  # type: ignore
         if stability_diagnostics is not None:
             stability_diagnostics.record_tensor(
-                f"activation/{stability_scope}/gated_attention_output",
+                f"activation/{stability_scope}/" + ("gated_attention_output" if self.gate_heads else "attention_output"),
                 attn_output,
                 record_gradient=True,
             )

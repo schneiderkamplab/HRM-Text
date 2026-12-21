@@ -126,7 +126,8 @@ class MultipackDistributedBatchSampler(Sampler):
         lengths: np.ndarray,
         num_replicas: Optional[int] = None,
         rank: Optional[int] = None,
-        drop_last_batch: bool = False
+        drop_last_batch: bool = False,
+        include_partial: bool = False,
     ):
         # Get rank
         if num_replicas is None:
@@ -141,6 +142,9 @@ class MultipackDistributedBatchSampler(Sampler):
         self.num_replicas = num_replicas
         self.rank = rank
         self.drop_last_batch = drop_last_batch
+        self.include_partial = include_partial
+        if include_partial and drop_last_batch:
+            raise ValueError("include_partial requires drop_last_batch=False")
 
         self.batch_max_length = batch_max_length
         self.lengths = lengths
@@ -164,7 +168,7 @@ class MultipackDistributedBatchSampler(Sampler):
                                                                    rank=self.rank, c=self.batch_max_length, n=self.num_replicas)
             start_index += global_numseq
 
-            if not is_full:  # Skip batch with empty GPUs
+            if not is_full and not self.include_partial:  # Skip batch with empty GPUs
                 break
             if self.drop_last_batch and (start_index >= self.lengths.size):  # Skip last batch
                 break

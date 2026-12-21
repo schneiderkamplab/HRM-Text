@@ -13,10 +13,16 @@ def apply_activation_checkpointing(model: nn.Module, mode: str) -> set[nn.Module
         module
         for name, module in model.named_modules()
         if isinstance(module, TransformerBlock)
-        and (mode == "full"
+        and (mode in ("full", "alternating", "every_sixth", "every_twelfth")
+             or (mode in ("prelude_middle", "prelude_half_middle", "prelude_eight_middle")
+                 and getattr(getattr(model, "model", None), "loop_mode", "off") != "off"
+                 and name in {f"model.layers.{i}" for i in range(12, 24, 2 if mode == "prelude_half_middle" else 1) if mode != "prelude_eight_middle" or i % 3 != 2})
              or (mode == "l_only" and "L_level" in name.split("."))
              or (mode == "h_only" and "H_level" in name.split(".")))
     ]
+    intervals = {"alternating": 2, "every_sixth": 6, "every_twelfth": 12}
+    if mode in intervals:
+        blocks = blocks[::intervals[mode]]
     for block in blocks:
         if getattr(block, '_v2_explicit_checkpoint', False):
             if not getattr(block, '_v2_checkpoint_installed', False):

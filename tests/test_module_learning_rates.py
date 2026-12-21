@@ -238,3 +238,29 @@ def test_weighted_cycle_rates_respect_explicit_overrides():
     assert configured_module_rates(c,16,(2,6))['h']==configured_module_rates(c,8)['h']
     for counts in ((0,2),(1,float('nan'))):
         with pytest.raises(ValueError):configured_module_rates(c,16,counts)
+
+
+@pytest.mark.parametrize('bp,h,l',[(2,1,1),(5,3,2),(10,3,7),(18,3,15)])
+def test_sqrt_auto_h3l5_warmup_and_metrics(bp,h,l):
+    c=auto_config();c.arch.update(H_cycles=3,L_cycles=5);c.lr_auto_scaling='sqrt'
+    rates=configured_module_rates(c,bp)
+    assert rates==pytest.approx(dict(embeddings=3e-4,head=3e-4,h=3e-4/h**.5,l=3e-4/l**.5))
+    assert module_lr_metrics(c,1.5e-4,bp)['train/lr_l']==pytest.approx(1.5e-4/l**.5)
+    m=model();opt=AdamATan2(m.parameters(),lr=c.lr)
+    update_auto_module_rates(c,m,opt,bp)
+    assert opt.parameter_lr_scales[m.model.L_level.weight]==pytest.approx(l**-.5)
+
+
+def test_sqrt_call_counts_overrides_and_cache_invalidation():
+    c=auto_config();c.lr_auto_scaling='sqrt';m=model();opt=AdamATan2(m.parameters(),lr=c.lr)
+    update_auto_module_rates(c,m,opt,8,call_counts=(2.5,5.5))
+    assert opt.parameter_lr_scales[m.model.L_level.weight]==pytest.approx(5.5**-.5)
+    c.lr_auto_scaling='inverse';update_auto_module_rates(c,m,opt,8,call_counts=(2.5,5.5))
+    assert opt.parameter_lr_scales[m.model.L_level.weight]==pytest.approx(1/5.5)
+    c.lr_auto_scaling='sqrt';c.lr_h=9e-5
+    assert configured_module_rates(c,8)['h']==9e-5
+
+
+def test_invalid_auto_scaling_rejected():
+    c=auto_config();c.lr_auto_scaling='wrong'
+    with pytest.raises(ValueError,match='lr_auto_scaling'):configured_module_rates(c,8)

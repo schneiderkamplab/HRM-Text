@@ -28,6 +28,8 @@ class TransformerConfig(BaseModel):
 
     hidden_size: int
     num_heads: int
+    num_key_value_heads: Optional[int] = None
+    attention_output_gate: bool = True
     expansion: float
 
     attn_type: AttnType = "prefixlm"
@@ -43,6 +45,10 @@ class TransformerConfig(BaseModel):
 
     pos_emb_type: Literal["rope", "none"]
     rope_theta: Optional[float] = None
+
+    @property
+    def kv_heads(self) -> int:
+        return self.num_heads if self.num_key_value_heads is None else self.num_key_value_heads
 
     # [Computed properties]
     @property
@@ -75,7 +81,8 @@ class TransformerBlock(nn.Module):
             hidden_size=config.hidden_size,
             head_dim=config.hidden_size // config.num_heads,
             num_heads=config.num_heads,
-            num_key_value_heads=config.num_heads,
+            num_key_value_heads=config.kv_heads,
+            attention_output_gate=config.attention_output_gate,
             attn_type=config.attn_type,
             prefixlm_fa4_impl=config.prefixlm_fa4_impl,
             prefixlm_fa4_grad_mask_impl=config.prefixlm_fa4_grad_mask_impl,
@@ -225,7 +232,7 @@ class Transformer(nn.Module):
             self.norm_f = lambda x: F.rms_norm(x, (x.shape[-1], ), eps=config.norm_eps)
 
         # Create cache function
-        self.create_cache = lambda **kwargs: [Cache.create(**kwargs, num_heads=config.num_heads, head_dim=config.hidden_size // config.num_heads) for _i in range(config.n_layers)]
+        self.create_cache = lambda **kwargs: [Cache.create(**kwargs, num_heads=config.kv_heads, head_dim=config.hidden_size // config.num_heads) for _i in range(config.n_layers)]
 
     def forward(
         self,

@@ -13,6 +13,8 @@ if TYPE_CHECKING:
 
 class HierarchicalReasoningModelConfig(TransformerConfig):
     half_layers: bool = False
+    recurrent_cross_attention: bool = False
+    recurrent_concat_attention: bool = False
 
     cycle_variants: Literal["off", "full_budget"] = "off"
     cycle_variant_seed: Optional[int] = None
@@ -88,14 +90,21 @@ class HierarchicalReasoningModel(nn.Module):
     def __init__(self, config_dict: dict) -> None:
         super().__init__()
         config = HierarchicalReasoningModelConfig(**config_dict)
+        if config.recurrent_concat_attention and not config.recurrent_cross_attention:
+            raise ValueError('Concatenated injection requires recurrent attention enabled')
         if config.half_layers:
             assert config.n_layers % 2 == 0, "n_layers must be divisible by 2."
             config.n_layers //= 2
 
         # Reasoning Layers
         # TODO: Asymmetric.
-        self.H_level = HierarchicalReasoningModelRecurrentBlock(TransformerConfig(**(config.model_dump() | config.H_override)))
-        self.L_level = HierarchicalReasoningModelRecurrentBlock(config)
+        block_type = HierarchicalReasoningModelRecurrentBlock
+        if config.recurrent_cross_attention:
+            from models.cross_state_injection import CrossStateRecurrentBlock
+            block_type = CrossStateRecurrentBlock
+        injection_options = {"concat": config.recurrent_concat_attention} if config.recurrent_cross_attention else {}
+        self.H_level = block_type(TransformerConfig(**(config.model_dump() | config.H_override)), **injection_options)
+        self.L_level = block_type(config, **injection_options)
 
         # Config
         self.H_cycles = config.H_cycles

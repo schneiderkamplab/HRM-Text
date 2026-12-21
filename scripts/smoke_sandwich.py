@@ -12,9 +12,13 @@ OUT=Path('logs/diagnostics/sandwich-20261115')
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--training',action='store_true');args=ap.parse_args()
+    global OUT
+    ap=argparse.ArgumentParser();ap.add_argument('--training',action='store_true');ap.add_argument('--delayed',action='store_true');ap.add_argument('--output',type=Path);args=ap.parse_args()
+    if args.output is not None:OUT=args.output
     OUT.mkdir(parents=True,exist_ok=True);torch.manual_seed(191);torch.set_num_threads(1)
-    cfg=config();native=LMHead(Sandwich(cfg),cfg)
+    cfg=config()
+    if args.delayed:cfg['sandwich_injection']='delayed_cross_attention'
+    native=LMHead(Sandwich(cfg),cfg)
     if args.training:
         set_accelerator_type('sm100');m=native.cuda().bfloat16();compiled=torch.compile(m)
         opt=torch.optim.AdamW(m.parameters(),lr=3e-4);losses=[]
@@ -27,10 +31,11 @@ def main():
         (OUT/'training-smoke.json').write_text(json.dumps(receipt,indent=2));print(receipt);return
     set_accelerator_type('cpu')
     # Nontrivial trained-like injection values catch missing or mis-mapped weights.
-    with torch.no_grad():
-        native.model.injection.A_log.uniform_(-.2,.2)
-        native.model.injection.dt_bias.add_(torch.randn_like(native.model.injection.dt_bias)*.1)
-        native.model.injection.input_adapter.weight.add_(torch.randn_like(native.model.injection.input_adapter.weight)*.02)
+    if not args.delayed:
+        with torch.no_grad():
+            native.model.injection.A_log.uniform_(-.2,.2)
+            native.model.injection.dt_bias.add_(torch.randn_like(native.model.injection.dt_bias)*.1)
+            native.model.injection.input_adapter.weight.add_(torch.randn_like(native.model.injection.input_adapter.weight)*.02)
     tok=types.SimpleNamespace(pad_token_id=0);hfcfg=build_hf_config(cfg,tok);hfcfg['torch_dtype']='bfloat16'
     out=OUT/'tiny';out.mkdir(exist_ok=True);(out/'config.json').write_text(json.dumps(hfcfg))
     weights,_=convert_state_dict(native.state_dict(),cfg);save_file(weights,out/'model.safetensors')
@@ -46,6 +51,6 @@ def main():
             actual=torch.tensor([lp[i].logprob for i in range(64)]);error=float((expected-actual).abs().max());errors.append(error)
             assert error<.04,(step,error)
             assert generated[step]==int(expected.argmax()),(generated[step],int(expected.argmax()))
-    receipt=dict(passed=True,nontrivial_injection_weights=True,max_logprob_error=max(errors),prompts=len(prompts),tokens_checked=len(errors))
+    receipt=dict(passed=True,nontrivial_injection_weights=True,delayed=args.delayed,max_logprob_error=max(errors),prompts=len(prompts),tokens_checked=len(errors))
     (OUT/'parity.json').write_text(json.dumps(receipt,indent=2));print(receipt)
 if __name__=='__main__':main()

@@ -17,6 +17,7 @@ if str(REPO_ROOT) not in sys.path:
 from dataset_new import V1DatasetMeta
 from pretrain import PretrainConfig
 from simple_inference_engine import inference_load_checkpoint
+from eval_scheduler.phase_progress import export_progress
 
 
 SKIP_PREFIXES = (
@@ -92,6 +93,12 @@ def convert_state_dict(
             cfg["hidden_size"], dtype=next(iter(state_dict.values())).dtype
         )
         state_dict = mapped
+    if cfg.get("recurrent_cross_attention", False):
+        from transformers.models.mimir2.convert_mimir2_weights_to_hf import convert_state_dict as convert_mimir2
+        # Mimir2 serving packs its split HF tensors at load time. A single
+        # portable representation is consumed by both inference frameworks.
+        converted = convert_mimir2(state_dict)
+        return converted, [key for key in state_dict if ".rotary_emb." in key]
     if any("invocation_gates" in key.split(".") for key in state_dict):
         raise ValueError("HRM v2 gates require a gate-aware HF/vLLM architecture; use native inference until supported")
     out, skipped = {}, []
@@ -207,6 +214,17 @@ def _build_rope_parameters(cfg: dict, rope_theta: float) -> dict:
 
 
 def build_hf_config(cfg: dict, tokenizer) -> dict:
+    if cfg.get("recurrent_cross_attention", False):
+        from transformers.models.mimir2.convert_mimir2_weights_to_hf import convert_config
+        config = convert_config(cfg)
+        if not getattr(config, "recurrent_cross_attention", False):
+            raise ValueError("Installed Mimir2 adapter does not implement cross-state attention")
+        if cfg.get("recurrent_concat_attention", False) and not getattr(config, "recurrent_concat_attention", False):
+            raise ValueError("Installed Mimir2 adapter does not implement concatenated-state attention")
+        config.architectures = ["Mimir2ForCausalLM"]
+        for name in ("bos_token_id", "eos_token_id", "pad_token_id"):
+            setattr(config, name, getattr(tokenizer, name, None))
+        return config.to_dict()
     ouro = cfg.get("name") == "baselines.ouro@Ouro"
     if ouro:
         if cfg.get("norm_type") != "pre" or cfg.get("pos_emb_type") != "rope" or cfg.get("attn_type", "prefixlm") not in ("causal", "prefixlm"):
@@ -223,6 +241,9 @@ def build_hf_config(cfg: dict, tokenizer) -> dict:
         cfg = {"prelude_layers": 3, "core_layers": 6, "coda_layers": 3, "recurrence": 7} | cfg
         if min(cfg[k] for k in ("prelude_layers", "core_layers", "coda_layers", "recurrence")) < 1 or cfg["n_layers"] != sum(cfg[k] for k in ("prelude_layers", "core_layers", "coda_layers")):
             raise ValueError("Invalid Sandwich depths")
+        mode = cfg.get("sandwich_injection", "diagonal")
+        if mode not in ("diagonal", "delayed_cross_attention") or (mode == "delayed_cross_attention" and cfg.get("attn_type") != "prefixlm"):
+            raise ValueError("Invalid Sandwich injection/objective")
         original_cfg = cfg
         cfg = cfg | {"H_cycles": 1, "L_cycles": 0, "half_layers": False, "bp_max_steps": 1}
     transformer = cfg.get("name") == "baselines.transformer_wrapper@TransformerWrapper"
@@ -289,6 +310,9 @@ def build_hf_config(cfg: dict, tokenizer) -> dict:
             num_hidden_layers=cfg["prelude_layers"] + cfg["core_layers"] * cfg["recurrence"] + cfg["coda_layers"])
         for key in ("prelude_layers", "core_layers", "coda_layers", "recurrence"):
             hf_cfg[key] = original_cfg[key]
+        hf_cfg["sandwich_injection"] = original_cfg.get("sandwich_injection", "diagonal")
+        if hf_cfg["sandwich_injection"] == "delayed_cross_attention":
+            hf_cfg["num_hidden_layers"] += cfg["recurrence"] + 1
     if transformer:
         hf_cfg["source_architecture"] = "TransformerWrapper"
         hf_cfg["transformer_single_pass"] = True
@@ -309,6 +333,9 @@ def build_hf_config(cfg: dict, tokenizer) -> dict:
             token_id = _token_id(tokenizer, token_name)
             if token_id is not None:
                 hf_cfg[key] = token_id
+    if cfg.get("template_mode") == "preserved_rendered_text":
+        for key in ("bos_token_id", "eos_token_id", "pad_token_id"):
+            hf_cfg[key] = getattr(tokenizer, key, None)
     return {k: v for k, v in hf_cfg.items() if v is not None}
 
 
@@ -318,6 +345,21 @@ def tokenizer_path(metadata: V1DatasetMeta, override: Path | None) -> Path:
 
 
 def set_tokenizer_special_tokens(tokenizer, cfg: dict):
+    if cfg.get("template_mode") == "preserved_rendered_text":
+        # Retokenized corpora preserve the rendered chat protocol but remap IDs.
+        # Read semantics from that exact tokenizer, never the original IDs.
+        source = Path(cfg["tokenizer_path"])
+        source = source.parent if source.is_file() else source
+        semantics = json.loads((source / "tokenizer_config.json").read_text())
+        for field in ("bos_token", "eos_token", "pad_token"):
+            token = semantics.get(field)
+            if isinstance(token, dict):
+                token = token.get("content")
+            if not isinstance(token, str) or _token_id(tokenizer, token) is None:
+                raise ValueError(f"Missing preserved tokenizer semantic: {field}")
+            setattr(tokenizer, field, token)
+        tokenizer.chat_template = Path(cfg["chat_template_path"]).read_text()
+        tokenizer.init_kwargs["fix_mistral_regex"] = False
     if cfg.get("template_mode") == "jinja_chat_template":
         # Gemma 4 uses a tokenizer JSON that Transformers warns about unless
         # this compatibility flag is persisted for downstream AutoTokenizer
@@ -386,11 +428,25 @@ def main():
         parser.error("Specify only one of --ckpt_epoch and --ckpt_tag")
 
     metadata, _model_cfg, cfg = load_config(args.ckpt_path)
+    export_progress('configuration_loaded',1,args.out_dir)
+    if cfg.get("name") == "prelude@PreludeModel":
+        if _model_cfg.ema is not None:
+            raise ValueError("Prelude SFT export requires the qualified non-EMA optimizer recipe")
+        from conversion.prelude_export import export_checkpoint
+        export_checkpoint(args.ckpt_path, args.ckpt_epoch, args.ckpt_tag, args.out_dir,
+                          cfg, tokenizer_path(metadata, args.tokenizer_path), args.config_only)
+        export_progress('export_written',6,args.out_dir)
+        print(f"[convert] wrote standard Qwen3 Prelude export to {args.out_dir}")
+        return
+
 
     tok_path = tokenizer_path(metadata, args.tokenizer_path)
     print(f"[convert] using tokenizer at {tok_path}")
     tokenizer = load_tokenizer(tok_path)
     tokenizer = set_tokenizer_special_tokens(tokenizer, metadata.tokenizer_info)
+    if cfg.get("recurrent_cross_attention", False):
+        tokenizer.init_kwargs["fix_mistral_regex"] = False
+    export_progress('tokenizer_loaded',2,args.out_dir)
 
     if cfg.get("name") == "baselines.embla@Embla":
         if args.config_only:
@@ -400,8 +456,10 @@ def main():
             str(args.ckpt_path), args.ckpt_epoch, args.ckpt_use_ema,
             ckpt_tag=args.ckpt_tag, tokenizer_path_override=tok_path,
         )
+        export_progress('checkpoint_loaded',3,args.out_dir)
         export_pretrained(ckpt.model.model, args.out_dir)
         tokenizer.save_pretrained(args.out_dir)
+        export_progress('export_written',6,args.out_dir)
         print(f"[convert] wrote Embla portable checkpoint to {args.out_dir}")
         return
 
@@ -421,7 +479,7 @@ def main():
     tokenizer_config_path = args.out_dir / "tokenizer_config.json"
     if tokenizer_config_path.is_file() and metadata.tokenizer_info.get("template_mode") == "jinja_chat_template":
         tokenizer_config = json.loads(tokenizer_config_path.read_text())
-        tokenizer_config["fix_mistral_regex"] = True
+        tokenizer_config["fix_mistral_regex"] = not cfg.get("recurrent_cross_attention", False)
         tokenizer_config_path.write_text(json.dumps(tokenizer_config, indent=2) + "\n")
     if args.config_only:
         print(f"[convert] wrote config/tokenizer only to {args.out_dir}")
@@ -434,18 +492,22 @@ def main():
         ckpt_tag=args.ckpt_tag,
         tokenizer_path_override=tok_path,
     )
+    export_progress('checkpoint_loaded',3,args.out_dir)
     hf_state, dropped = convert_state_dict(ckpt.model.state_dict(), cfg, weight_layout=args.weight_layout)
+    export_progress('weights_converted',4,args.out_dir)
     print(f"[convert] mapped {len(hf_state)} tensors; dropped {len(dropped)}")
     if dropped:
         print("[convert] dropped tensors:")
         for key in dropped:
             print(f"  - {key}")
 
-    if args.weight_layout == "hf_split":
+    if args.weight_layout == "hf_split" or cfg.get("recurrent_cross_attention", False):
         validate_hf_state(args.out_dir, hf_state)
     else:
         validate_vllm_packed_state(hf_state)
+    export_progress('weights_validated',5,args.out_dir)
     save_file(hf_state, args.out_dir / "model.safetensors")
+    export_progress('export_written',6,args.out_dir)
     print(f"[convert] wrote {args.weight_layout} checkpoint to {args.out_dir}")
 
 

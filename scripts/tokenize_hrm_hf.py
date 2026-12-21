@@ -65,6 +65,16 @@ def encode_row(tok, row):
     return inst, resp
 
 
+
+def finalize_raw_array(raw_path, destination, dtype, count):
+    """Stream a raw array into NPY without loading an entire shard in RAM."""
+    with Path(destination).open("wb") as target:
+        np.lib.format.write_array_header_1_0(
+            target, dict(descr=np.dtype(dtype).str, fortran_order=False, shape=(count,)))
+        with Path(raw_path).open("rb") as source:
+            shutil.copyfileobj(source, target, length=8 * 1024 * 1024)
+
+
 def process_file(job):
     path, out, tokenizer_path, fingerprint = job
     path, out = Path(path), Path(out)
@@ -107,11 +117,7 @@ def process_file(job):
                     files[k].write(np.asarray(buffers[k], dtype=DTYPES[k]).tobytes())
                     counts[k] += len(buffers[k])
         for k, dtype in DTYPES.items():
-            with (temporary / f"{k}.npy").open("wb") as target:
-                np.lib.format.write_array_header_1_0(
-                    target, dict(descr=dtype, fortran_order=False, shape=(counts[k],)))
-                with (temporary / f"{k}.raw").open("rb") as source:
-                    shutil.copyfileobj(source, target, length=8 * 1024 * 1024)
+            finalize_raw_array(temporary / f"{k}.raw", temporary / f"{k}.npy", dtype, counts[k])
             (temporary / f"{k}.raw").unlink()
         if path.stat().st_size != stat.st_size or path.stat().st_mtime_ns != stat.st_mtime_ns:
             raise RuntimeError(f"Source changed while processing: {path}")
@@ -133,9 +139,27 @@ def main():
     parser.add_argument("-o", "--output-dir", required=True, type=Path)
     parser.add_argument("--tokenizer-path", required=True, type=Path)
     parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument("--sampled-epoch", action="store_true",
+                        help="Retokenize all occurrences of sampled epoch_0 with structural markers preserved")
+    parser.add_argument("--source-tokenizer", type=Path)
+    parser.add_argument("--chunk-rows", type=int, default=50000)
+    parser.add_argument("--start-shard", type=int, default=0)
+    parser.add_argument("--num-shards", type=int)
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
+    if args.sampled_epoch:
+        if args.source_tokenizer is None:
+            parser.error("--sampled-epoch requires --source-tokenizer")
+        from retokenize_prelude_epoch import run
+        from types import SimpleNamespace
+        if args.chunk_rows < 1 or args.start_shard < 0 or (args.num_shards is not None and args.num_shards < 1):
+            parser.error("Invalid sampled-epoch shard range")
+        run(SimpleNamespace(command="convert", source=args.input,
+            tokenizer=args.tokenizer_path.parent, old_tokenizer=args.source_tokenizer,
+            output=args.output_dir, workers=args.workers, chunk_rows=args.chunk_rows,
+            start_shard=args.start_shard, num_shards=args.num_shards))
+        return
     paths = sorted([*args.input.rglob("*.parquet"), *args.input.rglob("*.jsonl"),
                     *args.input.rglob("*.jsonl.gz")], key=lambda p: p.stat().st_size, reverse=True)
     if not paths:

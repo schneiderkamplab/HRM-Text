@@ -43,6 +43,7 @@ log_interval: 5
 
 lr: 2.2e-4
 lr_auto: true
+lr_auto_scaling: inverse  # inverse invocation count; sqrt is opt-in.
 lr_piecewise_points: null  # Absolute [step, base_lr] anchors; hold outside range.
 lr_rewarm_steps: 0
 lr_rewarm_stages: 1

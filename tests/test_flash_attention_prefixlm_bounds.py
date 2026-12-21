@@ -114,7 +114,9 @@ def test_causal_launch_reuses_batch_sequence_bounds(
     assert launches[1]["max_seqlen_k"] == 7
 
 
-def test_prepare_prefixlm_batch_is_complete_and_idempotent() -> None:
+def test_prepare_prefixlm_batch_is_complete_and_idempotent(monkeypatch) -> None:
+    # Routing metadata is only prepared for the FA4 and ROCm backends.
+    monkeypatch.setattr("models.accelerator.get_accelerator_type", lambda: "sm100")
     prefix_lens, causal_lens, cu_seqlens, *scalars = packed_inputs()
     scalar_names = (
         "total_seqlen",

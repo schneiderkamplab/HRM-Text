@@ -61,7 +61,12 @@ def configured_module_rates(config, bp_steps=None, call_counts=None):
         h, l = call_counts
         if any(not math.isfinite(x) or x <= 0 for x in (h, l)):
             raise ValueError("Auto LR call counts must be finite and positive")
-    automatic = dict(embeddings=config.lr, head=config.lr, h=config.lr / h, l=config.lr / l)
+    scaling = getattr(config, 'lr_auto_scaling', 'inverse')
+    if scaling not in ('inverse', 'sqrt'):
+        raise ValueError('lr_auto_scaling must be inverse or sqrt')
+    exponent = 0.5 if scaling == 'sqrt' else 1.0
+    automatic = dict(embeddings=config.lr, head=config.lr,
+                     h=config.lr / h**exponent, l=config.lr / l**exponent)
     return {name: automatic[name] if value is None else value for name, value in rates.items()}
 
 
@@ -70,10 +75,11 @@ def update_auto_module_rates(config, model, optimizer, bp_steps, call_counts=Non
         return
     if bp_steps is None:
         raise ValueError('lr_auto requires the current training bp_steps')
-    if getattr(optimizer, '_auto_lr_bp_steps', None) != (bp_steps, call_counts):
+    key = (bp_steps, call_counts, getattr(config, 'lr_auto_scaling', 'inverse'))
+    if getattr(optimizer, '_auto_lr_bp_steps', None) != key:
         optimizer.parameter_lr_scales = module_lr_scales(
             model, config.lr, configured_module_rates(config, bp_steps, call_counts))
-        optimizer._auto_lr_bp_steps = (bp_steps, call_counts)
+        optimizer._auto_lr_bp_steps = key
         optimizer._cycle_call_counts = call_counts
 
 
