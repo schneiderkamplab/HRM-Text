@@ -1,0 +1,273 @@
+{
+  "source_repo": "danish-foundation-models/DFM-Mimir-v1.8-Mini",
+  "source_revision": "bb9e93c076a2db1e14f63c3c93447dbb8abf4119",
+  "source_hashes": {
+    "model.safetensors": "89cb3d372fe93a221cded94ae19e3817617f8cc983662cb51c08670935de7e10",
+    "config.json": "0b657b926615373523c7c0d3ba4e50540feaf3b1b68520901813046630627ab0",
+    "tokenizer.json": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6",
+    "tokenizer_config.json": "dc2d3f7588045d4c48555bd6902af147ce44947e92718fcf6478976db6eb0a33",
+    "chat_template.jinja": "d8ae62ccf8e47299c8e912a86b16e93bf6b195d24e8b06fffb865e061e89f07e",
+    "LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+  },
+  "platform": "Linux x86_64 CPU",
+  "limitations": "Bounded artifact qualification; no new Metal/CUDA/mobile or full quality benchmarks.",
+  "artifacts": [
+    {
+      "file": "dfm-mimir-v1.8-mini-bf16.gguf",
+      "bytes": 1421931424,
+      "sha256": "b4badeb77ab73fad9916b71a2bb5ab213f035a7808a6f3ff0b5f3ae5a6a3799d",
+      "tensor_count": 99,
+      "tensor_types": [
+        "BF16",
+        "F32"
+      ],
+      "tokenizer_template_cases": 724,
+      "training_tokenizer_cases": 19,
+      "generation": [
+        {
+          "event": "done",
+          "finish": "eos",
+          "status": 0,
+          "text": "Danmarks hovedstad hedder København.",
+          "tokens": [
+            23969,
+            16151,
+            121236,
+            45781,
+            28009,
+            1128,
+            224694,
+            236749,
+            236761
+          ],
+          "stop_token": 106,
+          "history_size": 2
+        },
+        {
+          "event": "done",
+          "finish": "eos",
+          "status": 0,
+          "text": "2 + 2 = 4",
+          "tokens": [
+            236778,
+            900,
+            236743,
+            236778,
+            578,
+            236743,
+            236812
+          ],
+          "stop_token": 106,
+          "history_size": 2
+        }
+      ]
+    },
+    {
+      "file": "dfm-mimir-v1.8-mini-q8_0.gguf",
+      "bytes": 762311584,
+      "sha256": "5c710e30f918368377a7a36239ad65eade37531647e7aa8489074e0aeb6a2b11",
+      "tensor_count": 99,
+      "tensor_types": [
+        "F32",
+        "Q8_0"
+      ],
+      "tokenizer_template_cases": 724,
+      "training_tokenizer_cases": 19,
+      "generation": [
+        {
+          "event": "done",
+          "finish": "eos",
+          "status": 0,
+          "text": "Danmarks hovedstad hedder København.",
+          "tokens": [
+            23969,
+            16151,
+            121236,
+            45781,
+            28009,
+            1128,
+            224694,
+            236749,
+            236761
+          ],
+          "stop_token": 106,
+          "history_size": 2
+        },
+        {
+          "event": "done",
+          "finish": "eos",
+          "status": 0,
+          "text": "2 + 2 = 4",
+          "tokens": [
+            236778,
+            900,
+            236743,
+            236778,
+            578,
+            236743,
+            236812
+          ],
+          "stop_token": 106,
+          "history_size": 2
+        }
+      ]
+    },
+    {
+      "file": "dfm-mimir-v1.8-mini-q4_k_m.gguf",
+      "bytes": 487289760,
+      "sha256": "9a7148ecdf8d405cf440a444389d25dd0e06e4d21bb34c3bc7d6217901dcf3f3",
+      "tensor_count": 99,
+      "tensor_types": [
+        "F32",
+        "Q4_K",
+        "Q6_K"
+      ],
+      "tokenizer_template_cases": 724,
+      "training_tokenizer_cases": 19,
+      "generation": [
+        {
+          "event": "done",
+          "finish": "eos",
+          "status": 0,
+          "text": "Danmarks hovedstad hedder København.",
+          "tokens": [
+            23969,
+            16151,
+            121236,
+            45781,
+            28009,
+            1128,
+            224694,
+            236749,
+            236761
+          ],
+          "stop_token": 106,
+          "history_size": 2
+        },
+        {
+          "event": "done",
+          "finish": "eos",
+          "status": 0,
+          "text": "2 + 2 = 4",
+          "tokens": [
+            236778,
+            900,
+            236743,
+            236778,
+            578,
+            236743,
+            236812
+          ],
+          "stop_token": 106,
+          "history_size": 2
+        }
+      ]
+    }
+  ],
+  "bf16_weight_verification": {
+    "pass": true,
+    "checked_tensors": 99,
+    "method": "Independent source tensor mapping and exact BF16/F32 payload comparison",
+    "tensors": [
+      "output.weight",
+      "blk.6.attn_gate.weight",
+      "blk.6.attn_q.weight",
+      "blk.6.attn_k.weight",
+      "blk.6.attn_v.weight",
+      "blk.6.attn_output.weight",
+      "blk.6.ffn_down.weight",
+      "blk.6.ffn_gate.weight",
+      "blk.6.ffn_up.weight",
+      "blk.7.attn_gate.weight",
+      "blk.7.attn_q.weight",
+      "blk.7.attn_k.weight",
+      "blk.7.attn_v.weight",
+      "blk.7.attn_output.weight",
+      "blk.7.ffn_down.weight",
+      "blk.7.ffn_gate.weight",
+      "blk.7.ffn_up.weight",
+      "blk.8.attn_gate.weight",
+      "blk.8.attn_q.weight",
+      "blk.8.attn_k.weight",
+      "blk.8.attn_v.weight",
+      "blk.8.attn_output.weight",
+      "blk.8.ffn_down.weight",
+      "blk.8.ffn_gate.weight",
+      "blk.8.ffn_up.weight",
+      "blk.9.attn_gate.weight",
+      "blk.9.attn_q.weight",
+      "blk.9.attn_k.weight",
+      "blk.9.attn_v.weight",
+      "blk.9.attn_output.weight",
+      "blk.9.ffn_down.weight",
+      "blk.9.ffn_gate.weight",
+      "blk.9.ffn_up.weight",
+      "blk.10.attn_gate.weight",
+      "blk.10.attn_q.weight",
+      "blk.10.attn_k.weight",
+      "blk.10.attn_v.weight",
+      "blk.10.attn_output.weight",
+      "blk.10.ffn_down.weight",
+      "blk.10.ffn_gate.weight",
+      "blk.10.ffn_up.weight",
+      "blk.11.attn_gate.weight",
+      "blk.11.attn_q.weight",
+      "blk.11.attn_k.weight",
+      "blk.11.attn_v.weight",
+      "blk.11.attn_output.weight",
+      "blk.11.ffn_down.weight",
+      "blk.11.ffn_gate.weight",
+      "blk.11.ffn_up.weight",
+      "blk.0.attn_gate.weight",
+      "blk.0.attn_q.weight",
+      "blk.0.attn_k.weight",
+      "blk.0.attn_v.weight",
+      "blk.0.attn_output.weight",
+      "blk.0.ffn_down.weight",
+      "blk.0.ffn_gate.weight",
+      "blk.0.ffn_up.weight",
+      "blk.1.attn_gate.weight",
+      "blk.1.attn_q.weight",
+      "blk.1.attn_k.weight",
+      "blk.1.attn_v.weight",
+      "blk.1.attn_output.weight",
+      "blk.1.ffn_down.weight",
+      "blk.1.ffn_gate.weight",
+      "blk.1.ffn_up.weight",
+      "blk.2.attn_gate.weight",
+      "blk.2.attn_q.weight",
+      "blk.2.attn_k.weight",
+      "blk.2.attn_v.weight",
+      "blk.2.attn_output.weight",
+      "blk.2.ffn_down.weight",
+      "blk.2.ffn_gate.weight",
+      "blk.2.ffn_up.weight",
+      "blk.3.attn_gate.weight",
+      "blk.3.attn_q.weight",
+      "blk.3.attn_k.weight",
+      "blk.3.attn_v.weight",
+      "blk.3.attn_output.weight",
+      "blk.3.ffn_down.weight",
+      "blk.3.ffn_gate.weight",
+      "blk.3.ffn_up.weight",
+      "blk.4.attn_gate.weight",
+      "blk.4.attn_q.weight",
+      "blk.4.attn_k.weight",
+      "blk.4.attn_v.weight",
+      "blk.4.attn_output.weight",
+      "blk.4.ffn_down.weight",
+      "blk.4.ffn_gate.weight",
+      "blk.4.ffn_up.weight",
+      "blk.5.attn_gate.weight",
+      "blk.5.attn_q.weight",
+      "blk.5.attn_k.weight",
+      "blk.5.attn_v.weight",
+      "blk.5.attn_output.weight",
+      "blk.5.ffn_down.weight",
+      "blk.5.ffn_gate.weight",
+      "blk.5.ffn_up.weight",
+      "token_embd.weight",
+      "hrm.z_l_init"
+    ]
+  }
+}

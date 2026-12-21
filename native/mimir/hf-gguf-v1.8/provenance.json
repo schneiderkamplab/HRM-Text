@@ -1,0 +1,62 @@
+{
+  "source_repo": "danish-foundation-models/DFM-Mimir-v1.8",
+  "source_revision": "30485dbad6f3ce50d09eaa963b8a8fce53a4290c",
+  "source_hashes": {
+    "model.safetensors": "07e031ed49b740591a97039de4bad73e46f2818ee9d244631dabb6ad82190c27",
+    "config.json": "434266be0547ef2c84dd6df984b736dbfae46a268fce6aeefecf5bb09b4e96e7",
+    "tokenizer.json": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6",
+    "tokenizer_config.json": "997d955bac6db71192dec60bbb6a316fd2c75669ff2b05827c11b8f300b0aa3b",
+    "chat_template.jinja": "dd2ee955c6d6808406a058518ca50c922a184f46ffbe8eaa508bf68d9f012958",
+    "LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+  },
+  "converter_repo": "https://github.com/schneiderkamplab/llama.cpp",
+  "converter_revision": "1c979346d78804cf1635a509b3b689a58e5a2546",
+  "bf16_export": {
+    "command": [
+      "/home/ucloud/miniforge3/envs/hrm/bin/python",
+      "/var/tmp/mimir-gguf-v18-work/llama.cpp/convert_hf_to_gguf.py",
+      "/work/dfm/HRM-Text/logs/releases/mimir-v1.8-20261116/DFM-Mimir-v1.8",
+      "--outtype",
+      "bf16",
+      "--model-name",
+      "DFM Mimir v1.8",
+      "--outfile",
+      "/work/dfm/HRM-Text/logs/releases/mimir-gguf-v1.8-20261123/DFM-Mimir-v1.8-GGUF/dfm-mimir-v1.8-bf16.gguf"
+    ],
+    "format": "BF16",
+    "gguf_sha256": "0f828757ab14dd45ea86a81782c2d0b6815b3634f937290aa58b020ef89de845",
+    "bit_exact_reference": null,
+    "tensor_count": 259,
+    "bytes": 3588301408,
+    "llama_revision": "1c979346d78804cf1635a509b3b689a58e5a2546",
+    "source_sha256": {
+      "llama.cpp/convert_hf_to_gguf.py": "e9a1da876330bbce9687541ab31736542a01b4ac43c6686126514a50f122fb7f",
+      "llama.cpp/conversion/hrm_text.py": "c71b5cfbe3a134829720bff8edbe221efc90bc5e64c93163718ce9fa6097d2fa",
+      "llama.cpp/conversion/base.py": "06148173441afd87d206e40e0d716d7eae087ca11f38c680073ab3ca4b27354b",
+      "llama.cpp/convert_hf_to_gguf_update.py": "deec8e4146a7085ca7f28d02364717375ec4e88604b36505501cb669f0d402a4"
+    },
+    "input_sha256": {
+      "LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "chat_template.jinja": "dd2ee955c6d6808406a058518ca50c922a184f46ffbe8eaa508bf68d9f012958",
+      "checksums.json": "d2e3a8e129c8bcf6ce7b411f960c8f067872924c1a9b06f98c2bca0933bbc621",
+      "config.json": "434266be0547ef2c84dd6df984b736dbfae46a268fce6aeefecf5bb09b4e96e7",
+      "model-verification.json": "7a1c135ef6d406de1aa68418bccd3b297cb34b7d240da6d774d15e7c643e0fbb",
+      "model.safetensors": "07e031ed49b740591a97039de4bad73e46f2818ee9d244631dabb6ad82190c27",
+      "server-smoke.json": "b865cd2930d90b8ed13012866e11251a38eb8c1f0a045779223d08c2f1b7e7e1",
+      "tokenizer.json": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6",
+      "tokenizer_config.json": "997d955bac6db71192dec60bbb6a316fd2c75669ff2b05827c11b8f300b0aa3b"
+    }
+  },
+  "quantization_source": "dfm-mimir-v1.8-bf16.gguf",
+  "quantizer_sha256": "16630ff2ca2d1ab0229a90337d689819780e46ae8c9ccd67e321efaa0caba3b5",
+  "client_sha256": "b19fdc4d2020191a29fa50dbcd2b15935c215483c6f10a24ff409b3bf034e1be",
+  "quantization_threads": 8,
+  "quantizations": [
+    "Q8_0",
+    "Q4_K_M"
+  ],
+  "qualification_scripts": {
+    "qualify.py": "71dcc54fd84971327f88656f7753dbf04a73db0e440b3b67eff1e39d756ed331",
+    "verify_weights.py": "54b958878d8ec75a2e840545f0145960c8881bb5071d743edb7ccc214c2c6200"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "danish-foundation-models/DFM-Mimir-v1.8-Mini-GGUF",
+  "revision": "5ae6f421a2c808f1e48795a788adf5f69f9c49c3",
+  "public": true,
+  "files": [
+    {
+      "file": "LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "bytes": 11356
+    },
+    {
+      "file": "README.md",
+      "sha256": "185a290645448fc4c75e1e9749742ef1df3ca5915fec77da68a22064486ce980",
+      "bytes": 2785
+    },
+    {
+      "file": "SHA256SUMS",
+      "sha256": "c19bd4b7352488ad726254560d108b52a814401cff67b3db83a710132d440c77",
+      "bytes": 290
+    },
+    {
+      "file": "dfm-mimir-v1.8-mini-bf16.gguf",
+      "sha256": "b4badeb77ab73fad9916b71a2bb5ab213f035a7808a6f3ff0b5f3ae5a6a3799d",
+      "bytes": 1421931424
+    },
+    {
+      "file": "dfm-mimir-v1.8-mini-q4_k_m.gguf",
+      "sha256": "9a7148ecdf8d405cf440a444389d25dd0e06e4d21bb34c3bc7d6217901dcf3f3",
+      "bytes": 487289760
+    },
+    {
+      "file": "dfm-mimir-v1.8-mini-q8_0.gguf",
+      "sha256": "5c710e30f918368377a7a36239ad65eade37531647e7aa8489074e0aeb6a2b11",
+      "bytes": 762311584
+    },
+    {
+      "file": "provenance.json",
+      "sha256": "33e7ba869079d808e9e47b09e2776d5c4749a96d072989dbe9444d3f97009ba4",
+      "bytes": 3648
+    },
+    {
+      "file": "validation.json",
+      "sha256": "7a2053b7e8c1baba7a1299ecd8a300fe198fcf5ab4946901c34abffc80463582",
+      "bytes": 7514
+    }
+  ]
+}
