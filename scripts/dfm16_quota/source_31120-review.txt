@@ -1,0 +1,16 @@
+da 31120 pass The interrupted countdown earns the joke and the quotation matches.
+da 31121 pass The teacher's red note sets up Alice's straight-faced excuse.
+da 31122 pass The second trial shows what Alex learned without unsafe handling.
+da 31123 pass The missing roof becomes a deliberate choice in the drawing.
+da 31124 edit The change from a vertical jet to an arc through a hole needs a tilt.
+da 31125 pass The falling stones justify the retreat and the tapping draws the hatchling along.
+da 31126 pass The borrowed scarf and long pause pay off in the last line.
+da 31127 pass The repeated gesture connects the two arrivals and motivates the inference.
+en 31120 pass The flower demonstrates the ending at the listener's feet.
+en 31121 pass The cape works as a height marker and the answer states its assumption.
+en 31122 edit The door slams shut before the friend seems able to see the other tile.
+en 31123 pass The pollen evokes a memory while the breeze leaves room for magic.
+en 31124 pass The chase identifies the dots and the answer isolates the habit.
+en 31125 edit The rules and plans sentence trails into a loose list and the rock alert lacks a source in the blackout.
+en 31126 edit The switch from third person to my other hand is abrupt and the other glowing stones undermine total darkness.
+en 31127 pass Shells lift the lock and the spinning record shows the treasure being shared.

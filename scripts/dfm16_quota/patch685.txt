@@ -1,0 +1,8 @@
+en 6749 pass Running gives Leo a taste of flight.
+en 6750 pass Key unlocks spring.
+en 6751 pass Rag doll reaches neighbor.
+en 6752 pass Shade line welcomes tree.
+en 6753 pass Map returned for next explorers.
+en 6754 edit Through starting is awkward.
+en 6755 edit Skips introducing stones and actual throw.
+en 6756 pass Singing triggers visible flowers.

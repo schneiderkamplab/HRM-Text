@@ -1,0 +1,2 @@
+en 30625 pass The pollen clue now stands alone with matching punctuation.
+en 30628 pass The jar holds the described beans and their appearance is fully specified.

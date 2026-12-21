@@ -1,0 +1,16 @@
+da 33016 pass The boy supplies a memory and the harbor master retrieves the tarp while rescuers handle the whale.
+da 33017 pass special-style The oath raises the register while keeping the practical shoelace joke.
+da 33018 edit The knocks come from the ceiling but the shutter hits a wall and the view through a hole is awkward.
+da 33019 edit special-devices The metaphor is apt but the prompt quotes an awkward fragment missing the verb.
+da 33020 pass special-content The giant now narrates and sows while Lena makes the holes.
+da 33021 pass The whispered words start the story about the two friends as promised.
+da 33022 pass special-language Three sentences shift to present and explicitly name Jean as the wearer.
+da 33023 pass The open hand reverses the stated invisibility condition.
+en 33016 pass special-style The click, bell comparison and tears add sensory and emotional detail without losing the song.
+en 33017 edit special-content The snake perspective works but the pronouns in the opening bargain obscure who hands over the flower.
+en 33018 pass special-content Three sentences change the child and pet consistently including the meow and the friends.
+en 33019 pass special-devices The exact music simile supports the inference about the artist's pleasure.
+en 33020 pass The contrast with her brother is anchored by her wish to help.
+en 33021 pass special-language Holds, hangs and puts shift the two sentences to present while keeping the actions.
+en 33022 pass The turtle's joke confirms the bell and the duration.
+en 33023 pass special-style Short clauses preserve the catch and the teaching memory without the comparison.

@@ -1,0 +1,4 @@
+da 30474 pass Her wish that Signe had seen the dog explains the phone call.
+da 30475 pass The answer gives the boy's exact reply without assuming volume.
+da 30476 pass The call and the animal's action are clearly distinguished.
+da 30477 edit The shortened advice removed the only reference to a screen but the answer still specifies one.

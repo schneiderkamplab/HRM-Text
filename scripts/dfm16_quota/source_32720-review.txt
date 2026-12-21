@@ -1,0 +1,16 @@
+da 32720 pass The rabbit says yes with a hint about whispering that preserves the garden's secret.
+da 32721 pass The herring completes the circle as the pearl requires.
+da 32722 pass Two first-person sentences show how the final word leads to the chorus.
+da 32723 pass The caption invites the sister to stand guard and leaves the photo intact.
+da 32724 pass The letter addresses the moon and recalls both the dance and the retreating town.
+da 32725 pass The route ends at the pear tree where the tin protrudes from the soil.
+da 32726 pass The butterfly guides Kim behind the hedge before the flowers listen.
+da 32727 pass The toy resembles her brother's and its open mouth inspires the sandwich.
+en 32720 pass The notebook records the short flight and flower measurements without a fabricated number.
+en 32721 pass A warm patch of water is a concrete marine pleasure in the turtle's voice.
+en 32722 pass Principal Potato preserves the invitation and ties the joke back to the lunch tray.
+en 32723 pass Mia narrates from the return onward with both quotes unchanged and the tide filling the holes.
+en 32724 pass The audible tapping gives the villagers a rhythm without changing the spell.
+en 32725 edit Sitting on their hands can be figurative. Give an unambiguous visual detail for the corrected report.
+en 32726 pass The whispered warning preserves the movement and fits Alex following.
+en 32727 pass The store window shows the past and the apology begins in the present.

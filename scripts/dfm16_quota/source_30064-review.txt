@@ -1,0 +1,16 @@
+da 30064 pass Sunbeam makes reading magic visible.
+da 30065 pass New sketch mirrors gesture of kindness.
+da 30066 edit Check comma before til in final line for consistent start commas.
+da 30067 pass Imagined old age distinguished from walk home.
+da 30068 pass Grandmother suggests listening before laughter.
+da 30069 pass Hungry line uses candy castle naturally.
+da 30070 pass Two helpers explicitly join Mia.
+da 30071 pass Feather and nut correctly attributed.
+en 30064 pass Answer limits claim to painting scene.
+en 30065 pass Smell triggers memory before dog arrives.
+en 30066 pass Corrects mistaken attribution to Alex.
+en 30067 pass Map half explains torn edge.
+en 30068 pass Front row perspective stays with Leo.
+en 30069 pass Smile on knight connects to swing repair.
+en 30070 pass Relieved line suits traveling storyteller.
+en 30071 pass Distinguishes thought of line from actual quotation.

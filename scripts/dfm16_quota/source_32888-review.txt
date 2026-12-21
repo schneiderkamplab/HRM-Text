@@ -1,0 +1,16 @@
+da 32888 pass Jean uses her snout to align the stone with its engraved star.
+da 32889 pass The smoke leads the boy to predict a fiery hiccup.
+da 32890 pass Two first person log sentences correctly place the sea overhead and trees beneath.
+da 32891 pass The curse forces the prince to keep walking when sunlight hits him.
+da 32892 pass Samuel gathers stones while Mia collects leaves.
+da 32893 pass The girl promises to check the landscape when the map fails.
+da 32894 pass The boy switches to first person past tense from the bite through swallowing and silence.
+da 32895 pass The invitation mentions stone and den and avoids revealing the spring.
+en 32888 pass The four-word title includes Window and captures the painting's opening into darkness.
+en 32889 pass The stone rolls out of the last envelope into her lap.
+en 32890 pass The baker orders a story with an extra helping of pirates.
+en 32891 pass Alice throws the distraction and the squirrel carries the nuts.
+en 32892 pass Empty pockets prompt the search before she returns with coins.
+en 32893 pass Lena signs the new letter asking for binoculars and a blanket.
+en 32894 pass The question stays verbatim within a fully first person landing.
+en 32895 pass Alice names Emmanuel in a single tag question about the map.

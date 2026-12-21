@@ -1,0 +1,16 @@
+da 31560 edit The clock needs to establish the repeated minute earlier and the first attempt should explain forgetting.
+da 31561 edit The question presupposes breath holding when the narrator only nearly stops.
+da 31562 edit Besøg på øret is a strained way to ask which animal the butterfly lands on.
+da 31563 pass The lemon boat and its river are distinct and the screen gag works.
+da 31564 pass The clue about school hours leads to the moonlit discovery.
+da 31565 pass The loose plank links the possible future to an immediate choice.
+da 31566 edit Det hele gået ud for hende is vague and awkward in context.
+da 31567 edit The notes should convey thanks explicitly or the answer should avoid the claim.
+en 31560 pass Talking through the repair sets up the relief of hearing another voice.
+en 31561 pass The moving line resolves into a picnic procession.
+en 31562 pass Revealing the map and offering shares make the decision clear.
+en 31563 pass The rolling letters return the magic to the hallway.
+en 31564 pass The matching star and telescope explain how the lovers recognize each other.
+en 31565 pass The cake shield makes Mia the hero of her kitchen adventure.
+en 31566 edit The miniature librarian needs to leave the page before the real librarian can shake her loose.
+en 31567 pass The reversed command gives the stone the last laugh.

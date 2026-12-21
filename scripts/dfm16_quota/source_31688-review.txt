@@ -1,0 +1,16 @@
+da 31688 pass The mouse's quoted question anticipates the need for the badger's basket once the butterflies emerge.
+da 31689 edit The fence and weeds have a clear link but the yellow lawn needs time to go to seed before the wind can carry white parachutes.
+da 31690 pass The rolling fruit provides both the physical clue and an unambiguous answer before the snoring callback.
+da 31691 pass Shared fear and the repeated walk support the tentative explanation of their companionship.
+da 31692 pass Lena tells the diving tale and Alex holds the shell underwater to reveal the street.
+da 31693 pass The discarded washer supplies the panels and the school roof pays off the unexpected aerial view.
+da 31694 edit The boy in the drawing holds a stone without specifying that he raises it in the same pose as Bo.
+da 31695 pass The rabbit's exact question leads naturally to the carrot lunch in the fantasy flight.
+en 31688 pass The shell-shaped rock conceals the eight prizes and Kim's arms echo the count.
+en 31689 edit The seal-sized gap is hard to miss on repeated trips and the visitor's second hole feels contrived at that scale.
+en 31690 pass The guide chooses the direction and the oak's own memory answers the age question with a wink.
+en 31691 pass The note satisfies Samuel's preference while the pancakes support the inference that he was already happy.
+en 31692 edit The opening leaves the friends at breakfast unexplained and Ben's red pencil is only implicitly identified as his special treasure.
+en 31693 pass Holding opposite ends of the map establishes the reader's role before the paper plane flight.
+en 31694 pass The outdoor tour question matches verbatim and the teacher's class gives the plan an audience.
+en 31695 pass The glowing whale and stars motivate both the curtain and the darkened room.

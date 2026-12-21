@@ -1,0 +1,4 @@
+da 30236 pass Speech is explicitly attributed to the hero who lifted the car.
+da 30234 pass Ink and writing supported by last line and ambition.
+da 30235 pass Transparent shield explains simultaneous visibility and protection.
+da 30239 edit Prompt now implies the friend helps the requesting parent's son instead of Alex.

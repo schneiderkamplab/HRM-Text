@@ -1,0 +1,5 @@
+da 31984 pass The principal's question adds a clue without resolving the mystery.
+da 31985 edit The prompt specifies night but the workshop encounter still takes place in the evening.
+da 31988 pass The bow and the sneeze come from the back and the answer remains tentative.
+da 31989 pass The dancers stop when the moon is obscured and resume at the last brushstroke.
+da 31991 pass The golden petal trail starts the requested tale and the size comparison is exact.

@@ -1,0 +1,8 @@
+en 4363 pass Extra piece opens drawer instead of completing puzzle.
+en 4365 pass Three coins sprout three new map trees.
+en 4366 pass Two trowels show reconciliation.
+en 4367 pass Girl and fish trade a ride for star names.
+en 4369 pass Misleading notice prompts public correction.
+en 4370 pass Painted fish swim while children sleep.
+en 4371 pass Anonymous memory becomes part of the mural.
+en 4372 pass Pocketed sugar returns with traveler.

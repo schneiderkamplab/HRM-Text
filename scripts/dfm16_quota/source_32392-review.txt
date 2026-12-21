@@ -1,0 +1,16 @@
+da 32392 pass The burr makes the fox's advice practical and the shared dance answers the opening.
+da 32393 pass The yellow coat works both as armor and a snug way to carry the cat.
+da 32394 pass The song and his red ears make the change from joking to trust concrete.
+da 32395 pass The call button explains the long wait and the smaller one produces two distinct effects.
+da 32396 pass The cook's exaggerated battle turns neatly on his everyday work.
+da 32397 pass The wind remains the only listener and the squirrel's priority is clear.
+da 32398 edit The joint costume still looks like two disconnected outfits and the shouted line needs a smoother lead in.
+da 32399 pass The order of wishes is clear and the misplaced genie delivers the laugh.
+en 32392 pass The field explains why this wall matters and the fruit baskets recall the first kindness.
+en 32393 pass The striped shell establishes the guide's colors and Lena's keepsake.
+en 32394 edit The boy already talks so coming to life needs a visible physical change.
+en 32395 pass Both skills matter and the last groan shows how lunch undermines the scouting.
+en 32396 edit The last line introduces music that has never been heard in the scene.
+en 32397 pass The joke has a second painful meaning and the pod anchors the memory.
+en 32398 pass The box is under cover and the still noses leave the outcome open.
+en 32399 edit The disappearing lily pad aside is confusing and the final catch is missing.

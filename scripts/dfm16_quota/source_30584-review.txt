@@ -1,0 +1,16 @@
+da 30584 pass The name on the locked box sustains the mystery and the pots explain the roses.
+da 30585 pass One grain per trip leads naturally to one pile each day.
+da 30586 pass The museum photo explains the expectation and the plants spring back.
+da 30587 pass The exact exclamation links starlight with the cloud's last rain.
+da 30588 pass The old letter and grandmother's interjection give distinct roles.
+da 30589 pass The reversal puts Jose on the leash and explains the kite's freedom.
+da 30590 edit Ringede det i hundrede små klokker af regn is strained in the closing line.
+da 30591 pass The pencil returns attention to the childhood label after testing.
+en 30584 pass Silence reveals the pendant by sound as requested.
+en 30585 pass The second hero inspires Kim to give others a turn.
+en 30586 pass The lunch call returns Alex before we learn about the voyage.
+en 30587 edit The question about what appears or can be heard is unnecessarily labored.
+en 30588 pass The river clue fits the cliff's repeated words.
+en 30589 pass The eight slippers adapt a specific gesture to Glim's world.
+en 30590 pass The answer distinguishes event order from narrative order.
+en 30591 pass The quote isolates his explanation and his admission helps break the ice.

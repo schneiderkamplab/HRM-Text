@@ -1,0 +1,16 @@
+da 32968 edit The signal works but the source of the paint is missing from the list of supplies.
+da 32969 pass The cautious invitation respects the uncertainty of a distant view.
+da 32970 pass Samuel's voice covers exactly the requested span ending at the change.
+da 32971 pass Tree and thief are separate agents and the answers match.
+da 32972 pass The title links dance and a lifetime through the two paintings.
+da 32973 edit Clarify that the shiny metal is visible from outside the closed chest.
+da 32974 pass The tracks address the stated fear and motivate staying longer.
+da 32975 pass A shared mishap finally gives him an inside joke of his own.
+en 32968 pass The five-word warning plays on the edible rocket.
+en 32969 edit The diary's second sentence leaves the pronoun for the path maker ambiguous.
+en 32970 pass The single wish and spent stones make the consequence clear.
+en 32971 edit The plan is joint so asking who chooses the route is less precise than asking who draws it.
+en 32972 pass White petals and the moonrise both appear in the single replacement sentence.
+en 32973 pass The driver joke relies directly on the absurd half bus.
+en 32974 pass Family and home are named and the fin movement is explicit.
+en 32975 pass The first-person retelling keeps the snowball sequence and ends on the invitation.

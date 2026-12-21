@@ -1,0 +1,16 @@
+da 32136 pass The teacher's advice works literally and the children get a say in the bridge.
+da 32137 pass The named star anchors a tentative reading of Jean's hopes.
+da 32138 pass The blocked kitchen door brings the flight neatly back to play.
+da 32139 pass Exact request for help follows a separate admission of lying.
+da 32140 edit The plural boots make the singular reference to the returning boot briefly unclear and the opening doubles også and både.
+da 32141 edit Hvilke to aldre asks awkwardly for ages when the visions show stages of life.
+da 32142 edit The ship returns without an explicit move back outside and the alien's gender is assumed.
+da 32143 pass The telescope provides evidence while the answer leaves habitability open.
+en 32136 pass The stone lights the route and reveals a further destination.
+en 32137 pass The regret about college leads naturally to the drawing class.
+en 32138 pass The reversed squeak makes a playful start to trust.
+en 32139 edit The recognition question uses an awkward construction about recognizing someone in a smile.
+en 32140 pass The deliberate play is explicit and the teacher repeats the toe joke on himself.
+en 32141 pass The same blanket links the remembered night and the imagined return.
+en 32142 edit Explain why the compass points a different way on the return trip and avoid the repeated there.
+en 32143 edit The first visit is not clearly in the morning and the shadow itself is not a bear.

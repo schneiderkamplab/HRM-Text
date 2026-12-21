@@ -1,0 +1,8 @@
+en 5514 pass White patch inspires kitten name.
+en 5515 edit Mixed straight and curly dialogue quotation marks.
+en 5516 pass Smallest flower asks for another story.
+en 5517 pass Recovering garden matches watering title.
+en 5518 pass Broom and toolbox make promise concrete.
+en 5519 pass Dog and marigolds set terms for return.
+en 5520 pass Useless key closes fable on isolation.
+en 5522 edit Double while in quoted sentence.

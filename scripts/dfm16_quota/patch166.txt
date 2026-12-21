@@ -1,0 +1,11 @@
+en 3205 pass Lantern reveals temporary crossing.
+en 3206 edit Unintroduced maze and competing gate references.
+en 3207 pass Creaking branch returns bird.
+en 3208 pass Tiny ship lands on palm.
+en 3209 pass Whistle ends indecision.
+en 3211 pass Robot repairs in exchange for history.
+en 3212 pass Blackbird completes flute phrase.
+en 3214 pass School of fish provides rehearsal.
+en 3215 pass Blot becomes mountain.
+en 3216 pass Shared roll story followed by real food.
+en 3217 pass Boy takes over narration.

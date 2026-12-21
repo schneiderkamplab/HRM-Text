@@ -1,0 +1,16 @@
+da 33072 pass special-style Three short sentences preserve the classroom window, clouds and idea.
+da 33073 pass The tools are explicit and the warning closes the scene.
+da 33074 pass special-content The seller raises his voice over the cart and hears the child laugh.
+da 33075 pass The slowest swimmer leads by the deliberately inverted rules.
+da 33076 pass special-content Rosa takes over the discovery and chocolate coins keep the treasure edible.
+da 33077 pass special-devices The answer relates the comparison to individual flashes on the water.
+da 33078 pass special-style The eagle accepts the wager aloud with a boastful gesture.
+da 33079 pass The question prompts the beaver's recollection of the branch.
+en 33072 pass special-devices The reversal explains why a single step can last until sunset.
+en 33073 pass special-content Rita describes both the failed pull and the successful climb.
+en 33074 pass special-style The withdrawn hand and trembling fingers show reluctance without the forbidden word.
+en 33075 pass The chosen wooden fish echoes the fishing expedition.
+en 33076 pass special-devices The two adjectives share the correctly identified initial sound.
+en 33077 pass special-content The explicit alternate premise allows Maria to speak and retain the porch joke.
+en 33078 pass special-language Both finite verbs shift correctly with the leaves still shining.
+en 33079 pass special-language The translation retains all three materials and both color details.

@@ -1,0 +1,2 @@
+en 32776 pass The apology directly addresses the earlier instruction to stay away and asks for nothing.
+en 32777 pass The sword touches the knight while Samuel discovers he too is kneeling.

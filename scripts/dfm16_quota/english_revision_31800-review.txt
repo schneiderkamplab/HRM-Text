@@ -1,0 +1,3 @@
+en 31802 pass The sitter asks for a fresh portrait so the two images show different ages.
+en 31803 pass The summer visit motivates the letters and two friends complete the group of four.
+en 31806 pass The vertical marks fit the growth measurements and the color is explicit.

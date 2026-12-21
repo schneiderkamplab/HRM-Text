@@ -1,0 +1,5 @@
+en 32977 pass The report is distinct from the original readings and the warning concerns their crops.
+en 32978 pass The captain's gold warning grounds the contrast with a polite greeting.
+en 32979 pass The squirrel addresses the kite directly about the red ribbon.
+en 32981 pass One warm sentence offers forgiveness and tea as requested.
+en 32982 pass The explanation covers spelling and sound in separate sentences.

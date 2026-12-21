@@ -1,0 +1,16 @@
+da 31200 edit The ball changes on hitting the ground but then changes in her palm and the color clause is awkward.
+da 31201 pass The two landings contrast with the gradual lift and the stone explains the destination.
+da 31202 pass The offered hand and pause beyond the narrow passage imply a tentative reconciliation.
+da 31203 edit Three heads under one hat do not explain the shed-sized snowball or the giant body.
+da 31204 pass The shortfall and second crack both support the answer without claiming certainty.
+da 31205 edit The view from the summit does not establish that an echo needs a higher mountain.
+da 31206 pass His offer reverses the invitation and the pillow comes in useful.
+da 31207 pass The larger hiccup answers the friends and the little dinosaur's quotation is exact.
+en 31200 edit The answer says the bear started an hour early but the scene only shows when Mia arrived.
+en 31201 pass The five arms give a clear match and the siblings' roles stay distinct.
+en 31202 pass Seeing eyes without the root makes the need for light clear.
+en 31203 edit The dancers initially encircle the fountain without establishing where the fleeing men are relative to them.
+en 31204 pass The childhood stone and name support a careful inference about the museum.
+en 31205 edit The distant triangle of bottles is hard to picture as the caterpillar's legs.
+en 31206 pass Humming makes the hiding game fair and the excerpt answers precisely.
+en 31207 pass The crumbs supply a mouse-sized feast and the picnic explains their presence.

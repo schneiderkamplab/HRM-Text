@@ -1,0 +1,3 @@
+en 32931 pass The distinct subjects remove ambiguity about who jumps and who cheers.
+en 32932 pass The disappearing act quip relies directly on the hidden glow.
+en 32934 pass The four-word joke turns the crash into a bad landing.

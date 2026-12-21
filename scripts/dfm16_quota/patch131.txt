@@ -1,0 +1,11 @@
+en 2861 edit Mayor's crown and waiting guards lack context.
+en 2862 pass Breakfast letters address separation.
+en 2863 pass Footprints lead to observing visitors.
+en 2865 pass Fireflies leave open lanterns at bedtime.
+en 2866 pass Nose tag resolves fear.
+en 2867 edit Picnic motivation drops at cookie request.
+en 2868 pass Longest story signals commitment.
+en 2869 pass Broadcast thought catches thief.
+en 2870 pass Answering bell restores route.
+en 2872 pass Arch spans chasm to lighthouse.
+en 2874 pass Waterfall sigh settles bedtime.

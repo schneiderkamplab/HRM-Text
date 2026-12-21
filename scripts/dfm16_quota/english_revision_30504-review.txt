@@ -1,0 +1,4 @@
+en 30504 edit The picture replaces the dot but she still taps the now unexplained dot.
+en 30506 pass Iris both suggests postcards and offers the shared journey.
+en 30509 pass The extra pot on the cart explains the soil trail and village discovery.
+en 30510 pass The answer now identifies the king's habit in a separate sentence.

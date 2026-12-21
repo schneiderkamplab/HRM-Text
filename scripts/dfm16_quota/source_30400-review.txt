@@ -1,0 +1,16 @@
+da 30400 pass Paper poppy is explicitly held over the puddle and pulled away.
+da 30401 pass Lily spots the glint first and Kim retrieves the coin after helping her.
+da 30402 pass Golden rooster and crowing are visible and audible from the boat.
+da 30403 edit Replace the long leading question with a direct question about her hesitation.
+da 30404 pass The captain's plural question is distinguished from the mate's singular echo.
+da 30405 edit Clarify who is chasing whom before the stone announces the next turn.
+da 30406 pass Doll plays accordion while bear dances and the snoring fits bedtime.
+da 30407 pass Daily visits to the distinctive stream justify the rabbit knowing the route.
+en 30400 edit Include Mrs. Bell in the answer as well as identifying her occupation.
+en 30401 pass The answer preserves uncertainty about the second listener.
+en 30402 pass Permission even for birds contrasts with her own choice of tune.
+en 30403 edit Resolve the mermaid saying she cannot go back to sea before diving in.
+en 30404 pass The marked clearing explains how to return for the birthday picnic.
+en 30405 pass Boy's distress redirects the only wish and the train leads to play anyway.
+en 30406 pass Ordinary brush creates the image and magical brush animates it.
+en 30407 pass Weight and slipping over her eyes motivate the switch to dancing.

@@ -1,0 +1,3 @@
+en 32856 pass The route now includes backtracking to the stream after crossing it earlier.
+en 32857 pass Each battle costs a distinct memory and the knight addresses the sword directly.
+en 32862 pass The younger self appears only after the man answers the riddle.

@@ -1,0 +1,101 @@
+da 0 edit Kastessten typo and inheritance never recovered.
+da 1 edit Vague genstand and thief transformed without recovery.
+da 2 pass Ring explicitly turns shapeshifting trickster to stone.
+da 3 edit Stiffness less precise than explicit petrification.
+da 4 edit Tunge skridt mod græsset persists and source still unknown.
+da 5 edit Lyden lød repetition compounds original defect.
+da 6 edit Knitrende bål ramte hendes øre strained and quote punctuation.
+da 7 edit Blinks before closing eyes still inconsistent.
+da 8 edit Magical bubbles help but supplied opening repeated.
+da 9 edit Suste remains despite stronger closure.
+da 10 edit Suste still uncorrected.
+da 11 pass Painted star clearly distinguished from found stone.
+da 12 edit Echoed opening and ambiguous painted object.
+da 13 edit Fælles grin and telepathy unchanged.
+da 14 hold Fælles grin i sindet contradicts grief.
+da 15 edit Echoed opening and fog still sticks to path.
+da 16 edit Lå tungt og hang redundant.
+da 17 edit Kæmpede i luften vague after tipping back.
+da 18 pass Unsteady hover precedes catching wind.
+da 19 hold Storm still strands Lotte after loss of footing.
+da 20 edit Dolphin never carries Lotte to safety.
+da 21 edit Mother's voice as teller and hver gang placement awkward.
+da 22 edit Stjernestengraveringer awkward and title requires paintings.
+da 23 pass Knitrende bål corrects lexical interference.
+da 24 edit Return added but unprepared cave swim remains.
+da 25 hold Swims deeper into underwater cave instead of returning.
+da 26 pass Wife and framed picture now introduced in sequence.
+da 27 edit Frame still appears without setup.
+da 28 edit Løvstøvet unchanged despite plural hands.
+da 29 edit Løvstøvet unchanged and now shared cheek.
+da 30 edit Single bud still opens into flor.
+da 31 edit Flor persists and touching soil insufficient care.
+da 32 pass Lantern guides figures back to shared fire.
+da 33 edit Moving toward Elias does not show return to fire.
+da 34 pass Glødende corrected and crystal survives vision.
+da 35 edit Repeated opening and blackout consequence missing.
+da 36 hold Entire instruction echoed.
+da 37 edit Species missing and alt hvad comma absent.
+da 38 edit Bear points without reason and løftede poterne i fred odd.
+da 39 edit Truede med et brøl and peace gesture clash.
+da 40 edit Hulemandslandsby leaves De without antecedent.
+da 41 edit Hulemandlandsby malformed and De ungrounded.
+da 42 pass Ida expresses apology after door opens.
+da 43 edit Lunken fixed but mellem to murbrokker and milk for dog problematic.
+da 44 edit Stone transfer nested in pocketing and departure.
+da 45 pass Mads voices farewell and gives beach stone.
+da 46 edit Repeats opening before explaining letter writer.
+da 47 pass Children wait for own turn with repaired toy.
+da 48 edit Waiting for next child still cumbersome.
+da 49 pass Kom over clarifies fox's habit of taking things.
+da 50 pass Faldt over also conveys finding rather than obstructing.
+da 51 edit Dragon still trapped in deep pit as it replants tree.
+da 52 edit Dragon still steals tree again.
+da 53 edit Repeated opening and rabbit unrelated to first stroke.
+da 54 pass Quiet contrast now between robotic regularity and playful lights.
+da 55 edit Styrede controlleren fremad persists despite voice ending.
+da 56 edit Neither controller wording nor brother resolved.
+da 57 edit Hendes still unanchored.
+da 58 edit Same missing recipient and rules phrasing.
+da 59 edit Canvas still appears in ruins without being packed.
+da 60 edit Journey longer but no transport of canvas.
+da 61 pass One wish introduced before thinking of lonely friend.
+da 62 edit Wish not introduced before sending.
+da 63 edit Om hvem der clause lacks consistent commas.
+da 64 edit Lie unspecified as before.
+da 65 pass Gik ind provides transition before painting.
+da 66 pass Entering house grounds turn toward painting explicitly.
+da 67 edit Opening echoed and dusty box remains.
+da 68 edit Echoed start and damp hole reinforces contradiction.
+da 69 pass Quiet return from transformations avoids earlier repetition.
+da 70 pass Regnsky corrected and painted sun dispels cloud.
+da 71 edit Ved sin side still refers to dog itself.
+da 72 edit Ellers stille still followed by clatter and stegte kager.
+da 73 edit Stegte kager remains odd and flute starts without entry.
+da 74 edit Søgte tryghed i hendes håndflade still awkward.
+da 75 edit Chair placement retained and finding echoed as plot.
+da 76 hold Unmotivated forgotten flowerpot and drink on chair.
+da 77 pass Setting sun casts long shadows before cat heads home.
+da 78 edit Sudden sunset retained.
+da 79 edit Roret glide and ships in depths still awkward.
+da 80 edit Dem and steering errors both retained.
+da 81 pass Notebook explicitly handed over before lift-off.
+da 82 edit After takeoff sequence remains.
+da 83 edit Deletes entire fiction collection without clear reason.
+da 84 edit Slette falske facader still forced.
+da 85 edit Mærkede hvordan lys føltes redundant.
+da 86 edit Duvet and negation remain.
+da 87 edit Map is not hidden and rough parchment called paper.
+da 88 pass Almost forgotten whimper leads to sleeping pet.
+da 89 hold Whole reader prompt copied and multiple baskets remain.
+da 90 edit Kravle ud fra de tørre sten awkward after flooding.
+da 91 edit Opening repeated despite corrected idiom.
+da 92 edit Arbitrary suitcase photo and comma before og lukkede.
+da 93 edit Message motivation still absent and same extra comma.
+da 94 edit Den nye stjerne remains unintroduced.
+da 95 edit Fangede already landed star redundant.
+da 96 pass Catches a falling star from the shower to restore light.
+da 97 edit Jagtede et kort persists.
+da 98 edit Repeated opening and map chase remains.
+da 99 edit Det sidste stykke and der lå det unnatural for puzzle brik.
+da 100 edit Missing comma before inden and meandering piece reference.

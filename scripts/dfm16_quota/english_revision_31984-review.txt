@@ -1,0 +1,3 @@
+en 31986 pass The rhyming tale now introduces the verses and the recurring tune.
+en 31987 pass The dated portrait places Alex above the door during his first search.
+en 31990 pass Posting the map makes the next hunt possible and follows the box's instructions.

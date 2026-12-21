@@ -1,0 +1,16 @@
+da 32784 pass The line offers to close her eyes and leaves the transformation to the dinosaur.
+da 32785 pass Tue describes the line extending from the bottom point after the rockfall in one sentence.
+da 32786 edit The question presupposes Alex uses the spoon. Show him digging with it.
+da 32787 pass The memory and his decision to return home explain why the confession must be repeated.
+da 32788 pass The reply proposes three and retains the bench.
+da 32789 pass Two first-person sentences connect size with passage through the narrow crack.
+da 32790 pass The little girl invokes the old story when the hero tires.
+da 32791 pass The requested postscript starts correctly and invites Alex to share soup at the neighbor's.
+en 32784 pass Lily notices the gap before she jumps and the retelling stops there.
+en 32785 pass The new punch line uses the bookmark and the book's spine.
+en 32786 pass William is quoted in the note despite Leo knowing the boy as Will.
+en 32787 pass Luis draws the boat while the librarian prints the label.
+en 32788 pass Four words explicitly celebrate the map's survival.
+en 32789 pass The muddy knee and me rhyme supplies a playful direct answer.
+en 32790 pass Both options remain and the first-person account ends on Maria's decision.
+en 32791 pass The drum attracts the neighbors while the boy remains in his room.

@@ -1,0 +1,4 @@
+da 7315 pass The brief landing turns Ida's jar into a lantern.
+da 7316 pass Singing into the shell prepares its appearance at waking.
+da 7319 pass The conversation under the oak resolves the winter misunderstanding.
+da 7321 pass The fish light up and the song resumes when the star returns.

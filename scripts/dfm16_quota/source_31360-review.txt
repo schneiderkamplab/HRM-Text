@@ -1,0 +1,16 @@
+da 31360 pass The blank space invites a continuation and the answer marks the inference as tentative.
+da 31361 pass The new map shifts the chest indoors and the returning plates measure attendance.
+da 31362 pass The present tense holds throughout and the mouse's invitation is quoted exactly.
+da 31363 pass The shoes suggest another try without erasing the missed shot.
+da 31364 pass The ghost teacher delivers the wordplay and Kim raises her hand.
+da 31365 edit The pilot has leverage but the plan needs to explain why they can still reach the town and how unloading helps.
+da 31366 edit Buying tickets does not explain why he can relax when he still needs to collect a suitcase and catch the train.
+da 31367 pass The two paws at Peter's chin and the girl's explanation establish the name.
+en 31360 edit Gems that only shine in darkness should already be visible away from the newly arrived patch of sunlight.
+en 31361 pass The stew spoon returns as a drumstick once the food is gone.
+en 31362 pass The empty square motivates the visits and the knocking tune brings a response.
+en 31363 pass The matching constellation prompts the boy's exact question.
+en 31364 pass His private dance helps her join and he brings her hop back with him.
+en 31365 pass The flower sniffs first and the windy sneeze follows naturally.
+en 31366 pass Each local legend answers the other's question through the shared bottle.
+en 31367 edit The empty hand suddenly holds a ring without explaining how it got there.

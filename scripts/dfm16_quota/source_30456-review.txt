@@ -1,0 +1,16 @@
+da 30456 pass The exclusive power to close the gate explains her choice and the game map enables the move.
+da 30457 edit Smooth the final exclamation about how many searchers she sees.
+da 30458 pass The remembered invitation makes clear that the friend is still away.
+da 30459 pass The apples and waltz are explicit and Peter's first fall earns the joke.
+da 30460 pass The kitchen wish tests the mirror and brings his mother into view.
+da 30461 pass The same tit that tried the stone points out the leftover seeds.
+da 30462 pass The rope and single board leave two boards for the other toy.
+da 30463 pass The quotation matches Anne's appeal and the dropped badge shows his choice.
+en 30456 pass The guide names Dreamland and the small gesture conveys a giant's long stay.
+en 30457 edit A pile of dry leaves surviving a raging storm on an exposed step distracts from the ambiguous ending.
+en 30458 pass The familiar kitchen dance makes the song personal.
+en 30459 pass Exact self-mocking line and the roar resolves the tin can request.
+en 30460 pass The interrupted tale concerns construction in a single night.
+en 30461 pass The scarf end brushes his cheek and the answer specifies his teeth.
+en 30462 pass The fleeting glimpse explains both warmth and sadness.
+en 30463 pass The short reply comes immediately before Kim changes back.

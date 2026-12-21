@@ -1,0 +1,6 @@
+da 5542 edit Stranded comma after En aften.
+da 5543 pass Billens vej afslører mønten.
+da 5545 pass Clara slutter sig til Elias efter bålet.
+da 5548 pass Kronbladene er i hånden før hun slipper dem.
+da 5549 pass Stenen åbner vej til skyggerne.
+da 5551 pass Peter ankommer til det tomme rum.

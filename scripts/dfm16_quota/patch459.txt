@@ -1,0 +1,5 @@
+da 5583 pass Musen dukker op på gardinstangen.
+da 5584 edit Milles næsetip bør være sin næsetip.
+da 5586 pass Lyset gør vinterturen lettere.
+da 5588 pass Gæs som alarm giver den efterspurgte sære lyd.
+da 5591 pass Skikkelsen hjælper Alma med at lytte.

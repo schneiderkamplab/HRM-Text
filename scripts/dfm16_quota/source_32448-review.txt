@@ -1,0 +1,16 @@
+da 32448 pass The children mark their arrival and the teacher checks the number in a concrete way.
+da 32449 pass The bouquet arrives before the ribbon cutting and the mother sets the task.
+da 32450 pass Shared fear motivates the invitation and the shadow's tale reverses the perspective.
+da 32451 pass The cars and cloths turn a spill into a rescue game and the answer identifies the juice.
+da 32452 edit The long reach from verdener to dem and the shift to an implied recollection make the opening hard to parse.
+da 32453 pass The engine joke carries into the rescue and the final squabble fits the friends.
+da 32454 pass The shell has an adventure to tell and its description as a house suits the audience.
+da 32455 pass The first poppy brings the bell and the flowers echo it at the celebration.
+en 32448 edit The big stone cannot still be by the door if the visitor is rolling it home outside.
+en 32449 edit The robot walks before losing wheels and the frozen scene does not clearly establish who drew the dent.
+en 32450 pass The earlier prank sets up the last chocolate and the interpretation follows from it.
+en 32451 edit The breakfast ending could imply a real dragon learned to read rather than a new drawing.
+en 32452 pass Returning the accidental find demonstrates restraint and gives the spirit a reason to trust.
+en 32453 pass The plan and the key split the discoveries between the two friends.
+en 32454 pass The nose in the sketch makes the old friendship personal and the scene stops at the decision.
+en 32455 edit Six waiting arms echo six legs in a confusing way without identifying the recipient.

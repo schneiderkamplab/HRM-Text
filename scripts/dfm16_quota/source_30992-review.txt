@@ -1,0 +1,16 @@
+da 30992 pass The empty pot and the coin suggest a link without explaining the magic away.
+da 30993 edit Explain how the friends know the secret despite a sealed envelope and confirm the sender.
+da 30994 edit Give the young man a reason to search beyond the gate with her.
+da 30995 pass The shared apple gesture cues the repeated invitation.
+da 30996 edit Put the father aboard for the overnight search and make the log entry more specific.
+da 30997 pass The limp identifies the visitor before the light reveals his face.
+da 30998 pass The extra mitten makes the final memory tangible and the plea matches.
+da 30999 pass The fallen tree explains both the dry stream and the flooded meadow.
+en 30992 edit Establish how the notebook sits in the tree before the wind catches the pages.
+en 30993 pass The butterfly's pause gives the girl permission to take her time.
+en 30994 edit Replace the passive digging description and establish the crew as pirates earlier.
+en 30995 pass The shy rabbit initiates a return visit with a precise question.
+en 30996 edit Show the boy stepping through the book as requested.
+en 30997 edit Fix the arrival wording that suggests both friends are visiting.
+en 30998 edit Replace abstract mixed emotions with the physical sensation of the ride.
+en 30999 pass The backward sequence and translucent hands build the fear of disappearing.

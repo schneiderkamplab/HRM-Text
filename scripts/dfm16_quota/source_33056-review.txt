@@ -1,0 +1,16 @@
+da 33056 pass The soldier shares his losses without resolving the husband's fate.
+da 33057 pass special-language Three present forms keep the same sequence in a historical present.
+da 33058 pass special-devices The answer identifies the connector and visualizes the lights in the dark.
+da 33059 pass The slippers suggest an indoor visit and the answer marks it as inference.
+da 33060 pass special-content A thorn explains the visit and the knight still drives the dragon away.
+da 33061 pass The puppet is distinguished from the newly reunited siblings.
+da 33062 pass special-style Three distinct color compounds add detail to the lamps around the stall.
+da 33063 pass The flash and pulse are explicitly synchronized.
+en 33056 pass special-devices The emotional reading connects the songs to the return home.
+en 33057 pass special-content The bell carries the voice back at dusk while the fairy remains free.
+en 33058 pass special-language The idiomatic Danish preserves both hands and the hiding gesture.
+en 33059 pass The door reappears in a specifically named wall.
+en 33060 pass special-devices All three quoted words begin with the identified consonant sound.
+en 33061 edit special-style The new smell of decay loses the original sweetness despite the instruction to keep the smell.
+en 33062 pass special-content The roles swap without changing the letter's direction or question.
+en 33063 pass special-language The three main verbs shift and the participle remains appropriate.

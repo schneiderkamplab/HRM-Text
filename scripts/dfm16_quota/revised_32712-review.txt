@@ -1,0 +1,5 @@
+da 32713 pass The fox recognizes the trap from inside it and gives the same answer in his own voice.
+da 32714 pass The apple tree and the rabbit's discovery explain the fox digging in the snow.
+da 32716 pass The replacement is limited to the requested flight question and exact speech tag.
+da 32718 pass The four sentences shift both tense and viewpoint with the endpoints now explicit.
+da 32719 pass The new line conveys sadness over separation without reversing his decision.

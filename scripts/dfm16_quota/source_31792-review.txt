@@ -1,0 +1,16 @@
+da 31792 pass Seeing his father among past visitors gives Birk a reason to bring his class instead.
+da 31793 pass The band and dots distinguish the stones and the gift fits the collection.
+da 31794 pass The dry ledge is Lena's own discovery and the mirror answers the inscription.
+da 31795 pass The reply repeats Peter's old joke and the outgoing text matches exactly.
+da 31796 edit The idiom slog et smut is awkward for a tail movement and the dress on the rail distracts from the transformation.
+da 31797 pass The wagon labels answer the separate needs for milling and planting.
+da 31798 edit The kitten's home is unclear from above and the rabbit's kite comes out of nowhere.
+da 31799 edit The makeshift hut falls from an unspecified height and the song refers to knees after landing in grass.
+en 31792 pass The falling leaves make the obstacle concrete and the return lands on a leaf.
+en 31793 pass The advice is verbatim and the shared chorus shows a response to the gesture.
+en 31794 edit The regret concerns loneliness more than hiding the gold and the guide still directs them to dig in the wrong place.
+en 31795 pass The glint identifies the gem and the wish to tell her mother keeps grief present.
+en 31796 edit Entering a world that morning sounds as though Maria already knew she changed worlds before meeting the owl.
+en 31797 pass The order of the falls is clear and the note adds a personal invitation.
+en 31798 pass The ladder makes the choice immediate and the crew states its purpose.
+en 31799 edit The running off with stones is a deliberate choice but the apology only solves a walking speed issue.

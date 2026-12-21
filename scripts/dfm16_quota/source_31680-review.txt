@@ -1,0 +1,16 @@
+da 31680 pass The shared carriage count offers comfort without erasing Alice's loneliness.
+da 31681 edit The bracelets imply a party but the request for a celebration deserves a scene of its own.
+da 31682 pass The invitation to dream follows the closing book exactly and the boy makes room tonight.
+da 31683 pass The wrong bank and injury explain the retreat and losing the map makes the ending bleak.
+da 31684 pass The ant breaks the ice and the fox invitation shows Peter's new confidence.
+da 31685 pass The remembered listening game brings the familiar ferry sound into focus before the rain lifts.
+da 31686 pass The two sticks establish the arms and the dog's retrieval sets up the snowman's request.
+da 31687 pass The hand holding and interrupted introduction support Leo's hope of finding the girl.
+en 31680 pass The yellow seat leads to the tractor and the oversized hole earns the final question.
+en 31681 edit The follow-up asks about humor rather than cause and the answer assumes a memory of the telling rather than the voyage.
+en 31682 edit The bird needs lifting into a cup but then leads Mia away without a clear indication of how.
+en 31683 pass The brother's vigil grounds the inference and her trembling hands preserve the fear.
+en 31684 pass Nora explicitly asks her to stop and the tentative inference explains the exclusion.
+en 31685 edit The final mysterious rescuer is treated as familiar from the mother's story without an earlier mention of her.
+en 31686 pass The wind and reeds account for the disappearance and the flower gives the searchers a useful marker.
+en 31687 pass The loaf echoes the king's kindness and the unanswered knock preserves uncertainty.

@@ -1,0 +1,8 @@
+en 8468 edit Extra period outside the quoted question.
+en 8470 pass Red boots turn the muddy colors into a puddle.
+en 8471 edit Patterns repeated in consecutive sentences.
+en 8472 pass The seven candies let the brothers eat a rainbow.
+en 8474 pass The first drop connects her wish to the old story.
+en 8475 pass The humming flower makes the tree respond.
+en 8476 pass Eight knocks recall the underwater guide.
+en 8477 edit Missing comma after whispered before direct speech.

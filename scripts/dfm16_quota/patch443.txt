@@ -1,0 +1,9 @@
+da 5420 pass Duften forbinder stuen med krydderiboderne.
+da 5423 pass Blomsterne lokker pigen frem fra kummen.
+da 5425 edit Bær og perler er ikke tydeligt forbundet.
+da 5426 pass Næste brev bringer de syngende frø.
+da 5428 edit Vingen bøjede sig mangler det refleksive pronomen.
+da 5429 pass Blomsternes kommentar giver en morsom slutning.
+da 5431 pass Det sidste lys bruges til regnbuen.
+da 5432 edit Replacing the loss of Mia with shells changes the central event too much.
+da 5434 pass Lysene besvares inden naboerne mødes efter stormen.

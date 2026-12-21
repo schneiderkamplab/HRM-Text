@@ -1,0 +1,4 @@
+en 31200 pass The dance begins on arrival and the watch establishes the hour.
+en 31203 pass The position of the men by the fountain makes the encircling dance plausible.
+en 31205 pass The tunnel and bowling game now work as separate activities.
+en 31204 pass The wish to share his collection connects the jars to the museum.

@@ -1,0 +1,16 @@
+da 32984 pass The barrels mask the call and the heartbeat informs Alex's reassurance.
+da 32985 pass The formal question is neutral and leaves the stranger unidentified.
+da 32986 pass The sentence hides the narrator in the suitcase without repeating the heading.
+da 32987 pass Removing the hat makes the exchange possible and both roles match.
+da 32988 pass The nets explain how the gift can feed people beyond that evening.
+da 32989 pass The four sentences preserve the exact requested span in first person.
+da 32990 edit The applause shows pride but does little to show the requested surprise.
+da 32991 pass The month of secrecy explains why the announcement hurts.
+en 32984 pass The reply admits fear and commits to showing the drawing.
+en 32985 pass The star's two sentences distinguish the intended greeting from the invitation.
+en 32986 pass Rita sees the shed's shadow and Peter acts on her suggestion.
+en 32987 pass The candy path and sugar cube carry the dream into the waking scene.
+en 32988 pass The springing locks explain the need to hold both distant levers together.
+en 32989 pass The question preserves uncertainty about how the egg left the nest.
+en 32990 pass The sister's mitten gives a personal clue without disclosing the promise.
+en 32991 edit The riddle admits water as a tempting alternative until the jar clue but the main problem is implying a new sprout flowers within a week.

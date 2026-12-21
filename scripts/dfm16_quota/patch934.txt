@@ -1,0 +1,8 @@
+en 8508 pass The lantern brings the light home.
+en 8510 pass The lights in the prickles suit a bedtime ending.
+en 8511 pass The roll call resolves the names under the school.
+en 8512 pass The drawn door connects room and page.
+en 8513 edit Raced out to challenge them to a race is redundant.
+en 8515 pass The new title identifies the recipient of the wish.
+en 8516 pass Tagging the butterfly demonstrates remembering the rules.
+en 8517 pass Nathan gives the overlooked girl another hearing.

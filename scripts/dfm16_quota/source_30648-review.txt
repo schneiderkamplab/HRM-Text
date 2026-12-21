@@ -1,0 +1,16 @@
+da 30648 pass The car stays in position while Leo sees the cross and coincidence remains possible.
+da 30649 pass The mark fades while the shell still recalls learning to swim.
+da 30650 pass The father anticipates the next issue in the exact closing line.
+da 30651 edit Standing with one foot out of bed is awkward and the man is seeking home rather than the mountain.
+da 30652 pass The off-key flower triggers memories of mother and swing in sequence.
+da 30653 pass The stone is a tactile reminder and the giant's words are exact.
+da 30654 edit The note identifies the island but taking the children along on an emergency call is unnecessary.
+da 30655 pass The sore cheeks show enjoyment without a sudden skill jump.
+en 30648 pass The acorn links the papers to the library oak and the next page.
+en 30649 edit The wolf climbing multiple fence posts feels forced and it in the question has a weak antecedent.
+en 30650 pass The runner already on second ties it and the batter adds the winning run.
+en 30651 pass The warning matches and the cliffhanger stops at the creature.
+en 30652 pass The gnome solves the piano riddle and Lena supplies the dill joke.
+en 30653 pass The illusion vanishes in time for the knights to see the drop.
+en 30654 pass Repeating Samuel's invitation connects Kim's memory to the mouse.
+en 30655 pass Glowing fish illuminate the bell inscriptions and both facts match.

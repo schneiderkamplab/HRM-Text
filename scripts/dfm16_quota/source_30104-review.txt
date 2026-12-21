@@ -1,0 +1,16 @@
+da 30104 pass The riddle is reproduced exactly and sharing knowledge gives it a payoff.
+da 30105 pass The open square lets Alex see his familiar stars again.
+da 30106 pass The bicycle sketch makes the change in perspective concrete.
+da 30107 pass Repeating the dance steps captures what Samuel keeps.
+da 30108 pass The answer distinguishes proposing the map from gathering supplies.
+da 30109 pass The feared lapse in front of an audience motivates the absence.
+da 30110 pass The pillow clouds and stuffed bear return the flight to the bedroom.
+da 30111 pass Counting the stones is direct evidence of water clarity.
+en 30104 pass The first riddle is isolated correctly from the joke about paws.
+en 30105 pass Repairing the gate protects the puppy beyond the immediate rescue.
+en 30106 pass The camera settings explain the impromptu guessing game.
+en 30107 pass The conversation changes his priorities without magically restoring wealth.
+en 30108 pass The nose tag connects the dream to the stuffed dinosaur.
+en 30109 pass The repeated jolly laugh identifies the transformed snowman.
+en 30110 pass The snow globe accounts for the distracting flash.
+en 30111 pass A carved kite shifts Samuel from grief to preserving a memory.

@@ -1,0 +1,6 @@
+da 5612 edit Direkte spørgsmål slutter med punktum.
+da 5614 pass Perlen muliggør rejsen under vand.
+da 5615 edit Komma før og mærkede skal væk.
+da 5619 pass Et væsen rækker hånden frem til dansen.
+da 5620 pass Ny arm og vinger bruges i slutningen.
+da 5621 pass Lukas mærker skællene inden flyveturen.

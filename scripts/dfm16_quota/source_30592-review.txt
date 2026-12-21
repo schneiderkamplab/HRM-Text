@@ -1,0 +1,16 @@
+da 30592 pass The improvised crossover puts the king in the galley and both roles match.
+da 30593 edit Future Alice's shift to vi and the sudden yesterday reference muddy the timeline.
+da 30594 pass The lone horse prompts conversation after crowds overlooked the painter.
+da 30595 pass The ghost question comes before the reveal and is quoted exactly.
+da 30596 edit Stille vækkeuret en time frem can suggest advancing the clock rather than waking later.
+da 30597 pass The confession follows praise and the answer identifies the unfair advantage.
+da 30598 pass Lowering the light reveals the ears beneath the currant bush.
+da 30599 pass The wish is exact and the space under the tree frames the exchange.
+en 30592 pass Three apples create the odd one out and the siblings contribute separately.
+en 30593 pass The fuel risk remains unconfirmed and the screen suggests continued loneliness.
+en 30594 pass The laughing hill starts the game and the first question is exact.
+en 30595 pass The aunt accompanies the children and her joke explains the cat.
+en 30596 pass Shared rhythm makes different dance moves work.
+en 30597 pass The narrow fork rewards small size and the stones form a crown.
+en 30598 pass The two hands return at the handshake and the earlier thanks match.
+en 30599 pass The shared tale keeps the group together and leaves them an ending to invent.

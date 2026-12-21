@@ -1,0 +1,9 @@
+en 6052 pass Two survivors reach hut.
+en 6054 pass Fruit feast and juicy puff.
+en 6055 pass Cloud guessing carries on.
+en 6056 pass Shadow belies fisherman's boast.
+en 6058 edit Basket both empty at home and in Emmanuel's hands.
+en 6059 pass Sneeze triggers coin spill.
+en 6060 pass Two voices answer wish.
+en 6061 pass Purple crumbs survive journey.
+en 6063 pass Fog clears into stars.

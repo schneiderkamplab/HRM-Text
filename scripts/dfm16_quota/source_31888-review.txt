@@ -1,0 +1,16 @@
+da 31888 pass Releasing the yellow leaf makes the three red ones a satisfying reward.
+da 31889 pass The bad hiding place becomes a deliberate invitation to play.
+da 31890 edit The coffee spill is implied but Maria hands him a napkin before we see any spill.
+da 31891 edit The swallowing gesture reads stiffly and the first ball exchange could be clearer in the question.
+da 31892 pass The invented dog provides a fair test of the supposed twin.
+da 31893 pass The second drawing supports the alternative explanation for the laughter.
+da 31894 pass The wet weather anticipates the surprise and the quoted line is exact.
+da 31895 pass The stumble explains how he remembers the crack long after the sand covered it.
+en 31888 pass The key gives her a reason to return to the cabin.
+en 31889 pass Taking turns explains how the small umbrella helps several friends.
+en 31890 pass The promise is quoted exactly and the paper gives the spirits a tangible role.
+en 31891 pass Rita demonstrates the solution and the second riddle makes a playful ending.
+en 31892 pass The rising light has a plausible ordinary explanation alongside the ghost.
+en 31893 pass The footprints reveal the invisible runner's path.
+en 31894 edit The shadows abruptly become spider legs and the fence appears without context.
+en 31895 pass The broom solves the roof problem and doubles as a steering control.

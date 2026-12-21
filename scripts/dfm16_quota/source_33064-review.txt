@@ -1,0 +1,16 @@
+da 33064 pass The answer distinguishes the desk at discovery from the bedside table afterward.
+da 33065 pass The farmer judges the soil himself without a prediction from the girl.
+da 33066 pass special-devices The answer relates whispering pages to the intimacy of secret societies.
+da 33067 pass special-content Three sentences replace the stone with a silver box and coins while keeping the glint.
+da 33068 pass The younger son plants trees to prevent erosion.
+da 33069 pass special-language Both parts of the final speech translate naturally and the Friday joke survives.
+da 33070 pass special-style The sound word and collective startle preserve the action in a sharper rhythm.
+da 33071 pass special-content Una narrates both statements and their contrasting effects in order.
+en 33064 pass special-style Specific shapes replace the vague description and retain the hat clue.
+en 33065 pass special-devices The interpretation addresses both warmth and secrecy in the dangerous setting.
+en 33066 pass special-content The shell describes being held and lighting the route without taking Peter's credit.
+en 33067 pass The answer explains the pretend status of the packed stone.
+en 33068 pass special-devices The repeated beats suggest motion and excitement in the ascent.
+en 33069 pass special-language All three verbs move to present tense and both sensations remain.
+en 33070 pass special-style Unexplained motion in still air adds unease without introducing a person.
+en 33071 pass special-content The buttons become a trail and the sewing explains their presence.

@@ -1,0 +1,16 @@
+da 31184 pass The dripping sound becomes hoofbeats again as Leo shows his sketches.
+da 31185 edit The final robots on the lake need a clearer cue that they are reflections.
+da 31186 edit The frog appears abruptly and disappears from the story once the knight returns.
+da 31187 edit The brother asking to carry his own trophy has no clear motivation.
+da 31188 pass The windows give a gymnast's view of rotation and the answer avoids guessing the result.
+da 31189 pass The compass in the mosaic gives a magical ending and the stone detail is clear.
+da 31190 edit Raising their hands suggests they all claim the throw when the joke needs a denial.
+da 31191 pass The escalating riddles give the shy invitation a natural spoken answer.
+en 31184 pass Keys invite other lonely readers and the extra chairs make the wish visible.
+en 31185 pass The hospital rides show concern for the injured player without a speech.
+en 31186 edit The initial shouted lunch demand should already have triggered the booming echo.
+en 31187 pass Ownership transfers the curse and the roof payment makes the cost personal.
+en 31188 pass The parents' wedding stories echo the two traditions and the requested sentence matches.
+en 31189 pass Worn stones and the ledge lead naturally to the third explorer's arrow clue.
+en 31190 pass The vanishing words convey the loss and the friend explains the repeated delay.
+en 31191 edit The trick redirects the dragon toward other sheep and gives no reason it would stay away.

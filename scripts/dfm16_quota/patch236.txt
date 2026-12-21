@@ -1,0 +1,13 @@
+en 3721 pass The second sign anticipates the goblin's mischievous greeting.
+en 3722 edit The improvised lion story is treated as an existing library book without explanation.
+en 3723 pass Finishing the tale herself helps the girl recover what she lost.
+en 3724 pass The stream suggests the answer and earns passage across the bridge.
+en 3725 edit It follows the walking stick and trap but should refer clearly to the mouse.
+en 3726 pass The transformed view and second spin answer Leo's longing.
+en 3727 edit The routine library copy notice gives no payoff for finally deciphering the cover.
+en 3728 pass The ogre lifts from below and offers a route back in thanks.
+en 3729 pass The ant begins rebuilding with the materials specified in the opening.
+en 3730 pass The exchange of names breaks the spell and identifies the siblings.
+en 3731 pass The neighbors' invitation connects the first shoot with going outside.
+en 3732 edit A brass bell on a thrown ball makes the game needlessly hazardous.
+en 3733 edit Shouted for a treasure hunt is stiff and the repeated bite weakens the close.

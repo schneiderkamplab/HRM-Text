@@ -1,0 +1,7 @@
+en 8279 pass The crystal bat puzzle earns the title.
+en 8280 pass The giant returns the gift with a larger piece.
+en 8281 pass Chess now frames the neighborly visit.
+en 8282 pass Kneeling beside the lost boy echoes the remembered hero.
+en 8283 pass The tin makes Alice's childhood tangible.
+en 8284 pass The backward journey explains the remembered wave.
+en 8286 edit The umbrella surfaces without any connection to Nell or her submarine.

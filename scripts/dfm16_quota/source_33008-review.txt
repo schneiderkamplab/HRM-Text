@@ -1,0 +1,16 @@
+da 33008 pass The letter names the two peaks and thanks the star for showing the way.
+da 33009 pass special-devices The quotation is exact and the answer distinguishes direct identification from the explicit size comparison.
+da 33010 pass Her father's way of cheering her explains the choice to dance.
+da 33011 pass special-style The simplified retelling keeps the dog and edible key twist with 55 words, nine sentences and two long words for LIX 9.75.
+da 33012 pass special-language All five finite verbs in the first three sentences are correctly shifted to the present.
+da 33013 pass José darkens the sky and Mia unwinds the cape.
+da 33014 pass The cover and the writer's pocket contain distinct objects.
+da 33015 pass special-content The dragon spots the storm first and carries the girl while she issues the warning.
+en 33008 pass special-language The three requested sentences change only the finite verbs and keep the participle.
+en 33009 pass special-devices Three consecutive stressed initial b sounds are quoted exactly.
+en 33010 pass special-content The narrator sees the bread exchange and disappearance without access to the yard.
+en 33011 pass The hat is on the page and the extinguisher is the requested joke.
+en 33012 pass special-style Plain literal wording retains the three sensory details and removes the diamond comparison.
+en 33013 edit The sister's ownership is only established after the request and the unfinished flying scooter is not explicitly shown to have stayed grounded.
+en 33014 edit special-devices The prompt asks about the reader's feelings while the answer discusses Leo's feelings.
+en 33015 pass special-language Four sentences use present tense and both unwanted commas are removed.

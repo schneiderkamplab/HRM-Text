@@ -1,0 +1,10 @@
+en 5910 pass Petals restore lost name.
+en 5911 pass Lantern guide leads him out.
+en 5912 pass Vanishing stars warn him off.
+en 5913 pass Sunflowers fill gaps next summer.
+en 5914 pass Shell triggers shared memory.
+en 5915 pass Rope illustrates crew's bond.
+en 5916 pass Owl offers playable directions.
+en 5917 edit Map location awkwardly interrupts movement through trees.
+en 5918 pass Robot powers down for bedtime.
+en 5919 pass Shield reflection turns dragon away.

@@ -1,0 +1,16 @@
+da 31424 edit The police are waiting at the exit but no time passes for them to arrive and the lookout is unaccounted for.
+da 31425 pass The first question invites the owl's memory and the pauses show patient listening.
+da 31426 edit The missing fourth hole is raised but the next chapter never explains the three clogs.
+da 31427 pass Asking to see the practiced hop shows a gradual shift in her father's interest.
+da 31428 pass The spelling clues and tea content all work in Danish and Alice's hint prompts the answer.
+da 31429 edit The song has no rhythm and the three sneezes need a stronger connection to the constellation.
+da 31430 pass The wind prompts the comb discovery and its teeth form the crown.
+da 31431 edit A dangling motor is secured but the story never establishes that the ship had stopped running.
+en 31424 pass Mixing sea colors and inverting the canvas are distinct contributions.
+en 31425 pass Hospitality lightens the traveler's isolation and the lentil recipe travels home.
+en 31426 edit The public mural and the studio window need a clearer spatial and temporal connection.
+en 31427 pass The root bending around stone gives the possible personal reading a visual basis.
+en 31428 pass The cloud's two sentences are exact and the cartwheel uses the loophole.
+en 31429 edit He decided to change his mind is redundant and the friend's apology is summarized despite the prompt.
+en 31430 pass Shoulders drawn back distinguish the reflection until the final synchronized smile.
+en 31431 edit The squirrel goes out during the storm and the direction of the log relative to home is only explained at the end.

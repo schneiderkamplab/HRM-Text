@@ -1,0 +1,16 @@
+da 30320 pass Loose stones explain the rescue and the answer corrects the false premise.
+da 30321 pass Exact detour reply and the lost shoe sets up another visit.
+da 30322 pass Jean shifts the focus from remembered scenery to mood and the picture matches.
+da 30323 pass Potato joke comes back at the exhibition and the laughter is shared.
+da 30324 edit Remove repeated igen from adjacent closing sentences.
+da 30325 pass Her imagined game with the others makes the change of heart convincing.
+da 30326 pass Margin sketch matches and the long route home conveys affection.
+da 30327 edit Smooth the stiff repetition of slog and slag in the last image.
+en 30320 pass Spell book button is located precisely and the bow answers the dancer.
+en 30321 pass Last spoken sentence is isolated correctly and the empty wall earns the ending.
+en 30322 pass Mud explains the stones and the clay pair echoes the friends.
+en 30323 pass The caught tail makes the choice tangible and the requested ending stays open.
+en 30324 pass The map and crooked pine support Kit's shift from worry to leading.
+en 30325 pass The flashback is clearly framed and the laundry comparison is accurate.
+en 30326 pass The double disguise accounts for Alex mistaking regulars for strangers.
+en 30327 pass The dragon request shows Lily noticed his drawings before the search.

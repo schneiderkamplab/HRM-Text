@@ -1,0 +1,16 @@
+da 31264 edit Give the stranded crew an explicit lifeboat while the robots build and seat Mia safely.
+da 31265 pass The free ticket leads naturally to filling the empty box.
+da 31266 pass The exact invitation precedes a dance with no prescribed steps.
+da 31267 pass The cinnamon and familiar smile support the cautious reading of the shadow.
+da 31268 pass The mitten addresses the specific risk of dropping the stone.
+da 31269 pass The borrowed chair carries a memory into a small future plan.
+da 31270 edit Make the lookout discovery plausible by using a miniature flag and a louder noise.
+da 31271 pass The leader acts on the quoted advice before evening ends.
+en 31264 pass Matching the drawing makes the drifting petals a credible incentive.
+en 31265 edit The follow-up asks who invites whom but the ending skips the invitation.
+en 31266 pass The visible hat and its removal make the head joke work.
+en 31267 pass The click echoes the young crab's pleasure in the present.
+en 31268 edit Let Samuel answer Polo before joking so the ending honors his rule.
+en 31269 pass The toothed flower suggests the answer without spelling out the magic.
+en 31270 edit Show that the spoons Lena brings have holes and clarify their race.
+en 31271 pass The box supplies precisely the sunlight the map needs.

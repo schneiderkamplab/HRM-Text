@@ -1,0 +1,16 @@
+da 31648 edit The opening needs to establish the jewel search as the pair's purpose.
+da 31649 pass The letter signoff serves as the narrator's seat and suits the romance.
+da 31650 edit The little girl holding a lit candle and being lifted needs a safer festival light.
+da 31651 edit The first comparison of cracks in the earth sounds awkward.
+da 31652 edit Følge med på hug is awkward and the rain hood phrase is heavy.
+da 31653 pass The dream gives Jean a reason to take the stone to class.
+da 31654 pass The opening repeated on the scroll earns the parrot's request.
+da 31655 edit The answer says the whole afternoon where the story specifies the remainder.
+en 31648 edit Behind the moon suggests the comet cannot be seen from Earth.
+en 31649 pass Memories reverse from wreckage to the earlier celebration and fame explains the shortcut.
+en 31650 edit The friends appear dancing below without Lily sharing the dream with them.
+en 31651 pass The counteroffer covers help and a dance lesson.
+en 31652 pass The basket roles are clear and four cups welcome the three visitors.
+en 31653 pass The upside down sign earns the photo request.
+en 31654 pass The locket holds the map and the fox starts the marble game with its tail.
+en 31655 pass The hedgehog hiding the acorn makes the smallest rabbit's joke work.

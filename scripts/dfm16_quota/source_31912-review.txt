@@ -1,0 +1,16 @@
+da 31912 edit All three holding each other's hands sounds awkward and the bucket location needs clarification.
+da 31913 pass The moving shadow provides a waking clue to the two suns.
+da 31914 pass The label is exact and the city responds to the new stars.
+da 31915 edit The footprints start mid-alley and stop at a door he has no reason to have visited earlier.
+da 31916 pass Kitchen details give the lantern a specific home to guide him toward.
+da 31917 pass The first swing comes alive before Kim adds the second.
+da 31918 pass Her foot movement connects steering in dreams to watching the kite.
+da 31919 pass The pancake seller can place Samuel at the previous festival and the question matches.
+en 31912 pass The eyes and offer of a turn convey recognition.
+en 31913 edit The children are described as loving the battles while the request says they have tired of them.
+en 31914 pass The two discoveries work together and the wagon is a clear inference.
+en 31915 pass The green apple wins the hiding game and the last quote matches.
+en 31916 pass The small gust brings the drawn child a sweet reward.
+en 31917 pass Carrying the young turtles puts Leo directly on their route.
+en 31918 pass The waves applaud and the chairs give the dancers a break.
+en 31919 pass The owl and puppy use different senses to help the kitten.

@@ -1,0 +1,16 @@
+da 32712 pass The replacement sounds sleepy and tells her mother about dancing with the moon.
+da 32713 pass The fox narrates the same step, suspension and answer in first person.
+da 32714 pass The rabbit's apple prompts the fox to dig under the same tree.
+da 32715 pass The diary passage starts at the child's handprint and preserves the gesture.
+da 32716 pass The knight asks about the first flight and retains the required speech tag.
+da 32717 pass The snail takes the stem as the octopus lifts the leaf.
+da 32718 pass Rita narrates in present tense from the shaking ground to her first step, preserving the promise.
+da 32719 pass Regret replaces the joke while the red hero still chooses the dark side.
+en 32712 pass One sentence keeps Grandma's walking stick and switches to the girl's voice.
+en 32713 pass Doing nothing is the joke about winning by standing still and the tag remains.
+en 32714 pass The final three sentences retain the bus and leader and shift to Samuel's voice.
+en 32715 pass The bird points out the flowers playfully without a speech tag.
+en 32716 pass Alice turns two benches into a stage and Emmanuel performs.
+en 32717 pass The two diary sentences preserve Sam's reason and his alternative to picking the flower.
+en 32718 pass Relief replaces boasting and the speech tag stays in the present tense.
+en 32719 pass The fallen piece of coral stops the turtle from swimming away.

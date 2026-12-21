@@ -1,0 +1,16 @@
+da 30496 pass The materials precede the magical moonlight lift from level ground.
+da 30497 pass Exact instruction to spot the current turning back.
+da 30498 pass The answer makes the possible escape a risk rather than a certainty.
+da 30499 pass The ghost supplies stories and the children do the gardening.
+da 30500 pass A half turn is explicit and the sleeve helps Vera identify the tune.
+da 30501 pass The star pattern invites the bridge interpretation without proving the city exists.
+da 30502 pass The final invitation is exact and answers the lion's loneliness.
+da 30503 pass The childhood toy gives him a reason to keep his memories.
+en 30496 pass The blanket leads to the cat getting the company it wished for.
+en 30497 pass Leo makes the knight a resident of the castle through the book.
+en 30498 pass Exact invitation shows the shy butterfly taking charge.
+en 30499 pass The boat and invitation fulfill two distinct wishes.
+en 30500 pass The leaf is a clear sleeping place and glows at the end.
+en 30501 pass The short instruction is exact and lets Jean sing first.
+en 30502 edit Two distinct mist circles are hard to see when both noses touch the same spot.
+en 30503 pass The red balls are visible from the flying bicycle.

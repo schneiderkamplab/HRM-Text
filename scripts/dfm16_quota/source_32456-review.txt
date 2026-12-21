@@ -1,0 +1,16 @@
+da 32456 edit The professor questions the narrator's existence but the narrator never expresses the requested doubt.
+da 32457 pass The melody carries the three words from the dream into rehearsal and performance.
+da 32458 pass Pillow becomes cloud and the shadow presses the requested choice.
+da 32459 edit The fox's deception needs an actual broken promise or other reason for the elephant's anger.
+da 32460 pass The windows reveal a settlement and Lena warns the miners instead of claiming the find.
+da 32461 pass A quiet pause leads to a practical route check and the answer reflects his responsibility.
+da 32462 pass The time reversal lets Kim offer company and the other girl proposes holding hands.
+da 32463 pass The grandmother's viewpoint makes the setting sun clue useful and she identifies the children.
+en 32456 pass The letter precedes the morning visit and the ghost's laundry joke answers the prompt.
+en 32457 pass The trail of yarn supports a likely explanation and the whiskered ghost makes a good family joke.
+en 32458 edit The question assumes a second pebble without counting any throws that evening.
+en 32459 pass Counting the living plants sets up an inclusive wish and the pine makes use of it.
+en 32460 edit The shoe does not put its own foot anywhere so the joke has an awkward premise.
+en 32461 pass The floating key leads to a stranger whose book supplies the final image.
+en 32462 edit The turtle asks how many are hungry without limiting the question to the two owls despite hungry neighbors.
+en 32463 pass Wind releases the broken kite and the ribbons allow the friends to salvage the flight.

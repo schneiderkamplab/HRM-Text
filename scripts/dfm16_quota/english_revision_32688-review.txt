@@ -1,0 +1,3 @@
+en 32688 pass The driver's blink reinforces the prediction and contrasts with voluntary blinking back home.
+en 32690 pass Ben wants two more runs after Emmanuel offers to ride with him.
+en 32694 pass The creature flicks its own tail and the final invitation is quoted verbatim.

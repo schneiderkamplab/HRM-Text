@@ -1,0 +1,7 @@
+en 6258 pass Ancestral song brings dancers together.
+en 6260 pass Fairies thank dancer as music fades.
+en 6262 pass Admission makes fresh start plausible.
+en 6263 edit Touching glass already held makes condition unclear.
+en 6264 pass Pinned cape fits night sky role.
+en 6265 pass Repair and practice precede achievement.
+en 6266 pass Choice leads airship home.

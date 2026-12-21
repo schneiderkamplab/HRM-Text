@@ -1,0 +1,7 @@
+en 6606 pass Letter and loss support whispered pledge.
+en 6610 pass Goose recognizes lost feather.
+en 6611 pass Rabbit finds stone herself and shares wish.
+en 6612 edit Fossil presented as fact before becoming live egg.
+en 6613 pass Rest and smaller wave make second attempt work.
+en 6614 pass Bear takes gentler route with companions.
+en 6615 pass Original recipe marks return to self.

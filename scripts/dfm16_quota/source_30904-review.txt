@@ -1,0 +1,16 @@
+da 30904 edit Introduce the map and cart before use and make the bell's effect explicit at the end.
+da 30905 pass The floating leaf softens the girl's fear and the paired lunches recall the shared sandwich.
+da 30906 pass The skeptical classmate wants potatoes after tasting a radish and the first proposal is exact.
+da 30907 pass Lingering to watch the tree and making space on the pillow support Jean's growing trust.
+da 30908 pass The shared promise contrasts with the loss expressed by the voice in the light.
+da 30909 edit Account for the empty notebook and show the two mishaps before the friends joke about them.
+da 30910 edit Make the pull into the book explicit and clarify the unfinished word pushing back.
+da 30911 edit Remove the apparent conflict between the boy leaving at harvest and attending the party.
+en 30904 pass Alice's teasing reply and their next booking complete the invitation and the exact question is correct.
+en 30905 pass The drum lesson explains the tool at hand and the plastic bottle is clearly identified.
+en 30906 edit Replace the generic line about lives lived and show how Mia uncovers the buried box.
+en 30907 pass The rabbit gives the advice and the violets audibly continue Alice's tune.
+en 30908 pass The caramel predicament explains the joke about checking his boots and the relief at rocks.
+en 30909 pass The red crayon gives the dream garden a place at breakfast and matches the wish.
+en 30910 pass The growing cottage welcomes the rabbits and the boy offers the company he remembers receiving.
+en 30911 pass The river and golden sail demonstrate imagination changing the island in the order recalled.

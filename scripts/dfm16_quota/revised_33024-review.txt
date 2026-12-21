@@ -1,0 +1,6 @@
+da 33024 pass special-devices The revised opening has exactly the three cited t words.
+da 33025 pass The shared story answers both halves of the riddle.
+da 33026 pass special-style Sunset, red flag, barefoot dance and audible waves fit two sentences.
+da 33027 pass special-content Anne's account contains her question and the explanation she hears.
+da 33029 pass special-language The trunk pins the net and four finite verbs shift correctly.
+da 33030 pass The sunlight and the dancing bunch both match the fruit's accounts.

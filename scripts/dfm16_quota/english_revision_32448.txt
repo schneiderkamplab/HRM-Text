@@ -1,0 +1,5 @@
+en-32448|The last visitor picked that big one by the door.|The last visitor picked one the size of a cow.
+en-32449|Then the robot took three wobbly steps backward into her workshop.|Then the robot rolled backward into her workshop, wobbling from side to side.|Jean sat at her desk, drawing a robot with a dent in one ear.|There was Jean at her desk, pencil poised above a sketch she had made of a robot with a dent in one ear.
+en-32451|By breakfast, the dragon had learned to read.|By breakfast, he'd drawn a dragon curled up with a book.
+en-32455|placed it in six waiting arms|gave it to the little creature who had built the mountain
+en-32454|Inside, tucked into the same dry crack where they used to hide their pencils, she found a journal filled with sketches of their times together.|Inside, she reached into the dry crack where they used to hide their pencils. There was a tin with her name on it. Inside the lid he'd written, "For the next time it rains and you come here without me." The tin held a journal filled with sketches of their times together.

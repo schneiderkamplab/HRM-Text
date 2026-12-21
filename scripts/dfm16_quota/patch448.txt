@@ -1,0 +1,6 @@
+da 5480 pass Hjemveen fører til døren og tilbage til bogen.
+da 5481 pass Publikum følger fuglens rytme på scenen.
+da 5482 edit Portrættets smil med et blik er klodset.
+da 5483 pass Fuglen stiller det valg som handlingen besvarer.
+da 5484 pass Stjernen bryder isen mens vennerne sidder på bredden.
+da 5485 pass Æblet bliver helt igen før det lægges tilbage.

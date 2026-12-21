@@ -1,0 +1,16 @@
+da 30632 pass Leo waddles and Kim starts the exchange with the flock.
+da 30633 pass The gate and shed comparisons are in the right order.
+da 30634 pass The notebook opens for his sister after the running joke about its cover.
+da 30635 pass The small offering becomes dessert and the last line is exact.
+da 30636 pass The leaf clue prompts Jean to check the pots without guaranteeing success.
+da 30637 edit The single last segment is ambiguous when each child saves one.
+da 30638 pass The wish is exact and the opening stops at the portal.
+da 30639 pass The town name and cup mark do not identify the writer.
+en 30632 pass Coin provenance stays open despite the diver's treasure story.
+en 30633 edit The yawn under his shoe follows his return to the pod without clear staging.
+en 30634 edit The answer assumes the child cannot go with the father.
+en 30635 edit The reward is only implied and the question is long for a simple contrast.
+en 30636 pass Pip summons help and the two men repair the tire while he watches.
+en 30637 pass The condition is isolated correctly and the boy demonstrates honesty.
+en 30638 pass The two sides of the coin support a tentative destination.
+en 30639 edit The question assumes the mermaid needs air when the story only describes surfacing.

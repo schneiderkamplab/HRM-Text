@@ -1,0 +1,16 @@
+da 32048 pass The walking stick marks room for both flowers in two rows.
+da 32049 edit The suspended rat speaks at length with teeth stuck in the candy.
+da 32050 pass Minut and sommer preserve the letter counts and the clock conveys disappointment.
+da 32051 pass The dust travels on a letter to the distant friend.
+da 32052 pass The cat's last line recalls affection before the spell.
+da 32053 pass The inscription and discovery just after full moon explain the month.
+da 32054 pass Resting hands show that the gardener's advice changed the girl's approach.
+da 32055 pass The edible finish line pays off the sports commentary.
+en 32048 pass The countdown and bent branch resolve the search with one minute left.
+en 32049 pass Joint laughter sprouts the garden and the lullaby returns to bed.
+en 32050 pass The note sets up the accusation and the apple makes amends.
+en 32051 pass The imagined supper shows loneliness behind the pursuit of cargo.
+en 32052 pass Seven arrows on separate stones support the count.
+en 32053 pass Turning the map distinguishes Maria's role from spotting the fish.
+en 32054 pass The crabs return to the beat after the whale starts singing.
+en 32055 pass The hand searching for the exit belies the narrator's boast.

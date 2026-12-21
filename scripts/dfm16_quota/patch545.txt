@@ -1,0 +1,9 @@
+en 5996 pass Windowsill gives full view of sky.
+en 5998 pass Shared summer wish fits bedtime.
+en 5999 pass Miniature drawbridge reveals castle.
+en 6000 pass Carved butterfly foreshadows swarm.
+en 6001 edit Stray comma between discovered and read.
+en 6002 pass Quilt reflects returning light.
+en 6003 pass Mothers organize to confront society.
+en 6004 pass Painted paper kites echo dream.
+en 6005 pass Moving tablecloth announces thief.

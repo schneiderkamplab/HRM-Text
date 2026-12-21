@@ -1,0 +1,11 @@
+en 6040 pass Glowing leaf escapes VR.
+en 6041 pass Training offer recognizes rival.
+en 6043 pass Club prints stories with librarian.
+en 6044 pass Door opens to waiting creatures.
+en 6045 pass Clay under nails answers question.
+en 6046 pass Landing precedes approach.
+en 6047 pass Neighbour gets practical help.
+en 6048 pass Song succeeds where net fails.
+en 6049 pass Wheat entices tiny mouse.
+en 6050 pass Stolen compass headed back to pilot.
+en 6051 pass First line grows into river scene.

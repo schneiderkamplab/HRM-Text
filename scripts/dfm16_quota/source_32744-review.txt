@@ -1,0 +1,16 @@
+da 32744 pass The contrast between open ground and sheltered trees explains Anne's starting position.
+da 32745 pass The retelling keeps Lily in front and Samuel whistling until the reeds.
+da 32746 pass The distinctive tree has three trunks and serves as a landmark.
+da 32747 pass The fish sings of the departing sock and the two rhyme words appear in order.
+da 32748 pass The astronaut's two diary sentences cover both the successful retrieval and the lingering doubt.
+da 32749 pass Returning with four buns supports the inference that the visit is social.
+da 32750 pass The eraser suggests marks and the pencil draws the correct number.
+da 32751 pass The child's thanks replace the promise and retain the years of shared secrets.
+en 32744 pass The replacement turns the balloon animal announcement into a direct audience question.
+en 32745 pass The cook keeps time with the ladle and pot in a single first-person sentence.
+en 32746 pass One visible star suggests hope while the storm persists and Mia remains at the controls.
+en 32747 pass The friends want to try the porch set up for wet weather.
+en 32748 pass The farewell addresses the box without recovering the key and includes mist and balloons.
+en 32749 pass One headlight is visible before a rival reaches for the dome.
+en 32750 pass The rescued fish leads the mermaid to the box.
+en 32751 pass The five-word caption correctly identifies Alex's sandwich.

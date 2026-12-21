@@ -1,0 +1,8 @@
+en 8498 pass The downpour and reflected motion give Maya a subject.
+en 8499 pass The moving wings show the last-minute fix.
+en 8500 pass The invitation explains Rita's choice.
+en 8501 pass The hut and storytelling give the pair a plausible refuge.
+en 8502 pass The small bark follows the giant animal's retreat.
+en 8503 pass The lost bonus closes the failed stealth attempt.
+en 8504 edit Bold ink and the abrupt trip from shore to gathering lunch still feel forced.
+en 8507 pass The giggle fits the hiding game.

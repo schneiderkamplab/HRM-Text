@@ -1,0 +1,16 @@
+da 32184 pass The basket turns a grand dream into a practical morning adjustment.
+da 32185 edit The answer presents the boy's motive as fact and the dream appears to contain his waking.
+da 32186 edit Picking up a whole bag reads as lifting a bag rather than retrieving spilled fruit.
+da 32187 pass Watching and riding away show both longing and relief.
+da 32188 edit The jump over the hedge leaves Anne on the wrong side to demonstrate and return without explanation.
+da 32189 pass The last drop gets a polite thank-you after the worms emerge.
+da 32190 edit A bouquet growing along a wall sounds odd and the picking needs a clear subject.
+da 32191 pass The even number puzzle models the rule and planks make their correspondence tangible.
+en 32184 pass The moving tree and picnic umbrellas carry the secret from sky to ground.
+en 32185 edit Standing paintings on a flat map of a hill needs clearer wording and tiny view is vague.
+en 32186 pass Alex admits using his promise for information and the impact ends the scene.
+en 32187 pass The proposed shortcut threatens the feast and the misplaced wings give the machine a funny failure.
+en 32188 pass The pocket retort and girl's count revive her father's game.
+en 32189 edit The riddle is decorative rather than helping locate the owner and the reunion needs confirmation.
+en 32190 pass The sharp greeting foreshadows the turn and the answer separates dream from evidence.
+en 32191 edit Who hears is inferred from presence and the answer sidesteps the question.

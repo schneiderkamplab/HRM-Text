@@ -1,0 +1,7 @@
+en 6456 pass Loop detail shows how invention works.
+en 6457 pass Seaweed costume reverses prank.
+en 6458 pass Riddle answer doubles as clue.
+en 6460 pass Creature now visible inside the bubble.
+en 6461 pass Top emerges from beneath letters and spins.
+en 6462 pass Oak literalizes looking up to her.
+en 6463 pass Direct answer explains ghost's relief.

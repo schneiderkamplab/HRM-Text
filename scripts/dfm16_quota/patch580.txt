@@ -1,0 +1,6 @@
+en 6218 pass Footprints give invisible explorer away.
+en 6219 pass Seedlings develop over weeks.
+en 6220 pass Wish restores dancers.
+en 6222 pass Snowman leads to shared task.
+en 6223 pass Pebble doubles as marble.
+en 6225 pass Missing ending prompts writing.

@@ -1,0 +1,16 @@
+da 30896 edit Make the shout explicit and avoid the clumsy pronoun for the fountain.
+da 30897 edit Use pelargonie for the potted flower and let Leo actually tend the garden.
+da 30898 pass The new snowman stays up and the father builds the windbreak Mia suggests.
+da 30899 pass The king's sneeze and crown recall the trees' tale and confirm his identity.
+da 30900 edit Clarify how Kim gets back through the arch without bringing a large dragon into the attic.
+da 30901 pass Fading colors keep the dance uncertain and the quoted taunt is exact.
+da 30902 pass The morning test and afternoon game allow both siblings to use the stone.
+da 30903 edit Show the bird using the orb as instructed when changing back.
+en 30896 pass The tune returns with Kim and ring toss explains the duck's poor aim.
+en 30897 pass The circle of tails makes the stone's scale funny and both sentences are quoted.
+en 30898 edit Show the father teaching Emmanuel and improve the opening rhythm.
+en 30899 edit Ground the embarrassment more directly and vary Leo across the batch.
+en 30900 pass The turtle's memory makes the path's history concrete and the boy starts a record.
+en 30901 pass Snappy's prank becomes a collaboration and the boast gives a precise page count.
+en 30902 edit Distinguish the return to the past from the girl's forward action and remove repeated laughter.
+en 30903 edit Avoid restarting the timeline with One day and vary the third Leo.

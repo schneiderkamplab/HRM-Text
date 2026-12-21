@@ -1,0 +1,16 @@
+da 31240 edit Reshape the clunky two-choice follow-up into a direct question.
+da 31241 pass Blue toes carry the dream into the second letter and the invitation is exact.
+da 31242 pass The librarian misunderstands a find and the color clue is concrete.
+da 31243 pass The marshy stretch explains the boot request.
+da 31244 pass The seat and toy horse pay off both guesses.
+da 31245 edit Smooth the request and explain why the trunk solves the steering problem.
+da 31246 pass The two ambitions meet in a school design.
+da 31247 pass Snoring gives way to the slam and a narrow escape.
+en 31240 edit Give the star a clear rule allowing him to finish one wish.
+en 31241 pass The handprint supports the familiar greeting.
+en 31242 edit Bridge the later planning conversation and the festival queue.
+en 31243 pass The disappearing fingers demonstrate the answer before the door opens.
+en 31244 edit Make the approach to the castle explain the opening door too.
+en 31245 pass The two envelope pictures supply the missing connection.
+en 31246 pass A portable clock explains the return and the clouds recall the ride.
+en 31247 pass The pack and rolled sleeve show curiosity replacing haste.

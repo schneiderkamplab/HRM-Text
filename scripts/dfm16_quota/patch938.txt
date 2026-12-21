@@ -1,0 +1,9 @@
+en 8548 pass The empty lot gives the seed a future.
+en 8549 pass The remembered hand makes the next step meaningful.
+en 8550 pass The call explains how the family will be found.
+en 8551 pass The drawing reveals the roles both kids would prefer.
+en 8552 pass Wingbeats guide Lily home.
+en 8553 pass The map and rocket point to the same destination.
+en 8554 pass The locket holds the portrait she sought.
+en 8556 edit Three Lily sentence openings sound repetitive.
+en 8557 pass Both paddles on one side explain the circling.

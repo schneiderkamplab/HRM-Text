@@ -1,0 +1,4 @@
+da 6502 pass Fingers replace missing brushes.
+da 6503 pass Pavilion keeps picnic going.
+da 6507 pass Red stones replace expected gold.
+da 6508 pass Letters inspire siblings to dance.

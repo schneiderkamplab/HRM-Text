@@ -1,0 +1,3 @@
+en 32768 pass The moon confirms its knowledge of the route home and the letter connects this to the envelopes.
+en 32771 pass The cat narrates Jean's meow and its own descent in exactly two sentences.
+en 32775 pass The turtle explicitly welcomes the weekly walk and the explanation reflects that willingness.

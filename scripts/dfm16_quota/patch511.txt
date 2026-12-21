@@ -1,0 +1,7 @@
+en 5770 pass Weak battery lands her in treetop.
+en 5771 edit Already picked button up before deciding against grabbing it.
+en 5773 pass First bend makes Leo visible.
+en 5774 pass Mapping restores purpose.
+en 5776 pass Box joins party too.
+en 5777 pass Silver notes tickle juggler.
+en 5779 edit Approaching sleeping bear to nudge stone remains risky.

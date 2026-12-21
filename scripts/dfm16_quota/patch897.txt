@@ -1,0 +1,9 @@
+en 8126 pass The giant dinosaur carries a tiny nest for a visual echo.
+en 8127 pass The approaching footsteps belong to the treasure itself.
+en 8128 pass The waiting sister makes Emmanuel's choice concrete.
+en 8129 pass Sharing supper across a delayed message answers the loneliness.
+en 8131 pass The stones answer Mia's whispered request.
+en 8132 pass The leaf stories satisfy both wishes.
+en 8135 pass The twelfth-floor greeting answers the wish.
+en 8136 pass The guests supply the music when the robot fails.
+en 8137 pass One humming petal remains after the garden fades.

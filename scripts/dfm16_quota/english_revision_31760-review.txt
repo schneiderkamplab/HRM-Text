@@ -1,0 +1,3 @@
+en 31760 pass The cabin window explains how Alex sees the elephant while still aboard the empty ship.
+en 31763 edit The return sentence uses she immediately after introducing the woman and could refer to the wrong traveler.
+en 31764 pass Each animal contributes several branches and the answer gives the fox's spoken line rather than its thought.

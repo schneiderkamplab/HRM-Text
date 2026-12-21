@@ -1,0 +1,6 @@
+da 7246 pass The lantern leads the lost stars back into the sky.
+da 7247 pass The valley answers the question and supplies the sheep's picnic.
+da 7249 pass The map leads to a box directly under the stone.
+da 7250 pass The path shows why the light matters and the jar remains empty.
+da 7251 pass The friends play a tune by moving between flower beds.
+da 7253 pass The hungry giant's stomach makes the bridge shake.

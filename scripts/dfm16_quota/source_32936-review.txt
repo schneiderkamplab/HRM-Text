@@ -1,0 +1,16 @@
+da 32936 pass The idiomatic headline credits sleepy Rita for the team's win.
+da 32937 pass The two materials are distinct and the returning frog makes a good finish.
+da 32938 pass The shifting face makes the photograph a credible reason to stop.
+da 32939 edit The speech tag remains despite the request for only the poem and answer.
+da 32940 pass The bench conversation leads to a realistic short shot and a grounded lesson.
+da 32941 pass Maria's note contrasts her mistrust theory with Jean's shyness.
+da 32942 pass The door precedes the whispered question and both speakers are clear.
+da 32943 pass The fur joke picks up the missing walker in natural deadpan Danish.
+en 32936 pass The vanished trail and warning tale motivate testing the sand.
+en 32937 pass The shared pledge preserves both responsibilities.
+en 32938 pass The secret address pays off the clam's wish for peace and both details match.
+en 32939 edit Separate the requested two lines and clarify the ambiguous pronouns about hurt.
+en 32940 pass The invitation follows an actual practice session and the reply conveys enthusiasm.
+en 32941 pass The request to hear the ending gives both gifts a clear context.
+en 32942 pass The dance partner caption suits a photo sent home and identifies both sets.
+en 32943 pass The basket and feathers suggest a night of deliveries without a moral.

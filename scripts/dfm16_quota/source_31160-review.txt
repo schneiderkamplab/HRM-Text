@@ -1,0 +1,16 @@
+da 31160 edit The stone has to be retrieved from the bottom of the full well before the return.
+da 31161 pass The licorice measurement shows the friends taking the story seriously.
+da 31162 pass The broadcast brings the city out and the last question is exact.
+da 31163 pass The glitter in his hair makes the time jump land and Peter's affection is clear.
+da 31164 edit The reply about not knowing is vague and the follow-up asks about actual gain instead of intent.
+da 31165 pass The shared view of the violet answers the riddle and the letters address guilt directly.
+da 31166 pass The answer distinguishes the unmentioned smell from the recalled sight and voice.
+da 31167 pass Moving the pots protects the flowers and the little sister quote is exact.
+en 31160 pass Soggy cereal marks the length of the conversation and the cookies settle their argument.
+en 31161 edit The three-star count assumes a prior touch before the final handhold and Peter has arms rather than hands.
+en 31162 pass The ribbon links the first fragment and the unexplained ending.
+en 31163 pass The remembered pattern makes the return signal a plausible first move.
+en 31164 edit Carrying a hundred years of water by raincoat needs a clearer sense of scale.
+en 31165 edit The passengers step into a closed bubble with no explanation of how they get in.
+en 31166 edit The identifying tooth marks are attributed to a description the squirrel never gives on the page.
+en 31167 pass The soil in her palm quietly confirms the detail in the note.

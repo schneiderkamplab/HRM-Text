@@ -1,0 +1,16 @@
+da 31968 pass The friend's introduction launches the duck act and the grandmother joins in.
+da 31969 pass The fox calls out the trick and the quote matches.
+da 31970 edit The time between a bite revealing other lands and the eventual opening of the gates needs a bridge.
+da 31971 pass Wanting to hug her mother before the clock strikes shows affection has returned.
+da 31972 edit Pigen appears as a definite noun without an introduction in the story and the wish is left vague.
+da 31973 pass The arriving bee gives the secret concert a specific audience.
+da 31974 pass Counting recalls the head start and the answer invites an interpretation.
+da 31975 pass The opera effect explains why the mayor wants to miss the cans.
+en 31968 pass The lost hat makes a small wish come true despite the ordinary pumpkin.
+en 31969 pass The girl's game and the lost mast create a reason to listen.
+en 31970 pass The flower carries the tune home and takes the low notes.
+en 31971 pass The nose stripe identifies the lost pet and the reassurance is exact.
+en 31972 pass The pet show explains a Saturday school visit and the admission matches.
+en 31973 edit The sketch of a fallen tree and the low branch should refer to a single obstacle.
+en 31974 edit Balloons float everywhere so a ceiling count alone need not account for every survivor.
+en 31975 pass The gnome's need for next year's seed explains the compromise.

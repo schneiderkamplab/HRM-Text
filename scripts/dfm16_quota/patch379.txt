@@ -1,0 +1,10 @@
+en 4865 pass Remembered passage guides the small boats to shelter.
+en 4866 pass Ribbon and flower assembly explains how the necklace works.
+en 4867 pass Baby and miller trade ages, then return to normal.
+en 4868 pass Shell casts a rainbow in lieu of coins.
+en 4869 pass Answering taps give the twins a real lead for the continuation.
+en 4870 pass Actor incorporates the squawk and earns a chirp from the wings.
+en 4871 pass Picnic remains provide crumbs and a pea for the colony.
+en 4872 pass Neighbor gets both flowers and an invitation to grow her own.
+en 4873 pass Writing to a younger self makes the room's magic personal.
+en 4874 pass Book prompts both an apology and the return of the toy.

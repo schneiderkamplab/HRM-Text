@@ -1,0 +1,12 @@
+en 8676 pass Pendant returns to wearer.
+en 8677 pass Trees applaud both dancers.
+en 8678 pass Chest now precedes lid.
+en 8679 pass Washing and mending precede gifts.
+en 8680 pass Chorus earns title.
+en 8681 pass Stadium follows years of training.
+en 8683 pass Blossom remains after return.
+en 8684 pass Tree conceals tiny pup.
+en 8685 pass Tuner handles broken strings.
+en 8686 edit Third flower clouds symbolism of pair.
+en 8687 pass Both inventory items used.
+en 8689 pass Grandfather memory explains joy.

@@ -1,0 +1,16 @@
+da 32728 pass Naming the mitten removes the ambiguity and the line still says since Christmas.
+da 32729 pass The raccoon's claw lifts the hook and the spoon reveals the trapped bird.
+da 32730 pass The report covers the hay beard and the backward dance in the robot's voice.
+da 32731 pass The hat and nose worries lead to an explicit fear of ridicule.
+da 32732 pass Saving three for tomorrow is a dry response to the interrupted count.
+da 32733 pass The white stripe winds like the stream and stops the throw.
+da 32734 pass The portrait girl sees the chair approach and hears the preserved invitation.
+da 32735 pass The queen's court is under the kitchen table and the opening formula remains intact.
+en 32728 pass The apology takes responsibility for laughing at the dropped tray and omits the tag.
+en 32729 pass The flooded creek strands his friend and the bell summons a boat.
+en 32730 pass Her spoken account retains the nod before the audible yes.
+en 32731 pass The bleat interrupts the throw and the first-person version ends before the discovery.
+en 32732 pass The promise names Jean and echoes their competition over the best flower.
+en 32733 pass The second friend's rope lifts the sandwiches to the porch.
+en 32734 pass The new question ties the aerial errand to the falling apple.
+en 32735 pass A single line addresses the friend through the laughter of leaves underfoot.

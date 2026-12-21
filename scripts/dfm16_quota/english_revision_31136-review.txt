@@ -1,0 +1,5 @@
+en 31136 pass The mother covers the eggs before leaving and the drawings show gradual growth.
+en 31140 pass Lily now says goodbye aloud and the box echoes her words.
+en 31141 pass Watching birds motivates flight and the two commands show the feather at work.
+en 31138 pass The growing laugh enacts the riddle and its wording matches the answer.
+en 31143 pass The broken pane and suspended cutouts make the moving shadows plausible.

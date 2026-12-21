@@ -1,0 +1,16 @@
+da 31904 pass His moving feet show the joy surviving the parting.
+da 31905 pass The stones mark the route and the diary maps a change in her feelings.
+da 31906 pass The tree's potted gift joins in the familiar song.
+da 31907 pass Each group can reach the food the other wants.
+da 31908 pass The lamp behind the rotating duck explains the moving shadow and the quote matches.
+da 31909 pass Lena joining the chorus supports the inference about the earlier warning.
+da 31910 pass Two squeezes link the underwater encounter with the bus ride.
+da 31911 pass The different ways of climbing make the advice concrete.
+en 31904 edit The auction setup never actually puts a fake gem on display.
+en 31905 pass The matching whistles give the encounter a payoff and the question is exact.
+en 31906 pass The daisy and apple link successive parts of the train journey.
+en 31907 pass The finger suggests a child and the answer treats the identity as a guess.
+en 31908 pass The talking deer explains her own predicament and hints at sharing the pie.
+en 31909 pass The gesture supports a warning about the name without resolving the cliffhanger.
+en 31910 pass The silver drawing records what Anne saw while enchanted.
+en 31911 pass Two flower-filled footprints capture the shared first step.

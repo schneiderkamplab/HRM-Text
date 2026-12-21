@@ -1,0 +1,16 @@
+da 30968 edit Give the butterfly a direct role in the change of heart promised by the request.
+da 30969 edit Clarify who knows about the laundry and simplify the question.
+da 30970 pass Tomorrow's invitation quietly answers the sunset comparison.
+da 30971 pass The neighbors bringing vases completes the new tradition.
+da 30972 pass The shared drawings and invitation justify the explorer's surprise.
+da 30973 pass The cold stone contrasts with the vivid dreams.
+da 30974 edit Show how Jose gets out of the book before Dino waves.
+da 30975 pass The first joint picture answers the question about authorship.
+en 30968 pass The damp skin and warm sand deliver the requested sensory detail.
+en 30969 edit Distinguish the soft surface snow from the building material.
+en 30970 pass Repeating a chord change gives the gardener's patience a concrete counterpart.
+en 30971 edit Give the dentist question a reason before the library joke.
+en 30972 pass The cloth mouse is a tangible prize and the bell has a clear source.
+en 30973 pass The eggs in the painted nest give her a reason to return.
+en 30974 edit Set up the boast and explain why the monster keeps the tap running.
+en 30975 pass The hat preserves a morning ritual after the thaw.

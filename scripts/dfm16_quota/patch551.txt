@@ -1,0 +1,9 @@
+en 6064 pass Necklace carries grandmother's memory.
+en 6065 pass Shield bridges gap for animals.
+en 6066 pass Gift becomes shared decoration.
+en 6067 pass Eraser rescue earns real pearl.
+en 6068 pass Elders' flute brings spring.
+en 6070 pass Piano keys work in English.
+en 6071 pass Map leaf and bird explain shadow.
+en 6072 edit Repeats stopped three times and their mother twice.
+en 6074 edit Inside repeated across sentence boundary.

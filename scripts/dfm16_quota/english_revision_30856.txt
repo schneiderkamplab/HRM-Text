@@ -1,0 +1,4 @@
+en-30856|Tell me a story where a butterfly offers a girl a story of her own if she can solve a riddle.|A butterfly promises to tell a girl a tale if she solves its riddle. Can you write about their meeting in a patch of flowers?
+en-30857|Last summer you used to pass them out to me through there.|You used to hand me one through that window every time I came by last summer.
+en-30859|They went to the town's bakery, where the recipe was rumored to be hidden.|Rumor had it that the recipe was hidden in the town's bakery.|When they arrived,|When they arrived at the bakery,
+en-30862|She found a map at an old bookstore.|In her hand is a map from an old bookstore.|She takes them for fingers pointing the way.|Each has one finger stretched out. She thinks the hands are pointing the way.

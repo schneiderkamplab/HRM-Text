@@ -1,0 +1,782 @@
+1 útav>út av;ein virðisløn fer at verða tær>tú fert at fáa eina virðisløn
+3 !missing referent
+6 !archaic translation
+7 vísa ,>vísa,;different speed>different speeds
+15 sum um, hann>sum um hann
+17 !terminology
+21 telefon byrjaði>telefonin byrjaði
+24 við at vinna gull heiðursmerki>við gullheiðursmerkinum;winning a gold medal>his gold medal
+25 sum um, at>sum um
+36 uppá>upp á
+39 nógv, tú>nógv tú
+41 siðani>síðani
+49 her til>higar
+56 !quotation mismatch
+58 My apartment is located within five minutes' walk of the station.>It's less than a five-minute walk from my apartment to the station.
+59 I sounded him out about his views.>I tried to find out what his views were.
+62 aftur, at>aftur fyri, at
+64 There is no reason why I shouldn't do it.>There's no reason not to do it.
+66 !literary translation
+72 koyra bil við einum fullum førara>fara í bil við einum fullum førara
+80 stand up for himself>defend himself
+81 uppá>upp á
+82 langt síðan>langari tíð síðani;not to long>not too long
+84 !omission
+@85
+91 míni eygu kannað>eyguni kannað
+93 hostar og>hostar, og
+97 alla somlu tíðina>alla tíðina
+101 mannasinni>mannasinnið
+106 sum hon>sum um hon
+112 tupult>torført
+114 !awkward literal rendering
+115 can do>could have done
+116 Hansara inntøka>Inntøkan hjá honum;hansara húski>húskið hjá honum
+119 Hr.>harra
+120 I told>I asked
+131 eitt hvørt>okkurt
+135 as long as>as tightly as
+137 til at Wall>til, at Wall
+138 I never imagined>I didn't expect
+139 made a fortune>earned a lot
+141 remember doing>remember that I used to do
+147 Here it is warm. You could put away your coat.>It's warm in here. You can take off your coat.
+151 go to Australia>come to Australia
+152 !missing context
+156 !ambiguous health advice
+160 verða ov>vera ov
+161 upp ov>uppi ov
+163 sær ein>henni ein
+164 this strong>strong
+166 haft samaband>havt samband;associated with>in touch with
+@170
+175 allan Suðuroynna>alla Suðuroynna
+176 !garbled name
+182 upp á, at skapað grundaralag fyri at>upp á at skapa grundarlag fyri, at;arbeiðis, tá>arbeiðis. Tá
+183 nútímans og, at>nútímans, og at
+184 millum sjónvarp ella>millum sjónvarp og
+185 !loan-heavy
+186 !lost quotation boundary
+188 !number disagreement
+189 háðaðir tí>háðaðir, tí;alra>allra
+190 !missing year
+196 reyðagull er>reyðagull, er
+197 marts>mars
+199 vikur til>vikur, til
+201 bólka sakarmál>bólkasakarmál
+210 táið>tá ið;!?>?
+212 Fjølbroytt skrá Tiltakið>Tiltakið;fýra tíðina>fýratíðina;burturúr>burtur úr
+214 Irak er>Irak, er
+216 !missing age
+218 svaraðu tey flestu>svaraðu teir flestu
+220 gjaldførðið>gjaldførið
+221 hovsa loysnum>hovsaloysnum
+223 ført til at>ført til, at
+224 trupulleikar noyðast>trupulleikar, noyðast
+229 ES sjógvi>ES-sjógvi
+231 fasta!>fasta?;aftur!>aftur?;mín!?>mín.
+234 NS cup kappingini>NS-cupkappingini
+238 Táið>Tá ið;prest:Kom>prest: „Kom;!?>!“
+244 heta>hetta
+245 ferða og>ferða- og
+@245
+246 skøllum, teir>skøllum. Teir;saðfest>staðfest;eru smittaðir>vórðu smittaðar
+247 !broken quote
+248 Hans Christian Strache, er>Hans Christian Strache er
+250 Grønlandi og tykist tað at vera stórur áhugi hjá grønlendingum>Grønlandi, og grønlendingar tykjast hava stóran áhuga fyri
+252 eftir, at>eftir at
+258 !missing clause boundary
+259 Pensjo nista>Pensjónista
+260 dokementariskan>dokumentariskan;ætlaður>ætlað
+261 á hann, um>á hann um
+262 Búskapar og>Búskapar- og
+264 virðismettan>virðismett;avrik tey>avrik, tey
+266 honum:Um>honum: „Um;dagar.>dagar.“
+270 annan:Hvat>annan: „Hvat;til, at>til at;burtur!>burtur?“
+274 felag, og>felag og
+275 táið>tá ið
+277 vápni vit>vápnið, vit
+278 bý ikki>bý. Ikki;oyði sum>oyði, sum
+281 Hann:Nú>Hann: „Nú;altari.>altari.“
+283 ST sendinevndin>ST-sendinevndin
+284 bryggjarínum, Okkara>bryggjarínum Okkara
+285 at vent sær>at venda sær
+294 í útvarpinum í morgun>í útvarpinum
+295 eftir til tann dagin>eftir tí degi
+297 at fingið>at fáa;at droymt>at droyma
+298 betur um hann trekti>betri, um hann tók
+299 ár hevur>ár, hava;starvsfólkini>starvsfólkunum
+301 Eystur og>Eystur- og
+308 !mixed language
+310 uppfrá kundi>uppfrá, kundi;útav>út av
+312 ?!?!>?;tíðindir>tíðindi
+314 um, at>um at
+317 djypri>djúpari
+318 ráðharranum .>ráðharranum.
+319 Umhvørvis og>Umhvørvis- og
+324 spyr um>spyr, um;halda á fram>halda fram
+325 ikki hvønn>ikki, hvønn
+326 Andstøðu tingfólk>Andstøðutingfólk;samstundis um>samstundis sum
+330 næstu vikuskiftið>næsta vikuskifti
+334 Eli Guttesen Stendur>Stendur
+335 Ein púra>Hann er ein púra
+336 tinginum hvussu>tinginum, hvussu
+338 Faraos lat>Faraos. Lat
+340 bankanum sum sjálvvirkandi at verða>bankanum, so tær sjálvvirkandi verða
+345 samarbeiði fór>samstarv fer
+@345
+347 um hvussu>um, hvussu
+354 !missing anniversaries
+355 buksunum til>buksunum, til
+356 ALS stýrið>ALS-stýrið;ímóti, at>ímóti at;so serligt>so serlig
+357 mál har ES skipanir>mál, har ES-skipanir
+358 brøður eg>brøður – eg;lógina at>lógina – at
+364 Í samband við at>Í sambandi við, at
+366 bjargingarfelagið>bjargingarfeløgini
+367 ein gølu>ein gøla
+368 Táið>Tá ið
+370 kappingarárið>kappingarárinum
+372 samstarv avtalur>samstarvsavtalur;sjalvur>sjálvur
+373 tryggja at>tryggja, at
+377 í system>í skipan
+385 Uttanríkis og>Uttanríkis- og
+387 út-búgvingina>útbúgvingina
+390 !missing date
+392 ár og vit sum>ár, og vit, sum
+393 hann:Hvørt>hann: „Hvørt;!?>!“
+396 hvørj um>hvørjum
+397 !sensitive accusation
+399 Illulisat>Ilulissat;politikkarar>politikarar
+401 frídagar, partarnir>frídagar partarnir
+405 og tí kunnu>og tí kunnu teir
+406 táið>tá ið
+407 !broken syntax
+410 skuldi verðið>skuldi verið
+412 !English typo target
+413 føldi at hon mátta>føldi, at hon mátti
+420 oljubori pallinum>oljuboripallinum
+423 lithium ion battaríini>litiumionbattaríini
+426 í rhus>í Aarhus;Michelin stjørnu>Michelin-stjørnu
+429 veksur setið>veksur, setið
+434 deadline nærkaðist vistu>freistin nærkaðist, vistu;deadline skuldi>freistin skuldi
+436 hon:Tað>hon: „Tað;!?>!“
+437 Tilmæli Vit>Vit
+438 poppuleru>populeru;eru skaptir>er skapt;poppuleran>populeran
+443 Tríggjar teir>Teir tríggjar
+444 í samband við>í sambandi við
+@445
+446 at valt út og hongt>at velja út og heingja
+448 táið>tá ið
+450 skipsførari, og sum>skipsførari, sum
+451 máli, fyri>máli fyri;Scandiland .>Scandiland.
+456 Jimmie kesson>Jimmie Åkesson
+465 Náttarravnunum>Náttarravnarnir
+469 !missing notice wording
+470 !missing team
+472 Nakað sum>Hetta er nakað, sum
+473 fyri at uppskot>fyri, at uppskot
+475 segði:Far>segði: „Far;tínum!>tínum!“
+479 vikurskiftið>vikuskiftið;svimjing Íslandi>svimjing í Íslandi
+480 !missing dates
+484 norðurlondini>Norðurlondini
+485 !broken quote
+486 SAS mugu>SAS, mugu
+493 segði:Nú>segði: „Nú;endans.>endans.“
+497 burturúr>burtur úr
+498 allatíðina>alla tíðina
+499 aðrar danska politikkarar>aðrar danskar politikarar
+501 samansetingin hevur verið og er>samansetingin hava verið og eru
+504 Ramsar sáttmálan>Ramsarsáttmálan
+506 svaraði:Skalt>svaraði: „Skalt;fyrrenn>fyrr enn;!?>!“
+507 Leeds managerin David O Leary>Leeds-venjarin David O’Leary
+508 um hvørji>um, hvørji
+515 fyri, at keypa>fyri at keypa
+517 nógv betur>nógv betri
+518 lutafelag og eg dugir>lutafelag, og eg dugi
+519 P f Eysturoyar og>P/F Eystur- og
+520 afro amerikansk>afroamerikansk
+521 vera danskarar>verða danir
+525 !uncertain archaic wording
+526 fer at vera gjørt>fer at verða gjørt
+528 !missing date
+532 skjótta>skjótt
+535 táið>tá ið
+537 !truncated debate
+540 Sambandsflokkuirin>Sambandsflokkurin
+542 tað sum>tað, sum
+@545
+549 nú kan>nú kann
+556 Løgtingsinsumboðsmann>Løgtingsins umboðsmann
+558 á møti, um at strikað>á møti um at strika
+559 kapping førir>kapping føra;galdandi tá>galdandi, tá;ravmagn?,>ravmagn?
+564 í skrivi sent miðlunum>í skrivi til miðlarnar
+565 !missing dates
+570 verða við>vera við
+578 !broken quote
+580 cruise vinnuni>ferðavinnuni við ferðamannaskipum
+581 seintastu>seinastu
+583 mentunarstøðuna>mentanarstøðuna
+586 Spurdur um>Spurdur, um
+587 hja>hjá
+590 FM sendaranum>FM-sendaranum;FM netinum>FM-netinum
+592 ávíst starvsøkið>eitt ávíst starvsøki
+594 síggja hví>síggja, hví
+599 honum:Tig>honum: „Tig;!?>?“
+600 um, bert>um bert
+605 táið>tá ið
+606 um: a) Átøk>um átøk
+608 týdningin ein slíka betrað>týdningin, ein slík betrað;oljuvinni>oljuvinnu
+612 telduposti november>telduposti í november
+613 løgmann, um>løgmann um
+617 glasiliga>glæsiliga
+624 almanna og>almanna- og
+630 !ambiguous plurality
+635 siga:Hvør>siga: „Hvør;tí?>tí?“
+640 Ivan sigur ósatt Landsstýrið>Landsstýrið
+645 Á jøvnum føti Tað>Tað
+@645
+646 Ørkymlandi>Tað er ørkymlandi;dagligt>dagliga
+647 vinnu og>vinnu- og
+648 í samband við>í sambandi við
+650 athandils>at handils
+651 Norr na>Norrøna
+652 vikurnar og>vikurnar, og
+655 sinnaðar>sinnaðir
+657 fyrreikað>fyrireikað
+662 tað er ikki lønir>tað eru ikki lønir
+664 !ambiguous reference
+665 deyðu!>deyðu?;tey!>tey?
+672 korunu steðgin>koronusteðgin
+676 MFS Meginfelag Føroyskra Studenta>MFS, Meginfelag Føroyskra Studenta,
+680 úthelt Hann sum>úthelt Hann, sum
+681 barna og>barna- og
+684 mann verður straffaður>ein verður revsaður
+686 gjár, rann burtur og fann>gjár: renna burtur og finna
+689 evnið bæði tá>evnið, tá
+692 Hoppa! men>„Hoppa!“ Men
+693 Dan mark>Danmark
+697 støðuini, og,>støðuni, og
+698 undaktøk>undantøk
+702 Um loyvt er>Er loyvt;gjørdur.>gjørdur?
+704 undantikin>undantikið
+706 kann tú ístaðin>kanst tú í staðin
+708 Táið>Tá ið
+709 !nested quotation loss
+710 Cup finalur>steypafinalur
+717 væntar at>væntar, at
+718 væl kenda>vælkenda
+720 løgmaður september>løgmaður í september
+722 einum kristnan>einum kristnum
+724 segí>segði;nýggkan>nýggjan
+726 galið tá>galið, tá
+727 dømir>dømi
+729 !?>!
+731 !missing deadline
+732 øgiligar>øgiligir
+733 tríggar>tríggjar
+737 at fá tann>at fáa tann
+738 nakrir>nakrar
+739 táið>tá ið
+741 segði:Mær>segði: „Mær;jørð.>jørð.“
+744 íverk>í verk
+@745
+746 vitan og royndir>vitan og hvørjar royndir
+747 fólka-skúlans>fólkaskúlans
+750 !fragment
+751 líkur>lýkur
+756 Tinganesi, sigur>Tinganesi sigur
+759 flyta upp í deild>flyta upp
+762 ákærd persónkannað>tey ákærdu persónkannað
+763 segði:Rópið>segði: „Rópið;!?>!“
+765 Lavrov sigur>Lavrov, sigur
+767 !fragment
+771 í samband við>í sambandi við
+772 øðrum sum>øðrum, sum
+774 hjá tað almenna>hjá tí almenna
+775 K ln>Köln
+778 Eidesgasard>Eidesgaard
+781 tosað við>tosa við;lívs og>lívs- og
+782 og gita um>og gitað um;vitstu, ella ikki vitstu?>vistu ella ikki vistu.
+783 !question garbled
+788 men at>meðan
+790 hitapumpu, tað>hitapumpu. Tað
+793 !fragment
+794 !missing antecedent
+795 tey ella teir sum>tey, sum
+797 gjørt hann>gjørt. Hann
+798 kanningar, fyri>kanningar fyri;vita hvat>vita, hvat
+800 KT felagið>KT-felagið
+803 alemennari>almennari
+805 arbeiði niður>arbeiðið niður
+809 Oscar virðislønirnar>Oscar-virðislønirnar;heiðra teimum bestu filmunum>heiðra bestu filmarnar
+811 sjáldsamt at>sjáldsamt, at;MRCC støðini>MRCC-støðini
+813 og, at>og at
+815 í innsatsinum>í arbeiðinum
+818 heldur at>heldur, at
+822 tíðindaflutningin.>tíðindaflutninginum.
+824 út tá>út, tá
+826 ári at>ári, at
+828 Krim hálvoyggin>Krim-hálvoyggin
+829 sær Trúvirðið hansara sum tíðindamaður.>sær.
+833 DIS arar og FAS arar>DIS-arar og FAS-arar
+836 um løgreglan>um løgregluna
+839 viðgerða>viðgera
+841 merkir at>merkir, at
+843 !suspect medal count
+845 Kristin:Men>Kristin: Men
+847 burturúr>burtur úr
+848 innanlands fregnartænastan>innanlandsfregnartænastan
+850 hesi fólk hava>hesum fólkum hevur
+853 til at eg>til, at eg
+855 málið, sum>málið sum
+857 har er tú>har ert tú
+860 sterkur áhaldandi>sterkur og áhaldandi
+861 at hoyrt>at hoyra
+862 táið>tá ið
+863 játtina>játtanina
+@864
+865 Hudgson>Hodgson
+867 Regin Dahl konsertina>Regin Dahl-konsertina
+870 lønjavningargrunninum so>lønjavningargrunninum, so
+872 løgtingið september>løgtingið í september;fjør, tað>fjør. Tað;tinginum oktober>tinginum í oktober
+875 ein brandmaður>ein brandmann;ein fuglafrøðingur>ein fuglafrøðing
+876 í fjør vár>í fjørvár
+877 familjufyritøkur stórar sum smáar hevur>familjufyritøkur, stórar sum smáar, hevur;útdelegarað>latið
+881 Loran støðini>Loran-støðini
+883 tikið tað>taka tað
+885 !?>!
+886 dønum, minnir>dønum minnir;føringar>føroyingar
+887 uttanfyri>uttan fyri
+893 skúlanum hevði>skúlanum høvdu
+896 Eysturoyar og Sandoyar tunlarnar>Eysturoyar- og Sandoyartunlarnar
+897 náttúrufyristing>náttúrufyrisiting
+901 er at vit>er, at vit;at tett>at tetta;í roynd í veru>í roynd og veru
+904 ítøkjuligar ætlaninar>ítøkiligar ætlanirnar
+905 mál og mentanarundirvísingina>mál- og mentanarundirvísingina
+906 kommunulæknarnar>kommunulæknarnir
+908 hann hann>hann. Hann
+912 døgum tit>døgum. Tit
+913 teirra tilráðing>sína tilráðing;og at málið verður tikið>og taka málið
+917 uttanfyri>uttan fyri
+921 í samband við at>í sambandi við, at
+922 tit sum framvegis eru virknir>tit, sum framvegis eru virknir,
+925 stjórna leikin>stjórna leikinum
+927 Eli Guttesen Støðan>Støðan
+928 Eg sitið>Eg siti
+930 presidentin>forsetan
+932 vinnu felagsskatt>felagsskatt
+933 varskó, og biðið myndugleikarnir traðkað>varskó og biðið myndugleikarnar traðka
+939 við at, at>við, at
+940 !mixed jargon
+947 hava arbeiðið>hava arbeiði
+950 ringasta sum er, er at>ringasta, sum er, er, at;europeisku>evropeisku
+952 Vil vera opin Nyrup>Nyrup;opin men>opin, men
+956 lániavalu>lániavtalu
+957 arbeiðs og>arbeiðs- og
+961 kláraðu teir>kláraðu tey
+962 fullveldi merkir>fullveldi, merkir
+963 !missing object
+@964
+965 !contradictory legal phrasing
+970 Mentunnargrunnurin>Mentanargrunnurin
+972 Wimbledon kappingini>Wimbledon-kappingini
+973 Bourdaux>Bordeaux;Haut Leveque>Haut-Lévêque
+977 sítt egna logg inn>sína egnu innritan;undiskriftini>undirskriftini
+980 til havnar>til Havnar
+982 !translationese
+983 Norrk ping>Norrköping;burturúr>burtur úr
+985 átroðkandi>átrokandi
+987 uppá>upp á
+988 táið>tá ið
+991 Business ,>Business,;telsupostsamskiftið>teldupostsamskiftið
+@992
+995 at fingið>at fáa
+999 Landstýrið>Landsstýrið;kreftir, at forhandla>kreftir til at samráða;tí vit hava ídag>tí, vit hava í dag
+1002 ára tíggju>áratíggju
+1003 ES fiskivinnukommisserurin>ES-fiskivinnukommisserurin
+1005 plátu og>plátu- og
+1009 rimmar dansikvøldi>rimmardansikvøldi
+1011 !sensitive accusation
+1012 eina góðan>ein góðan
+1016 landinum har>landinum. Har;fimm seks>fimm til seks
+1019 viðurskifti er>viðurskifti eru
+1021 og serliga ikki um>serliga um
+1022 at fingið>at fáa
+1023 sanglærari sigur>sanglærari, sigur
+1026 at fingið>at fáa
+1033 !insult targeting person
+1039 skatt og>skatt, og;sær at>sær, at
+1040 samráðingarumfarð>samráðingarumfar
+1042 Táið>Tá ið
+1046 døgum ikki>døgum, ikki;í samband við>í sambandi við
+1051 ferð tá>ferð, tá
+1053 !?>?
+1056 !inconsistent grammar
+1060 teir:Hví>teir: „Hví;!?>?“
+1061 rimmar fast>rimmarfast
+1063 Táið>Tá ið
+1064 tilveru, hon til>tilveru. Hon er til
+1065 seiasta>seinasta
+1066 táið>tá ið
+1071 deyðanum tí>deyðanum, tí
+1078 halda ikki at>halda ikki, at;Pól, bangin fyri at>Pól. Vit eru bangin fyri, at
+1081 langt støkka>langt, støkka
+1083 Danmarkar mars>Danmarkar í mars
+1085 !garbled
+1086 Keypmannahavnar leiðini>Keypmannahavnarleiðini
+1087 trupuleiki>trupulleiki
+1088 !missing ages
+1092 Undirvísingar og>Undirvísingar- og;egnaði>egnað
+@1092
+1096 ímóti at>ímóti, at
+1104 trýr>trýrt
+1105 Vilja einki siga Fleiri>Fleiri
+1109 loysing samband>loysing og samband
+1110 torað>tora;fáa sigur>fáa, sigur
+1111 einki ítøkilig>einki ítøkiligt
+1113 donskum,>donskum –;at fá skil á hesi viðurskiftir>at fáa skil á hesum viðurskiftum
+1115 !fragment
+1116 ein nýggja>eina nýggja
+1119 Álopini sum>Álopini, sum;fyritøkum, er>fyritøkum, eru
+1123 selfie genturnar>selfiegenturnar;mikrofon tað>mikrofon, tað
+1125 Menniskjasyninum tað>Menniskjasyninum, tað
+1126 politikkarunum>politikarunum;pengum vit>pengum, vit
+1127 tað teir>tað, teir
+1129 !missing subject
+1131 blá hvítu>bláhvítu;landslið ,>landslið,
+1134 óverdugt !>óverdugt!
+1144 !missing duration
+1147 um, at gjalda>um at gjalda
+1148 skrivaranum>skrivaran
+1154 Norðlýsið .>Norðlýsið.
+1155 Hom>Hon
+1158 ístaðin>í staðin
+1159 dripið avkom>dripið. Avkom
+1162 HF skeiðið>HF-skeiðið
+1164 !missing predicate
+1165 !nested quote
+1166 Um hetta rit Almannastovan>Almannastovan
+1167 vitini>vitnini
+1170 foraðu>forðaðu
+1172 !truncated name
+1173 ILA virusi>ILA-virusi
+1174 segði pabba>segði pápi
+1175 hvønn veg, hann>hvønn veg hann
+1176 Samstundi sum>Samstundis sum
+1178 rættningslinjur>leiðreglur
+1179 Thorning Schmidt>Thorning-Schmidt
+1183 tildømis>til dømis
+1185 !awkward political claim
+1187 Móses:Eg>Móses: Eg
+@1192
+1195 sannføra tey>sannføra teir
+1200 SO>So;tosa Sámal>tosað Sámal
+1202 Chelsea málinum>Chelsea-málinum
+1203 Útbúgving Men>Men;teldurnar neyðugt>teldurnar. Neyðugt
+1206 splitt LP plátu>felags LP-plátu
+1212 sáttmálaspumingur>sáttmálaspurningur;Løgtingslóg>løgtingslóg
+1213 Tað sum>Tað, sum;oljufeløgum sum>oljufeløgum, sum;útbjóðingarumfari eru>útbjóðingarumfari, eru
+1216 fara leita>fara at leita
+1217 teir:Klandrist>teir: „Klandrist;!?>!“
+1219 !insult
+1221 Id Møblar>Idemøblar
+1224 Góð úrslit Tað>Tað;langtíðarætlanina hevur>langtíðarætlanina, hevur
+1226 hesuferð>hesa ferð
+1227 býráðnum hava>býráðnum, hava;at fingið>at fáa
+1230 Vanliga plaga>Vanliga plagar
+1231 tiðin>tíðin
+1234 bora fara>bora, fara;risiko sigur>váða, sigur
+1235 !garbled header
+1239 viðurkenninng>viðurkenning
+1248 einum mánað>einum mánaði
+1250 dóm-stólarnar>dómstólarnar
+1251 siga um>siga, um;gull um>gull, um;heldur at>heldur, at
+1253 tann november>í november
+1257 !missing quantities
+1259 KT-markanaður og>KT-marknaður, og
+1261 uppá>upp á
+1262 samarbeiði>samstarvi
+1263 at tikið>at taka
+1264 fjølbroyttari>fjølbroyttum
+1265 til, at gera>til at gera
+1268 við hvørt>viðhvørt;serligari tilrættalagdari>serliga tilrættalagdari
+1270 so tæt>so tætt
+1273 At skapa>Málið er at skapa
+1274 broyrtingar>broytingar
+1275 lógartryggjaði>lógartryggjað
+1276 Komnir í trol Vanligt>Vanligt
+1282 At minka>Málið er at minka
+1284 máa>má;hjá Fólkaflokkin á>hjá Fólkaflokkinum á
+1285 lítar ger>lítar, gera
+1288 ístaðin>í staðin;goyma teir>goyma hann
+1292 eina aðra staðni>aðrastaðni
+@1292
+1294 !garbled
+1297 leiðsludepil sum>leiðsludepil, sum
+1301 Heilsu og>Heilsu- og
+1304 persónligt men>persónligt, men;politikkin Vit>politikkin? Vit
+1311 søgdu:Kunnu>søgdu: Kunnu
+1315 !broken syntax
+1316 um: a) Ætlanir>um ætlanir
+1321 landsstýrinum at>landsstýrinum, at
+1322 ST samtyktir>ST-samtyktir;Canada>Kanada
+1324 boð:Ver>boð: Ver
+1325 Tspiras>Tsipras
+1328 táið>tá ið
+1331 !broken clause
+1336 til tað, er>til tað er
+1337 Ymiskar ásetingar, sum>Ymiskar ásetingar
+1338 trygdar og>trygdar- og
+1340 !quotation damage
+1343 islamist bólkurin IS,>islamistabólkurin IS
+1345 Hokusai, ein røða, sum>Hokusai. Røðan
+1347 at selt>at selja
+1351 vísir á, upplýsingarnar>vísir á, at upplýsingarnar
+1353 fólk sum>fólk, sum;fólkayvirlitinum, at>fólkayvirlitinum at
+1354 fjølmiðlunum at>fjølmiðlunum, at
+1355 !derogatory phrasing
+1360 vera fram um aðrar havnir í Føroyum tann førandi Havn tá um fiski og>vera tann førandi havnin í Føroyum, tá um fiski- og
+1361 Sosialin Januar>Sosialin í januar
+1362 Tað loysir seg Poul>Poul
+1363 einki sum>einki, sum
+1364 føroyingar hóast danskir ríkisborgarar>føroyingar, hóast teir eru danskir ríkisborgarar,
+1366 landsstýrismanninum er>landsstýrismanninum, er
+1369 ótryggu viðurskifti>ótryggu viðurskiftini;virkaði, hevði>virkaði, høvdu
+1372 hann:Tú>hann: Tú;dømdur tú>dømdur. Tú;!?>!
+1373 føroya fólksins>føroyska fólksins;Tey ið>Tey, ið;ímóti ganga>ímóti, ganga
+1374 um hvat>um, hvat
+1375 .?>.
+1376 tað sum>tað, sum;er at>er, at;arbeiðnum>arbeiðinum;í, at náa>í at náa
+1379 er at>er, at
+1382 øðrumkommunum>øðrum kommunum
+1385 tilboðini sum teimum stendur>tilboðini, sum teimum standa
+1389 AB hópinum>AB-hópinum
+1392 og gjár>í gjár
+@1392
+1393 sóttarhald og>sóttarhald, og
+1396 far skránna>farskránna
+1401 jod tablettir>jodtablettir
+1403 biðið lovað sær>biðið um loyvi
+1405 Rabenberg um>Rabenberg, um;um, at steðga>um at steðga
+1406 teimum:Eru>teimum: Eru
+1410 um hvør>um, hvør
+1412 KommuneKredit merkir>KommuneKredit, merkir
+1413 sjálvstýrandi men>sjálvstýrandi, men
+1414 teimum:Eg>teimum: Eg;uppá>upp á
+1415 háðaðar>háðaðir
+1419 !unqualified health claim
+1422 heiður kemur>heiður koma
+1424 Norðoyggjum, høvdu>Norðoyggjum høvdu
+1425 Bygnaður Arbeiðið>Arbeiðið
+1427 burturúr>burtur úr;uppá>upp á
+1429 !fragment
+1430 søgdu:Vit>søgdu: Vit;!?>!
+1431 hendingina mai>hendingina í mai;Íslandsvegur Landavegur>Íslandsvegur–Landavegur
+1434 !missing division
+1438 vísa teimum seks Sea Shepherd stuðlunum>vísa teir seks Sea Shepherd-stuðlarnar
+1440 hægtirættur>hægstirættur
+1443 hevur tað verið uppá>hevur verið upp á
+1449 afturfyri at>afturfyri, at
+1453 Anna skipið>Annað skipið;norskt, sum>norskt, og sum
+1457 samstarvinum tí,>samstarvinum, tí
+1472 Serfrøðingar við Ingeborg>Ingeborg
+1476 ES lond>ES-lond;taptu tá>taptu, tá
+1479 hava mugu>hava, mugu
+1485 varisliga um>varisliga, um
+1490 føringar>føroyingar
+@1492
+1493 nýttur um>nýttur, um;hava handla saman>hava handlað saman
+1495 Satoil>Statoil
+1497 Brigadahús, er>Brigadahús er
+1498 Williams liðið>Williams-liðið
+1503 betongdekk og kemur væta inn onkustaðni sleppur>betongdekk. Kemur væta inn onkustaðni, sleppur
+1504 Hubei landslutinum>Hubei-landslutinum
+1505 Eingin serkønur í landsstýrinum Jóan>Jóan
+1508 Løgtingi kemur>Løgtingi, kemur;okkurn, sum bógva og virka i>okkum, sum búgva og virka í
+1511 arvagransking tá>arvagransking, tá
+1512 at síggja teir verða skornar>síggja hann verða skornan
+1513 tað fatan>ta fatan
+1518 !unclear medical fragment
+1520 Pílagrímsferð til Fatima Í>Í;pílagrímsferð gjørd>pílagrímsferð gjørd til Fatima
+1524 leiklut men>leiklut, men
+1525 !unclear electoral instruction
+1527 fregin>fegin
+1529 barna og>barna- og
+1532 Samandráttur í sambandi við undirstøðukervið Tey>Tey
+1537 !missing year
+1540 strikaðar>strikað
+1541 setti sáttmálin>setti sáttmálan
+1543 !malformed compound
+1546 dagførdar>dagførdir
+1550 Ingi Rasmussen Verður>Verður
+1552 uppá>upp á
+1553 vallyfti og>vallyfti, og
+1555 svaraði:Hevur>svaraði: Hevur
+1557 føðslu og>føðslu- og
+1558 talv sum>talv, sum;feilir var>feilir, var
+1564 !personal accusation
+1566 til at landsstýrismaðurin>til, at landsstýrismaðurin;fiskidagatalið er>fiskidagatalið, er
+1567 í fyrraárið>í fyrraári
+1569 !missing article number
+1571 eftir sum at>eftirsum;er fokin, og at lið>er fokin, og liðið
+1573 prinsurin:Um>prinsurin: Um
+1577 meir men>meir, men
+1586 páppírini>pappírini
+1587 og fyri at>og at
+1592 ístaðin>í staðin
+@1592
+1593 uppá hvussu>upp á, hvussu
+1598 handilssamtarv>handilssamstarv
+1599 Williams, Ferrari og McLaren koyrararnir>koyrararnir hjá Williams, Ferrari og McLaren
+1600 Johnathan>Jonathan
+1601 Uttanríkis og>Uttanríkis- og
+1603 stovnar og>stovnar, og
+1604 møguleikarnar>møguleikarnir
+1605 skjálprógvini>skjalprógvini
+1606 standard sáttmálauppskotinum>standardsáttmálauppskotinum
+1607 alt annað lætt at fingið>alt annað enn lætt at fáa
+1608 eyga,>eygað,
+1612 og kann leggja>og kunnu leggja
+1619 snapchat>Snapchat
+1620 !ambiguous support
+1623 afturat, hon>afturat hon
+1624 at vunnið>at vinna
+1625 aðalfundin, er>aðalfundin er
+1626 burturúr>burtur úr
+1629 frægast,>frægastir,
+1630 segði:Tú>segði: Tú
+1631 tær vera>tær verða
+1633 um hvat>um, hvat
+1634 tænastu kanst>tænastu, kanst
+1636 politikk ,>politikk,;arbeiðsgevararnir annars>arbeiðsgevararnir. Annars
+1638 Kirkjan Arbeiðið>Arbeiðið
+1639 uppá>upp á
+1642 Breckamann>Breckmann
+1645 hann:Hví>hann: Hví;!?>!
+1646 kaning>kanning
+1647 revsitiltøkum>revsitiltøk;forða iransku kjarnorku ætlanirnir,>forða fyri iransku kjarnorkuætlanunum
+1651 í, tað>í. Tað
+1655 løgtinglimir>løgtingslimir
+1656 avstaðaftur>avstað aftur
+1659 Táið>Tá ið
+1660 svørði ikki>svørði. Ikki
+1664 um at Donald>um, at Donald
+1667 uppboðsøla>uppboðssøla;sammet við>samanborið við;stendir>stendur;Moodys>Moody’s
+1670 !missing contract dates
+1671 sostætt>sostatt
+1672 vísur>vísir
+1673 í sambandi við>í samband við;vísur>vísir;í móti sínu>ímóti sínum
+1676 gildi verður>gildi, verður
+1678 at goldið>at gjalda
+1681 !incoherent
+1683 burtur mars>burtur í mars
+1685 tú spyr>tú spyrt
+1686 sEV>SEV
+1687 eystanfyri New Foundland kemur>eystan fyri Newfoundland, kemur
+1688 Jyllands Posten>Jyllands-Posten
+1691 at fingið>at fáa
+1692 filsmgrunn>filmsgrunn
+@1692
+1693 ár hetta>ár. Hetta
+1694 vikurnar hevur>vikurnar, hevur
+1695 !garbled
+1697 bankamálið er>bankamálið eru
+1703 bygnigin>bygningin;árinni>árini
+1704 vætuni kan>vætuni kann;týd-ning>týdning
+1709 neyðugt at>neyðugt, at;best er um>best er, um
+1710 enn tey sum>enn tey, sum;í samband við>í sambandi við
+1712 vitji tey sigur HARRIN og>vitji tey, sigur HARRIN, og
+1715 stekari>sterkari
+1716 neyðugt, at>neyðugt at
+1721 !contradictory requirement
+1723 bummgjald, sigur hann.>bummgjald.
+1724 viðmerkingarnar sum>viðmerkingarnar, sum
+1725 og kundu tí>og teir kundu tí
+1728 Tað sum>Tað, sum
+1730 !truncated name
+1732 kappingini er>kappingini, er
+1733 væl, at hugna okkum, við spæli, sangi og vit ganga túrar, eisini>væl at hugna okkum við spæli og sangi og at ganga túrar. Eisini;spæliplássi,>spæliplássið,
+1739 Kyn amp Kenslur>Kyn & Kenslur;nakað, at>nakað at
+1740 Moody s>Moody’s
+1743 !missing rank
+1744 honum og manningini>hann og manningin
+1746 Joensen, gjørdi>Joensen gjørdi
+1748 egnum sinnalag>egnum sinnalagi
+1752 jólaaftan Upplýst>jólaaftan. Upplýst
+1755 gerðarættin>gerðarrættin
+1756 orðingarnar um at>orðingarnar um, at;er illoyal>eru illoyalar
+1764 At veita>Fyri at veita
+1765 tíðina ið>tíðina, ið
+1767 enn mai>enn í mai
+1770 táið>tá ið;andan hvar>andan, hvar;tá!>tá?
+1772 staðfesta um>staðfesta, um
+1774 tað játta vit>tað játtaðu vit
+1775 Snaps Lafontaine>Lafontaine
+1777 luttaka nýggju>luttaka á nýggju
+1778 fígjarpolitikkurin>fíggjarpolitikkurin
+1785 til manuell gear>til bil við handgearum
+1786 hettar var fysta>hetta var fyrsta
+1789 At avbjóðingar>Málið er, at avbjóðingar;lýstir>lýstar
+1793 útbjóðingina, at>útbjóðingina um at
+1795 antibiotika politikk>antibiotikapolitikk;antibiotika mótstøðuføri>antibiotikamótstøðuføri
+1796 fíggindans ja>fíggindans. Ja
+1797 Arbeiðsloysið>arbeiðsloysið;er ikki líka nógv>eru ikki líka nógv;í, at fara>í at fara
+1799 har ,sum>har, sum
+1800 !missing measurement
+1802 !sensitive personal data
+1808 elladómsvald>ella dómsvald
+1809 !corrupt company name
+@1812
+1814 peitisma>pietisma;nevnliga hvussu>nevniliga, hvussu
+1816 i Danmark>í Danmark
+1817 borgara, um at>borgara um, at;almanna og>almanna- og
+1820 kanst lesa>kanst tú lesa
+1821 upplýsingar .>upplýsingar.
+1824 líta longu>líta longur
+1825 fyri at fyrsti>fyri, at fyrsti
+1827 túrunum teir>túrunum, teir
+1828 !missing height
+1830 rakett álopum>rakettálopum
+1834 Christianborg>Christiansborg
+1836 ríkispartarnar, kann>ríkispartarnar kann
+1839 eiturgass álopinum>eiturgassálopinum
+1845 ætlanin at>ætlanin, at
+1846 herinum>herurin
+1847 eina leigubústað>ein leigubústað;AirBNB>Airbnb
+1849 løgtinginum fekk>løgtinginum, fekk
+1851 fyri leggja>fyri at leggja
+1852 segði at handilstiltøk er eisini>segði, at handilstiltøk eisini eru
+1855 Francois>François
+1858 tað ið>tað, ið;HB er>HB, er
+1862 Nevdin>Nevndin
+1867 !fragment
+1869 europeiski>evropeiski
+1872 um at omma>um, at omma
+1873 við!>við?;!?>!
+1876 seinasta árini>seinastu árini
+1879 Ikki gloymt flogvøllin Tey>Tey
+1883 táið>tá ið
+1885 !sensitive accusation
+1893 Bahá í samfelagnum>bahá’í-samfelagnum
+1895 í samband við>í sambandi við
+1897 ofta, formaðurin>ofta, sum formaðurin
+1898 dansi og>dansi- og
+1899 at fingið>at fáa
+1900 á sølustevnuni>á sølustevnuna
+1901 !incomplete context
+1904 tað hon kann at verða>tað, hon kann vera;hugsi at>hugsi, at
+1905 framat tá>framat, tá;sildaveiðu tá>sildaveiðu, tá
+1910 Twitter boðum>Twitter-boðum
+1912 Challenger og Future kappingunum>Challenger- og Futures-kappingunum;næst og triðhægsta>næst- og triðhægsta;tennis ítróttin>tennisítróttin
+1913 longur tá>longur, tá;lítlar og ongar pengar>lítið og einki av pengum
+1919 táið>tá ið
+1920 hildu tað eisini verða>hildu tað eisini vera
+1923 Sparikassana>Sparikassanna
+1925 nakað um teir>nakað um, hvørt teir
+1926 islendskar>íslendskar
+1928 Atlansflogi>Atlantsflogi;morgun, mátti>morgun mátti
+1931 hús, tann>hús. Tann
+1932 borgarstjóri, teir>borgarstjóri. Teir
+1936 framtíðar handilsviðurskiftunum>framtíðarhandilsviðurskiftunum
+1939 langt síðan>fyri langari tíð síðani
+@1940

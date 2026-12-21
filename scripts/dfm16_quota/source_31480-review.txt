@@ -1,0 +1,16 @@
+da 31480 pass The missing tower supports a tentative interpretation of the bucket request.
+da 31481 pass The squirrel digs while the girl brings the leaf and monster picture to class.
+da 31482 edit Fløjtede igen could imply the mother already whistled earlier instead of answering.
+da 31483 pass The familiar rhythm triggers both the foot movement and the dance outside.
+da 31484 edit The quote matches but a second shoe inside a rusty can needs a size cue.
+da 31485 pass The stair and hallway blankets distinguish the two helpers clearly.
+da 31486 edit Stuerne stod i rødt lys is stilted and a flashlight going out needs a clearer reason.
+da 31487 edit The girl comes out without being read aloud despite that being the requested mechanism.
+en 31480 pass The bottle holds the sneeze and splash and the recovered hat returns for the ending.
+en 31481 pass The unfinished sentence directly motivates picking up a pencil.
+en 31482 pass The breeze and the brook have distinct roles and the bent stems show the change.
+en 31483 pass The lingering application makes the pen inference plausible.
+en 31484 pass The teacher's heel and his stance ground the memory before the horn sounds.
+en 31485 pass The clicks suggest recording and the rising count independently confirms it.
+en 31486 pass The two quoted sentences match and the ribbon provides an unexpected battle.
+en 31487 pass The extra sandwich shows how Anton makes room for a newcomer.

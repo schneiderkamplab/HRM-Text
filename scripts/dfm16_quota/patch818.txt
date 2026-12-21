@@ -1,0 +1,9 @@
+en 7424 pass Golden stairs give villagers a route home before sleep.
+en 7425 pass Wheel and lighthouse make growing confidence visible.
+en 7426 pass Hidden location and watering can ground the awakening.
+en 7427 pass Two pairs of flowers mark opposite goals.
+en 7428 pass Cabin arrival earns relief.
+en 7429 pass Lantern and sister explain the reach.
+en 7430 pass Dancing troll gift and quiet waltz ending fit.
+en 7431 pass Named roles make first launch a shared effort.
+en 7433 edit Missing reason old class journal is in new school library.

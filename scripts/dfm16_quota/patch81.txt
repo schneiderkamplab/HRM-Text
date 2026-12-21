@@ -1,0 +1,13 @@
+en 2418 pass Second bowl lets ghosts decorate after spill.
+en 2420 pass Letter supports knight's change of target.
+en 2421 pass Flowerpot registers happiness.
+en 2422 edit Lily lacks basis for knowing stash location.
+en 2423 pass Snowbank enables running start.
+en 2424 pass Hiding place avoids revealing participation.
+en 2425 pass Strand removal and floral thanks connect.
+en 2426 edit Four words call for the actual wording.
+en 2427 pass Scent ties dream to remembered mountains.
+en 2429 pass Wing tilt illustrates learning to turn.
+en 2431 pass Family reveal gives vault a purpose.
+en 2432 pass Docking completes storm journey.
+en 2433 pass Dog and ball embody recovered memory.

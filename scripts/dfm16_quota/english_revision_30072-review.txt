@@ -1,0 +1,2 @@
+en 30072 edit The stranger crosses the bay too quickly after overhearing the theft.
+en 30076 pass Partly lifting the lid differs from removing it and the proposed line swaps roles.

@@ -1,0 +1,3 @@
+en 32529 pass Edge of paper in slot leaves room for writing and machine reacts to imagery.
+en 32531 edit Siblings separated by wall suddenly see one another before either moves.
+en 32535 pass Old key explicitly opens the chest and new note gives a family member a role.

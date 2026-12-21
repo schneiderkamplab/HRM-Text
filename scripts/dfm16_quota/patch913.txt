@@ -1,0 +1,8 @@
+en 8295 pass The rose pays off the failed spell.
+en 8296 pass The singing corals reward the mermaid's gesture.
+en 8299 edit The captain is on deck and described as on an island without a transition.
+en 8300 pass A fair riddle leads to the dance.
+en 8301 pass The secret nest explains both roar and omission.
+en 8302 pass The answering wave ends the lonely rain.
+en 8303 pass The reflection leads naturally to removing the headset.
+en 8304 edit The final quote repeats line awkwardly.

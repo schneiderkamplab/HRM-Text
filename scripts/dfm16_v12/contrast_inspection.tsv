@@ -1,0 +1,25 @@
+id	arm	task	naturalness	evidence
+en-120	contrast-en-26b	clear	borderline	The old map and the warnings fit the gossip but the flashlight punchline is weak.
+en-121	contrast-en-26b	clear	borderline	The paths decide on mountains and sea but the story abandons both choices for a meadow.
+en-125	contrast-en-26b	defective	borderline	The requested friends are called two strangers and the scene repeats the unexplained underwater touch.
+en-126	contrast-en-26b	defective	borderline	A pterosaur replaces the dinosaur and the night clue says the nocturnal owl sleeps at night.
+en-130	contrast-en-26b	clear	clear	The polka and fear of blowing roofs off make the diary personal.
+en-131	contrast-en-26b	clear	clear	Quartz in the winter light provides an ordinary explanation for the glow.
+en-135	contrast-en-26b	borderline	borderline	The light vanishes before the moon rises and the narrator says it is no eclipse before describing one.
+en-136	contrast-en-26b	clear	clear	The final question leaves the lesson implicit.
+en-120	exclusions-en-26b	clear	clear	The card-playing ghost and return to knitting fit the gossip voice.
+en-121	exclusions-en-26b	clear	clear	The paths race to choose a route then settle down by the garden gate.
+en-125	exclusions-en-26b	clear	borderline	The bus scene works but lump of terror and heavy fragile silence overstate the fear.
+en-126	exclusions-en-26b	defective	borderline	The ink clue does not identify a rainbow and the answer word appears only in the reveal.
+en-130	exclusions-en-26b	clear	borderline	The closing sentence restates the decision to stay at the treeline in stiff language.
+en-131	exclusions-en-26b	clear	clear	The winter sunlight catching the stones makes the den brighter without magic.
+en-135	exclusions-en-26b	borderline	borderline	The creature is never identified as an owl and wingspans wider is awkward.
+en-136	exclusions-en-26b	defective	borderline	The narrator explains the terrible truth and the lesson about isolation explicitly.
+en-120	sampled-en-26b	clear	clear	The spectral socks and packet of biscuits work as neighbourhood gossip.
+en-121	sampled-en-26b	clear	clear	The dancing paths explain tomorrow's crooked trail for the child.
+en-125	sampled-en-26b	clear	borderline	The scene ends by explicitly spelling out everything the characters left unsaid.
+en-126	sampled-en-26b	defective	borderline	The third tree has no role and the room’s carved log appears only in the solution.
+en-130	sampled-en-26b	clear	borderline	The diary repeats frantic three times and the final metaphor is strained.
+en-131	sampled-en-26b	defective	borderline	The story never establishes the bear family and the open flame inside a hollow tree undermines the cosy ending.
+en-135	sampled-en-26b	clear	borderline	The rustle works but the last sentence turns into abstract commentary.
+en-136	sampled-en-26b	clear	borderline	The final ribs of life and end of its song mix metaphors.

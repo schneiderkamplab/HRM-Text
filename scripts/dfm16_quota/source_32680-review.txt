@@ -1,0 +1,16 @@
+da 32680 pass The stone lifts the key holder and the ring silences the shadows before the door opens.
+da 32681 pass Monday's fall explains the tension in the bend and the lap count conveys lost enjoyment.
+da 32682 pass Liv tells the embedded story and Kim starts the next one.
+da 32683 pass The unsigned note is quoted exactly and its author stays unknown.
+da 32684 edit Show Leo taking the compass out before reading it and smooth the knee-deep snow sentence.
+da 32685 pass The crystal lies at the very edge and the shared meeting place preserves it.
+da 32686 pass The smaller oak anchors the time shift and the stone returns him to camp.
+da 32687 edit Replace springvandet sprang and give a clearer cue that Kim sees the same buildings in the past.
+en 32680 edit The missing roof motivates rebuilding it but the reply about needing to build a whole town feels forced.
+en 32681 pass The dented pot becomes the helmet again and brings back their laughter.
+en 32682 pass Samuel's rule makes the picnic a shared effort and the final exchange illustrates it.
+en 32683 edit Introduce the two hikers directly and replace the awkward glove inside mitten joke.
+en 32684 edit Match the possessive to the plural woods and establish the glove before the final stitch.
+en 32685 pass The cook and lookout identify the landmark and calm water reveals its twin.
+en 32686 pass Light from the windows permits dancing and the request to repeat it shows the change.
+en 32687 pass Both sisters share the cookies and the boy's exclamation matches exactly.

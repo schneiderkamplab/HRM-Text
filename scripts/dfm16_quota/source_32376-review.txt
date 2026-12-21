@@ -1,0 +1,16 @@
+da 32376 pass The mirror makes the shaking visible and the cat helps Lily rehearse a concrete opening.
+da 32377 pass The Tuesday detail captures the boy's doubt without settling the question.
+da 32378 pass The first game proves harder than expected and the other booth offers a believable second chance.
+da 32379 pass The squirrel's own door pays off the collaboration and identifies the surviving part.
+da 32380 edit Awkward double location phrase in the first sentence and the Sunday note deserves a clearer motivation for finding the owner.
+da 32381 pass The bat starts the flight and the siblings' decision to leave together resolves the race.
+da 32382 pass The magical feather and stone work in parallel and the nested tale has its own playful ending.
+da 32383 pass The vanter detail is explicit and the anemone trail closes the journey.
+en 32376 pass The address connects the attic to the house and the warming locket keeps the speaker mysterious.
+en 32377 pass The neighbors' disagreement draws them inside and the brush changes hands naturally.
+en 32378 pass Present narration and the returning train support the mother's reassuring view of the spirits.
+en 32379 pass The offer to pose gives the boy a way to start again and the inference is qualified.
+en 32380 pass The hat over the nose sets up the ears joke and Emmanuel clearly supplied it.
+en 32381 pass The seed is a specific piece of evidence in an otherwise dreamlike tale.
+en 32382 pass The thread brings the paper fox to life and the rainbow suggestion is attributed correctly.
+en 32383 edit Writing answers on test day before reading them is circular without explaining how the pen retrieves previous notes.

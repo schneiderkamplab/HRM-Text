@@ -1,0 +1,16 @@
+da 32992 pass The recognized voice and repeated chant explain the boy's familiarity.
+da 32993 pass The waving title names both the wind and the sunflowers.
+da 32994 pass The note and mother's explanation ground the sale and the intended seed purchase.
+da 32995 pass The shoe size joke gives Rover a playful gardening question.
+da 32996 edit The writer explicitly left loved ones for the light but the man's own reason for being away remains implied.
+da 32997 pass The last three sentences preserve chalk, names, and the promise in Jean's voice.
+da 32998 pass Kim calls and the small fish turn together as described.
+da 32999 pass The three hats and invitation for tomorrow personalize the thanks.
+en 32992 pass The ripple effect pays off the wish to touch a star.
+en 32993 pass Samuel returns the bottle and discovers the lady's prior admiration.
+en 32994 pass The postcard captures the dancing trees and asks about the gift without inventing its use.
+en 32995 edit The nose of her reflection sounds stiff even though the revision is shorter.
+en 32996 pass The moat discovery and chest opening belong to different children.
+en 32997 pass The rule directly motivates the backward approach after the failed push and pull.
+en 32998 edit He cannot readily see a shadow behind himself and the replacement repeats behind him.
+en 32999 pass Luis records the treasure and the safe bay in order in two sentences.

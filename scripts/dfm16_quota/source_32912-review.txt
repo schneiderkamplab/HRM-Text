@@ -1,0 +1,16 @@
+da 32912 pass The bells recall the boy's laughter without naming him.
+da 32913 pass The damaged board explains Ida's plan to get back at the boy.
+da 32914 pass The turtle pretends to be a stone and the frog notices it blinking.
+da 32915 pass The red cardboard and bucket are the material and landing place.
+da 32916 pass Jose narrates the platform farewell in present first person.
+da 32917 pass The joke about the washing machine accounts for the hoard of socks.
+da 32918 pass The owner names the inscription before Jose checks it.
+da 32919 pass Rita calls the oasis water her treasure in direct speech.
+en 32912 pass The note explains why two bakers get two small cookies.
+en 32913 pass One sentence reveals a tiny golden compass in place of the question.
+en 32914 pass The first drawing is the sea and the route begins at home.
+en 32915 pass The royal mouse wears the crown and the hamster patrols.
+en 32916 pass Four words name both the sleeping cat and the moving buses.
+en 32917 pass Leo trusts Kim's claim that the stone can be strengthened.
+en 32918 pass The spread of the shadow is described in one sentence without naming its source.
+en 32919 pass Peter recounts the eight shells and the ensuing laughter in two sentences.

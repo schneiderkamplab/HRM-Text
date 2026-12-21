@@ -1,0 +1,16 @@
+da 30800 edit Rephrase the follow-up without the redundant til and af.
+da 30801 pass The burned sleeve identifies his younger self and the shared fear lets him help.
+da 30802 pass The ball over the hedge echoes their memory as they stay seated.
+da 30803 edit Simplify the riddle's coordination and clarify that all handles need pulling at once.
+da 30804 pass The rain wakes the lonely seed and bees answer the wish for company.
+da 30805 pass The shell corrects Samuel's assumption about distance and the depth is stated.
+da 30806 edit Smooth the jump from the muffin to the window and make the frog's return clear.
+da 30807 pass The fairy answers Alex's skepticism in the quoted line.
+en 30800 edit Distinguish the doorway view from the change in scale and make Mia actually stand in the shade.
+en 30801 pass The three contributions and the shooting star finish the marshmallow song.
+en 30802 pass The two quoted sentences are exact and the knees undercut Alex's apparent calm.
+en 30803 pass The fort gives the dance floor shade and the girl wakes with a plan.
+en 30804 pass The family scenes suggest loneliness and the hidden tail completes the frame.
+en 30805 edit Clarify that each visitor has three mouths and explain the candle joke.
+en 30806 edit Clarify the opening positions and who feels the breeze after the sailor boards.
+en 30807 pass The alarm ends the brief visit and the letter on the pillow explains the limit.

@@ -1,0 +1,10 @@
+en 5804 pass Roar comes from tiny dragon.
+en 5805 pass Occupied bench proves success.
+en 5807 pass Breakfast cookies follow morning workaround.
+en 5808 pass Tree growth marks time.
+en 5809 pass Crystal enables winter blooms.
+en 5810 pass Match flame lives on in candles.
+en 5811 pass Song replaces orders on loudspeakers.
+en 5812 pass Penguin slides home for bed.
+en 5813 pass Fins return before splash.
+en 5815 edit Emmanuel introduced without explicit connection to prince.

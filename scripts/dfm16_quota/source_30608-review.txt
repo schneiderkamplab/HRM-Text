@@ -1,0 +1,16 @@
+da 30608 pass The wood and silver have distinct roles and the flower supplies dew.
+da 30609 pass The stranger marks the map and Peter tears it at dawn.
+da 30610 edit Går der mere lys ud sounds unnatural for separate lights going out.
+da 30611 pass The heel reproduces the tail beat and the grandmother's melody returns.
+da 30612 pass The single utterance fits her hesitation and is quoted exactly.
+da 30613 edit A leash suggests the second wish but a visible dog would make the payoff clearer.
+da 30614 pass The hat blocks the view and carries the final singing stone.
+da 30615 pass The boots suggest acceptance without a sudden reconciliation and the invitation matches.
+en 30608 pass Tracking the stitches makes the third catch different.
+en 30609 edit The old man's gift implies a school connection but doesn't establish that Mia taught him.
+en 30610 pass The score announcement comes back in the garage and outranks winning.
+en 30611 pass The exact boast explains the shrinking storm as breathing slows.
+en 30612 pass The remembered sea secret pays off at the beach.
+en 30613 pass The map and waving figure are attributed correctly.
+en 30614 edit Never sees what's behind it goes beyond the narrator's account of this moment.
+en 30615 pass The small leftover circle reads as a sunset and the quote matches.

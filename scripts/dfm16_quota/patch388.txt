@@ -1,0 +1,11 @@
+en 4984 pass Piano joke confirms both friends occupied the same dream.
+en 4985 pass Offering an oar brings the stranger into the crew.
+en 4986 pass Coin fills the birthday present shortfall.
+en 4987 edit Missing action of reeling the rock back in before it tumbles ashore.
+en 4989 pass Boy chooses a high five and passes it on.
+en 4990 pass Repeating a wrong note turns a mistake into improvisation.
+en 4991 pass Movement and gust demonstrate the palace breathing.
+en 4994 pass Tapping creates a route for the lost fish.
+en 4995 pass Girl reaches shelter and watches the storm in comfort.
+en 4996 pass Open box reveals paintings in a clear visual continuation.
+en 4999 edit Return to bridge implies an earlier crossing that isn't established.

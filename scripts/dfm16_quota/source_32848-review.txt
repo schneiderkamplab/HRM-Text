@@ -1,0 +1,16 @@
+da 32848 pass Maria asks the stars for directions in ten words including greeting and signature.
+da 32849 pass Alice spends the night visiting both sleepers and rests afterward.
+da 32850 pass The song, flowers and friends' voices remain in order in the first person account.
+da 32851 pass Both the map marks and the wish on the reverse are accounted for.
+da 32852 pass The word survives the spreading black ink in a single sentence.
+da 32853 pass Lily spots the hat while the ghost retrieves it from the tree.
+da 32854 pass Alice explains the open window in terms of the visitor wanting to hear outside.
+da 32855 pass The white arrow and green firework are distinguished correctly.
+en 32848 pass The invented mileage is comic exaggeration in the sister's new line.
+en 32849 pass The honesty requirement explains the pause before acknowledging her own wish.
+en 32850 pass The instructor's account starts at the offered mitten and ends with independent skating.
+en 32851 pass The button nose and pair of button eyes belong to separate snowmen.
+en 32852 pass Jose asks about Leo's era in a postscript.
+en 32853 pass The straw hat identifies the snowman who offers a carrot nose.
+en 32854 pass Samuel's polite dream question fits his gentle approach.
+en 32855 pass Grandma recalls lending the stool and laughing at its painted counterpart with the snail.

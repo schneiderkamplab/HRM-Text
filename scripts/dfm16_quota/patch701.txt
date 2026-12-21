@@ -1,0 +1,3 @@
+da 6922 pass Sound effects and levitating cube suit opening.
+da 6926 pass Flower speaks and narrows wish to one child.
+da 6929 edit Figure points out ring immediately after asking where it is.

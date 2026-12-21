@@ -1,0 +1,16 @@
+da 31144 edit The written instructions determine the route regardless of how Bamse holds the map.
+da 31145 pass The footsteps become miniature forests and the crown triggers the door.
+da 31146 pass The annual promise explains the meeting and the spare light recalls their shared history.
+da 31147 pass The fence makes the rapid exchange plausible and the last note lands the joke.
+da 31148 pass The bear gives her space and she chooses to share the blanket.
+da 31149 pass The tag enables prompt contact and the dog's name rewards the friends' guess.
+da 31150 pass The tree explains the giant's boast and his sudden departure.
+da 31151 edit The first shadow could mean the one she chased when she broke the flowers.
+en 31144 edit The empty swing appears without first placing Kim on a swing.
+en 31145 edit A missing length of road on a map alone hardly prevents the girl from walking the rest.
+en 31146 pass The window seen from above gives Lena a reciprocal place in the sky.
+en 31147 pass The mistaken seascape anticipates breakfast and explains the applause.
+en 31148 pass The first hiding place is clear and the clink invites a guess about the next.
+en 31149 pass Dad witnessed the longer wave and the extra words change the poem gently.
+en 31150 edit Alex finds the flower before the story explains how he keeps his distance from its petals.
+en 31151 pass Turning downhill puts the low sun behind him and the raised arm tests the answer.

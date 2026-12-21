@@ -1,0 +1,16 @@
+da 33088 pass The gap in the gate explains the sisters' sightline.
+da 33089 pass special-style The new scene uses Asger's direct invitation and retains Saturn and the neighbors.
+da 33090 pass special-content Only the animal changes in the two closing sentences and the bell rings for customers.
+da 33091 pass special-devices The answer relates the weight of the blanket to loneliness and lost neighborhood noise.
+da 33092 edit The cyclist is unrelated to the race but no wrong turn is established in the story.
+da 33093 pass special-content The thief narrates both the message from Eira and the renewed glow.
+da 33094 pass Each traveler is matched to the correct navigation task.
+da 33095 pass special-style Three short sentences preserve cooling, packing the six largest and visiting.
+en 33088 pass special-language The opening verbs shift to present and the second sentence keeps its passive form.
+en 33089 pass special-devices Anger and the desire to reclaim the flower make the movement threatening.
+en 33090 pass The instinct to share the victory reveals the loss at the close.
+en 33091 pass special-content The monkey supplies a playful motive for both borrowing and returning the crown.
+en 33092 pass special-style A single sentence adds force and sound while flattening the castle.
+en 33093 pass special-devices The metaphor is unpacked in terms of spreading and overwhelming fear.
+en 33094 pass special-content Two sentences award the ribbon to the dancing hens.
+en 33095 pass special-language The Danish suggestion preserves the uncertainty and shared authorship.

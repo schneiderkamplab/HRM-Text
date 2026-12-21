@@ -1,0 +1,16 @@
+da 33024 pass special-devices The four words all start with the same t sound and the quotation set is complete.
+da 33025 pass The dragon demonstrates the answer by passing on its own story without losing it.
+da 33026 pass special-style The two sentences keep the sunset dance and make the flag and surf vivid.
+da 33027 pass special-content Anne can report the explanation but leaves out the father's private recollection.
+da 33028 pass The card credits the oak and returns the treasure to the former pirate.
+da 33029 edit special-language The tense changes are accurate but the animals are under a net oddly described as tangled inside a trunk.
+da 33030 pass The duration and the moving bunch both come directly from the fruit.
+da 33031 pass The yellow balls provide a visible sequence of hops to the pond.
+en 33024 pass special-devices The interpretation ties drifting to a concrete detail about the closing shops.
+en 33025 pass special-content The mirror begins with the opening and describes the image it supplies.
+en 33026 pass special-language The first two actions share a subject and all finite verbs shift to present.
+en 33027 pass special-content The library card changes the hinted location while preserving question and tense.
+en 33028 pass The toy and the lift are explicit and the game replaces Leo's solitude.
+en 33029 pass special-style The compressed five sentences preserve the shout and increase urgency.
+en 33030 pass special-devices The explanation connects the unanswered question to the risk of discovery.
+en 33031 edit Only one tale is told on the first evening so the plural question and answer need adjustment.

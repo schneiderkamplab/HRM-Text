@@ -1,0 +1,16 @@
+da 31800 pass The scarf moves from Mia's hand to the figure and the whisper has an exact location.
+da 31801 pass The crooked buttons recall her grandfather's laughter and the answer allows uncertainty.
+da 31802 edit Baskede alt hvad hun kunne has distracting punctuation and the wet washcloth hits her face despite only reaching up with her hands.
+da 31803 edit The story shifts from sitting with eyes closed to standing on the path without explaining how listening helps locate it.
+da 31804 pass The prospective passenger suggests Italy and Lily adds the moon to the itinerary.
+da 31805 pass The missing ending lets Kim intervene and the polished shield directs the light.
+da 31806 edit The storyteller knowing the hiding place for seven years makes the delay hard to believe.
+da 31807 pass The double and the fridge joke pay off the pet request and the quote is exact.
+en 31800 pass The photo sequence implies the pancake's fate and the last photo answers the question.
+en 31801 pass The returned whistle suggests familiarity without resolving the mystery.
+en 31802 edit The sketch copies the young woman so hanging it beside the old painting does not yet show the passage of time clearly.
+en 31803 edit The four pairs of feet assume two friends without introducing a number and the trip needs a clearer reason for writing home.
+en 31804 pass The timer and red sweaters make the one-line card personal and funny.
+en 31805 pass The last words motivate the return and the kicking feet suggest recovery.
+en 31806 edit A row of marks and a highest mark are hard to reconcile without specifying the arrangement.
+en 31807 pass The missing shadow motivates the invitation and the dance carries the ending.

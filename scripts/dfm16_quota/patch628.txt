@@ -1,0 +1,6 @@
+en 6449 pass Photo for card links trunk and party.
+en 6450 edit Switch from defense to scoring needs a turnover.
+en 6451 pass Map edit shows both choosing quiet.
+en 6453 edit Ship location inside fortress remains unclear.
+en 6454 pass Swing location and short trip suit sunset.
+en 6455 pass Requested title and remembered touch align.

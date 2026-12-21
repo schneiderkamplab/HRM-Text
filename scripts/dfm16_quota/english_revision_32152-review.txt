@@ -1,0 +1,5 @@
+en 32153 pass The shrinking apple and bridge give the last bite urgency.
+en 32154 pass The window behind the player makes the alley reflection plausible.
+en 32155 pass Onion's comparison and the two noisy buttons explain the change of mood.
+en 32156 edit The ticket goes into a slot and reappears in his hands with no retrieval or return.
+en 32159 pass Last summer's laughter now ties the ghosts to the apology.

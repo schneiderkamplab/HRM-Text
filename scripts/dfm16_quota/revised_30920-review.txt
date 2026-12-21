@@ -1,0 +1,4 @@
+da 30920 pass The game is explained before the second command.
+da 30922 edit Bageri requires sådan et instead of sådan en.
+da 30926 pass The winter clothes and lost path fit the frightened voice.
+da 30927 pass The waiting flock answers the spoken wish.

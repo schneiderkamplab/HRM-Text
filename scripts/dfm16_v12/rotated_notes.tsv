@@ -1,0 +1,25 @@
+index	sha256	decision	evidence
+0	4106988ed63d5db71991243eb2a8f4cd07e57876279b52673f87d3b201426fb2	uncertain	Spelling repairs are plausible but the opening is a dependent clause without context.
+1	4326c1ec7887208cd435ffbd17cdf7a1516bb0499c213b8e79d5812c1b56bde6	clear	Restores the missing h in ühiskonna.
+2	0e9405d89c292ae6165eced118ebebd69f84faa47b502122e284f705644f0f28	clear	Repairs the transposition in căsătorească and preserves the definition.
+3	1c7ac0d127c6549b1f95d89ac3514c1019a5f93f907ff1412e3f9763688ed364	defect	L'estensione is feminine but the corrected sentence still ends fu immediato.
+4	32f057521d58d3a0250e183f347dcf69783126e2882b849bc249fe426e5f1db8	clear	Restores användas in the description of the research project.
+5	ed0f39be5daac65ac87449a93b64d633a65c4eccb1757cdb7176bc22d94eec7c	clear	Restores 夯土 for the rammed earth wall without changing dimensions.
+6	e65307610e2f60826a12ed9f7330570f92ded11cfcd08cc08bd6936c4443b6ad	uncertain	The intended meaning of the metaphor about musical vision remains obscure.
+7	ae44d07c77814afc24f6533d24952e9b9f8319d763a03dfcf08538de55f373cf	uncertain	Corrects reglur but the final inflection change needs a Faroese reader.
+8	8174e9fde0c8a727e0d715d67eef099231653df0566e8a2f3bcc3cbb3bd474b3	clear	Spelling and diacritic repairs preserve the alloy description.
+9	a929f5c24f29a65f6d55b670b5e0aaeb28f765a84da2f148919f56c414b4a9f4	clear	Eitt sindur is the appropriate expression for a little.
+10	a4a13797e98d1a491d9e56f336bcdd2db06f834cec4fb1d5bcb0249eb53ad739	clear	Hien requires huet in place of hues.
+11	935e8ded23676184d2041a41facffd1c561c3d12daa928975219c4f7151b6613	defect	Singular orice miracol is still followed by plural erau frauduloase.
+12	342c37879e4914e331ebf6958a24a0fd46d12b7b0d3ff14c5a267f779be1efa1	uncertain	The spelling correction is plausible but the remaining Faroese punctuation needs review.
+13	5534a5b7ee21c33fc5a0737c1e5ad0a9fa6ae7dbcceab7015dadf4b7a8c6d560	uncertain	The change to 的 is plausible but the resulting sequence of modifiers is awkward.
+14	19600565006267e18ae32fab4d2955e129b0fa219fdca90d053eb3ba2464cf3c	defect	The corrected Swedish phrase de vita området requires det vita området.
+15	844d98c55ea46f110f36c5cd6c0b3dd66ccb2dac806d443d7f280be1a7959575	clear	Restores séadchomharthaí and fixes the archaeological heritage spelling.
+16	5dfac97a565d09f945460ec28c5670c67e262c4a7c93d83276b31d3114a03328	clear	Il comune agrees with stato autonomo and incorporato.
+17	d5d9ec5d2c47959ef35d3bfd6911b55b15bad72c33c7da12af168bf0ef142c2d	clear	Restores the infinitive arbeiða after at.
+18	2393b022cb3ad3f4e19fe4e7cf4ce68c62d59747396988e15bd0630a9a504ea8	defect	The clause do que este composto still lacks the expected subjunctive estea in standard Galician.
+19	fcac61485595c4674f7ddf9e3b011ebd6b17338ddae3879e4f8bbb586d9aea69	defect	Masculine terrorizmi is paired with feminine e justifikueshme and ajo.
+20	f28f55d587fc8cf0bf10333cd5f555f7d03634a14551a9e5b25dc4522efea183	clear	Restores the missing i in golfiños.
+21	4fc44e4550ef3530182f8931a9e57cbf5dde73d2282888f868d1effabdf3ce6f	uncertain	The adjective change appears plausible but op der Hand needs an idiom check.
+22	0086038293e48fc07dea29cc6c8719279025e74cb453365e2d72d3ca579e1e64	defect	The Hindi transitive past construction retains वे instead of an ergative subject such as उन्होंने.
+23	5ae39ee32caa7a481bf46c01e989f6232fdc199ea5eb3802793222c51181e2f5	clear	Repairs breátha and tuama in the description of a tomb.

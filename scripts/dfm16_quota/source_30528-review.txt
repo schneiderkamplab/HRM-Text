@@ -1,0 +1,16 @@
+da 30528 pass The hesitation over the seat suggests longing without explaining her absence.
+da 30529 pass The horn alerts Emmanuel while the car's scale pays off the joke.
+da 30530 pass The exact farewell is gentle and the retold stories carry the memory.
+da 30531 edit Integrate the final fragment about the little boy into the greeting.
+da 30532 pass The penalty explains the numerical disadvantage and the final score follows.
+da 30533 pass Exact exclamation and the narrowing light signals the closing door.
+da 30534 pass The leek comes from the specific winter memory Jose types.
+da 30535 pass Turning back with the bag prompts the offer and the sled gets a second use.
+en 30528 pass The extra light explains the second shadow during the brief bloom.
+en 30529 pass The first question is exact and both children contribute a tip.
+en 30530 pass The silver mask explains his curiosity before he learns of the plan.
+en 30531 pass The question about applause draws attention to his friends' reaction.
+en 30532 edit The card invitation does not establish that the girl and Alex become friends or that he boards.
+en 30533 edit Alice has yet to start washing up when Leo praises her work.
+en 30534 pass The quote is exact and the butterfly supplies the color.
+en 30535 pass The late dinner and drawing reinforce the lesson about leaf colors.

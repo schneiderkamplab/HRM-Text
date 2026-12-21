@@ -1,0 +1,16 @@
+da 31896 edit Inde på trappen is awkward for a child waiting to head into the woods.
+da 31897 pass The boy invites the hero to fly on the swing and the answer leaves room for play.
+da 31898 pass The cutlery moving into the book implies the family's fate.
+da 31899 pass The three horns make the answer easy to picture and the sneeze resolves the problem.
+da 31900 pass A wet sleeve casts doubt on the imagined crossing.
+da 31901 edit The knocking pattern and movement of the plank could be tied more clearly to each wave.
+da 31902 pass The old joke motivates the return for friends and the new one feels earned.
+da 31903 pass The flashing fish reunites the dancers and earns a solo.
+en 31896 pass The wheels make the absent friend's joke tangible.
+en 31897 pass The unused white paint supports the inference about softening the colors.
+en 31898 pass The solo journey gives the message a concrete meaning and the quote matches.
+en 31899 edit Moving from lakeside to looking out at the backyard needs a transition.
+en 31900 pass The stumble gives the question a second meaning and the reply suits the scene.
+en 31901 pass The boy's touch brings out the ghost who hosts and listens in turn.
+en 31902 pass Another lesson signals willingness without implying mastery.
+en 31903 edit Offering the sister a truck then asking to drive it undercuts the gesture.

@@ -1,0 +1,29 @@
+da 30048 hold Moon tells child to jump from high tree.
+da 30049 edit Repeats premise and stjerne-amulet spelling awkward.
+da 30050 hold De ledte de vennerne broken and invented breakfast reason.
+da 30051 edit Stik af mod strained and missing leader unresolved.
+da 30052 edit Råbte at de skyndte sig incorrect and sunset reason off.
+da 30053 edit For altid two words and story garden repeated.
+da 30054 edit Opgaver der skulle gøres stiff and folded laundry sorted like washing.
+da 30055 edit Som en blyant pundit aside and excessive blyant repetition.
+da 30056 hold Replays opening and man survives crashing dragon without explanation.
+da 30057 edit Paraphrases supplied beginning and spells out treasure moral.
+da 30058 edit Blomstrede hendes hjerte and bringing joy moral unnatural.
+da 30059 edit Generic traps and lesson plus stilted object question.
+da 30060 hold Withholds event and discovery and gav hende afslutning calque.
+da 30061 edit Instant connection and real treasure moral formulaic.
+da 30062 hold Family jet ski dives underwater.
+da 30063 edit Answer invents holding bell close instead of brushing off soil.
+en 30048 edit Trust memory absent from story but asserted in answer.
+en 30049 edit Future citizens with joy of tradition awkward summary.
+en 30050 edit Repeats opening and skips both riddle and solution.
+en 30051 edit Fruit handed them agreement and color given in prompt.
+en 30052 edit Realizing realized repetition and morning wish after star tale.
+en 30053 edit Memory felt strong and cherish promise stilted.
+en 30054 pass Magic flip restores safety of shell and answer grounded.
+en 30056 edit Answer reverses motive and means for giving feather.
+en 30057 edit Using journey wisely strained and automatic moral.
+en 30058 edit Haunting where syntax and juggling empty dreams forced.
+en 30060 edit Life lesson replaces story with abstract conclusion.
+en 30062 edit Place in ground instead of on ground for reflection.
+en 30063 edit Pearl teleports to turtle and placed becomes dropped.

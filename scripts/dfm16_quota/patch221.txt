@@ -1,0 +1,8 @@
+da 3734 edit Stray full stop after the quoted question.
+da 3737 pass The clock shrinks back with a click and chimes once.
+da 3738 pass The title reflects the man's inability to recall a name.
+da 3740 edit Sølvfisk usually evokes the household insect rather than silvery fish.
+da 3741 pass The pots lure the dragon and inspire a concise title.
+da 3742 pass Counting heartbeats echoes the stopped clock as Ida waits.
+da 3743 pass The rhythm game restores the joy of tennis.
+da 3744 pass The orchard trail pays off in apples roasted over the fire.

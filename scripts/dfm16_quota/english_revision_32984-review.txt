@@ -1,0 +1,4 @@
+en 32984 pass The shadow gives a direct command and Mia counters it despite her fear.
+en 32986 pass Both the shade and destination are explicit and the roles match.
+en 32989 pass Rita points out the broken twigs and asks about the rolling egg without assuming it rolled.
+en 32991 pass A closed bud opening in a week makes the patience lesson concrete.

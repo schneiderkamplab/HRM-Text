@@ -1,0 +1,6 @@
+529 pass Ground description now consistent.
+43 pass Riddle and answer use consistent quotation marks.
+53 pass Placing apple slices on a tray follows naturally.
+63 pass Question ends cleanly before Lotte runs.
+71 pass Robot's spoken and written questions are clear.
+77 pass Apology closes the story cleanly.

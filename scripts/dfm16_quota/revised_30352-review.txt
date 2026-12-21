@@ -1,0 +1,5 @@
+da 30352 pass The question now points directly to the rider and spare horse.
+da 30355 edit The revision repeats igen in the same sentence about restarting.
+da 30356 pass The fourth bird explicitly adds a new learner to the earlier scene.
+da 30358 edit Use det consistently for monsteret instead of switching from den.
+da 30359 pass The hand holding now precedes the memory and only the promise is quoted.

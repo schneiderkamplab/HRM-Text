@@ -1,0 +1,15 @@
+en 4844 pass The sister wants her own turn as the snow monster.
+en 4845 pass The wand's position explains the soggy stick and fairy giggles.
+en 4846 pass The carved name echoes the call and leads to more wings.
+en 4847 pass The folded note is the star's tangible answer.
+en 4848 pass The compass in the frosting answers the birthday wish.
+en 4849 pass The missing mitten explains why the gnomes remember him.
+en 4850 pass The band of violet puts the rainbow within reach.
+en 4853 pass Trading for stories explains why the owl left a map.
+en 4854 pass Reversing the chase gives both characters a turn.
+en 4855 pass The fairy offers company in return for the light.
+en 4856 pass The crossed swords echo the map's X.
+en 4857 pass The rescue ends with both friends settling to sleep.
+en 4858 edit The phrase from the note painted on a cellar door can attach to the wrong noun.
+en 4861 pass The familiar tune brings the garland maker back into the dance.
+en 4862 pass The star wants a sensory experience it cannot have from the sky.

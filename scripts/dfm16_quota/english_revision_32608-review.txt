@@ -1,0 +1,2 @@
+en 32609 pass The final sentence alone is requested and quoted in full.
+en 32613 pass The question now asks only about the contents the kitten describes.

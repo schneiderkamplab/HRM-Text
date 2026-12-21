@@ -1,0 +1,16 @@
+da 30960 pass The wish for a castle contrasts with two concrete needs.
+da 30961 edit Show how the garden contains scenes from two streets.
+da 30962 pass The picnic prompts a specific memory of Buster.
+da 30963 edit Use plural address when grandfather speaks to the children.
+da 30964 edit Establish whose team has built the snowballs before the invitation.
+da 30965 pass The fox gives the owl a reason to value her two notes.
+da 30966 pass The quack breaks the ice before Peter offers to help.
+da 30967 pass The mayor's apple makes a satisfying tax joke.
+en 30960 pass The visitors' curiosity explains his new interest in grass.
+en 30961 pass Their reciprocal invitation uses both sides of the rock.
+en 30962 edit A tiller needs a rudder or establish a simpler steering method.
+en 30963 pass The six feet make rhythm visible without needing the words.
+en 30964 edit Explain why the leader would trust a wrong turn on his own map.
+en 30965 edit Trim generic opening commentary and let the snail carry the point.
+en 30966 edit Establish the light source for the dancing shadows.
+en 30967 pass The bubble and the evacuation demonstrate different scales of time magic.

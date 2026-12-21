@@ -1,0 +1,7 @@
+en 8568 pass The leaf drawing prompts a proper park repair.
+en 8570 pass The rainwater gift earns Lira's thanks.
+en 8571 edit Tiny fingerprints are implausible for a giant and the soil was flattened.
+en 8572 edit The fox looks up at the moon after going underground.
+en 8573 pass The new beds give the neighbors a place to garden.
+en 8574 pass The rain transformation gives the title a purpose.
+en 8575 pass Five more minutes is a believable first step.

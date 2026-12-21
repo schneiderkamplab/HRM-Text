@@ -1,0 +1,16 @@
+da 30544 pass The memory stays private and the answer limits itself to the scene.
+da 30545 pass Similar passages explain why Lena wakes the dragon despite her fear.
+da 30546 edit Clarify that the father painted the original with a green shirt and that the painting was actually stolen.
+da 30547 pass The exact fins remark gives away the fish before the ice cream surprise.
+da 30548 pass The former champion passes on his own medal after receiving help.
+da 30549 edit Show the neighbors making wishes before the herring joke.
+da 30550 pass The yellow bows and forked stick connect directly to freeing the tail.
+da 30551 pass A very slow seeker explains the stone's long wait.
+en 30544 edit Explain how three friends ended up inside the broom cupboard on a tour.
+en 30545 pass Exact declaration precedes the unresolved choice of sides.
+en 30546 pass The current leads to one item each and the catch surprises the market.
+en 30547 pass The lamp code gives the girl a reason to wait and listen.
+en 30548 pass The apple giver and the employer have distinct parts.
+en 30549 pass The towel request is exact and the bathroom joke follows the sneeze.
+en 30550 pass Her fear prompts Jose to join her on the low branch.
+en 30551 pass The three creations are distinguished from the parting gift.

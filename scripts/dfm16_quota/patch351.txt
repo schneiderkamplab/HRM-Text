@@ -1,0 +1,13 @@
+en 4675 pass The little boat makes a wry ending to a large find.
+en 4676 pass The guide fits in her pocket and knows the city's secret.
+en 4677 pass Plank count hints at a bridge without giving it away in the title.
+en 4679 pass The second square is a surprise that fits the shifting map.
+en 4680 pass Her applause finally lets the performers take a last bow.
+en 4681 edit The courier appears without introduction at the point of theft.
+en 4682 pass People catching orange rain ties the cloud to the village.
+en 4683 pass The lake finally gives the pilot a use for the oars.
+en 4684 pass A rematch makes his grin understandable.
+en 4686 pass A crooked smile and raised hand show her new confidence.
+en 4687 pass The storytelling chair remembers its sleepy listener.
+en 4688 pass The robot treats the squirrel as a customer.
+en 4690 pass The flute answers Leo's musical invitation.

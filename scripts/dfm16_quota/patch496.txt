@@ -1,0 +1,5 @@
+da 5800 edit Skarpt and skarpe grate in first sentence.
+da 5801 pass Capsule sends picture to engineer.
+da 5803 pass Book explains cave sounds.
+da 5804 pass Candy imagery suits sugarland.
+da 5807 pass Bedtime routine breaks stage fright.

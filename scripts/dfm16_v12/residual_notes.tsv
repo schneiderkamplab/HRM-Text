@@ -1,0 +1,25 @@
+index	sha256	decision	evidence
+0	07d631c665dd800827942ab31e0e60b59d94535b5d00fdaf70f568cfc504faf2	defect	Orðasambærið and mjög gott einkennin are malformed.
+1	11bb17f74e5ea46f9eeebf1b14592013d5fdb2553fc60ef9113143297d27d410	clear	Lookup retry matches both supplied identifiers and confirms availability.
+2	ad9725c588f3f5484dd79e81c04e49d65828b70339cc926f0eef2b992f90a6c6	defect	Repeats the malformed verb sannrveita in the conclusion.
+3	408514341f84e8b6903690f8209ef1daf46956010e3055b8008d65eea5128a2c	uncertain	Service scope is plausible but there is no tool definition in the packet.
+4	725a239b4c8a0d85e6a7ebf3926737c9e7eeb0c4b219c13e9c22454061972ae2	defect	The error message contains nedostav instead of natural Estonian.
+5	57dfe0c893a309ffd05f559acc02d6a3d379cdb153c032063f5aec2b664047ef	defect	Mixed English test suite instructions and a stray quotation precede the solution.
+6	92e17f945f0230ce4bc2c61bceb608981060e15ed9d3ef18379bd18b3b016660	defect	The user takes over the lookup in turn two and the assistant uses raamatukojas for a library.
+7	356ef49a73b884a4a8edf39398a4fcc00b841a8729dd5af6afbc2277a7b27bac	defect	The final explanation ends with the incoherent er þeim mjög nægt.
+8	4df87e74f83cd427af5acdfdeea4e4d9cec3f801ce6aa1fe3f6cfbef0bc22df3	defect	Invents library holdings and contains literal escaped newlines and nokkur leiðir.
+9	95b81ada08381f0e42e2bf0673484a0aa101eab53addbe3dd824d6bc71e424d5	defect	Redirects a parcel to a specific locker without the user choosing it or requesting execution.
+10	c914c739b8dfde6751dc1b9c3360cc24b790dfae64c41431f91416538f5099f0	uncertain	Correct 108 but kraga and litlar disagree and the object is implausible.
+11	70cdf16bee8902e6b4b31c59ca66829ddc5cf1ebabd5ecbfd6825d17b5ab6e28	defect	Correct arithmetic but jafninga and jafningann misuse the word for equation.
+12	926e92492bd1ba3130c04e3d2f6d641adeca85e658860e74ccd01fcfc14e60b8	uncertain	Correct 375 but in a box uses í kassi and aukakostnada is misspelled.
+13	eea71c5a8e896b00d79e6282b0f979c9318fc8337ecef80a954257fcce28849b	defect	English requirement restatement and duplicated solution with a stray closing brace.
+14	e955179962ba0f3006a082af60a2025fee29188a59b05e798c2c669a48e74a1a	defect	Laukur í neitum carries the corrupted description of sliced onions into the poem.
+15	de10fa67751de8a8e1086c55c675adb53bc895d413217d1596c59687ab58d0b6	uncertain	Result matches the lookup but rutiinukontroll and Leidisime are unnatural.
+16	68a96b9e2b2e73a2e6564059b643fa4ea691b7d5fcf76b3e5e889636f81f5db6	defect	Gives an explanation despite an explicit number-only request.
+17	7269008c59f1b3b4b7cd1b1464908643ae515565f96afc575f9b6f319df523ba	defect	English planning and duplicate reference implementation precede the code.
+18	4ab2a97a142e5e2afba938c2df1778e1175035a42c9a3b113640f0586e1e4d8e	uncertain	Plausible typo correction but awkward sem er líklega átt við.
+19	7b5aabec6a570d8882d0801a641e9a18ad02cd1ecec568276c906a16583fe805	defect	Rutineeritud konsultatsioonile misrenders a routine consultation.
+20	66995ad86632eb44ee3ea84af88308c6abe31a2e4fabb72442ccfdddab7eeeb8	defect	Multiplies kilograms by workstations when the prompt specifies two units and 19 stations per unit.
+21	8aab79db0fd5194656ba56e980166ff2d0fe468bd6da8c4b5e2b3f35c14d4844	defect	User claims to have found the slot before lookup and clarification uses broneerida aeg.
+22	9092ddbf1d5a1b577cc93b33e391b9277c23888667afce54a0d22cb58622f0a3	uncertain	Correct 450 but gjaldalaga is odd for additional charges.
+23	649c43a267a1922d85516c9e51bc0093b111badc12970488b088f168f5e0bffa	defect	Uses half of five aircraft per type without addressing indivisibility and includes vængja æsir.

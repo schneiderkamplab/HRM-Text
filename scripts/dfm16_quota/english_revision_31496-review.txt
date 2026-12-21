@@ -1,0 +1,4 @@
+en 31498 pass The call and release are explicitly assigned to mother and daughter.
+en 31499 pass The upright pillow gives Cat a view over the sofa arm and both sentences match.
+en 31500 pass The unsuccessful single presses show why three people must act together.
+en 31502 pass The two patches of water support the contrast and the answer addresses both questions.

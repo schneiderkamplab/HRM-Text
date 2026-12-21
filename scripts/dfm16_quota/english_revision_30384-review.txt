@@ -1,0 +1,2 @@
+en 30384 edit Introducing the door after the chest leaves the object of tried to open it ambiguous.
+en 30385 pass Lengthwise split and added panel explain the extra width and match the revised question.

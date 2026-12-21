@@ -1,0 +1,16 @@
+da 30984 edit Establish the ramp before the chase and give the other toys a say in the next game.
+da 30985 pass The dance steps bring the party home to his father.
+da 30986 pass The clock and colander deliver the promised meal.
+da 30987 pass The blinking whale turns a demonstration into the opening of a mystery.
+da 30988 edit Replace the little lake between stones with a pool in the stream.
+da 30989 pass The late bus and the promise to leave immediately frame the riddle.
+da 30990 pass The heel curl inspires the pig and the other unlikely shapes.
+da 30991 edit Show him actually handing out his own biscuits.
+en 30984 pass The printer delivers both sentences before the machine shuts down.
+en 30985 edit Remove the vague ride sentence and clarify why he recognizes the boy.
+en 30986 pass The clock begins Alice's own story and prompts her curiosity.
+en 30987 edit Avoid repeating the trip back and show how she uses the peaches.
+en 30988 edit Avoid three consecutive uses of shadow in the street scene.
+en 30989 pass The looping footprints answer the quoted question indirectly.
+en 30990 pass The bench cable and schedule explain the apparent preference.
+en 30991 pass Bread boats and cheese sails reproduce one part of the dream.

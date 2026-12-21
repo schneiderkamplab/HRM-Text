@@ -1,0 +1,8 @@
+en 3584 pass The stranger relieves Kim's thirst while introducing a mystery.
+en 3585 edit Show her making a shot and earning the tickets rather than assuming seven after all misses.
+en 3587 pass The memory of a cub and wagging tail make the return of recognition clear.
+en 3588 pass The clock brings her home with a trace of the first stars.
+en 3590 pass The bird follows the owl's advice one branch at a time.
+en 3591 pass The wagon wheel comparison explains why the giants retrieve the crown.
+en 3592 pass The colorful visitor offers the woman the controls and a path to independence.
+en 3593 pass The same song connects a remembered childhood with a possible future.

@@ -1,0 +1,16 @@
+da 32872 pass The first person ending starts with spreading wings and retains the reflected image.
+da 32873 pass Rita empties the cold coffee into moss and brings the cup home.
+da 32874 pass Zippy offers the dance and Boom introduces the stop game.
+da 32875 pass The message thanks Ida for the flashlights and signs off as the owl.
+da 32876 pass The squeak used to make Kim laugh whenever they played.
+da 32877 pass Breathing replaces verse as the listener drifts off in the new poem.
+da 32878 pass The scarf is red and its small embroidered cat is white.
+da 32879 pass Two diary sentences cover both books and red bicycles.
+en 32872 pass Fear of falling explains the first time skater's hesitation.
+en 32873 pass The pocket piece jokes about being with Alice during her search.
+en 32874 pass Both closing sentences switch to first person present while preserving the visible menu.
+en 32875 pass The yellow pencil ends up in the sketchbook fold.
+en 32876 pass The caption combines the moon joke with the breathless finish.
+en 32877 pass Love breaks the curse in the tale and a marble serves as the pretend pearl.
+en 32878 pass Lily describes both the moving flowers and the high note in first person.
+en 32879 pass The new question invites the friends to inspect the door themselves.

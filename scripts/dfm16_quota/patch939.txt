@@ -1,0 +1,8 @@
+en 8558 pass Ducking makes the robot's size plausible.
+en 8560 pass Rewinding the music invites another dance.
+en 8561 pass The stitched map links the toolbox and launch.
+en 8562 edit Three like similes in three sentences crowd the opening.
+en 8563 pass Moving above the last tide line makes the second attempt work.
+en 8564 pass The excited report tells us what the fish saw.
+en 8565 pass The cat's stage call explains the curtain.
+en 8567 pass A slipping shoe sets up the muddy recovery.

@@ -1,0 +1,7 @@
+en 7075 pass Trying a note despite the shaking earns the roar.
+en 7078 edit Falling asleep halfway down the track is ambiguous during the retelling.
+en 7079 pass The nodding sunflower brings the dream to her window.
+en 7081 pass The grass basket gives the worm a place to ride.
+en 7082 pass The crab's teamwork leads to a fresh start above the tide.
+en 7083 pass One brick at a time makes the wall manageable.
+en 7084 pass The grandfather's whistle revives the lost train.

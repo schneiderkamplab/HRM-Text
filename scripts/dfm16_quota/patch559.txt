@@ -1,0 +1,4 @@
+da 6155 edit Emil repeated across sentences and race lacks shared route.
+da 6160 edit Repeated på ham in single clause.
+da 6161 pass Map line leads to gate.
+da 6163 pass Heading matches blue gift.

@@ -1,0 +1,16 @@
+da 30376 pass The initial rule and sleeve tag explain Leo changing sides.
+da 30377 edit The question implies Emmanuel has a trick when he cannot actually puff up.
+da 30378 pass The silver buckle is the shiny clue and the dog gets the first dance.
+da 30379 pass Opening the window reverses Jose's earlier efforts to play unheard.
+da 30380 pass Grandfather sails with Leo and the flying cod brings back the gathering.
+da 30381 edit Show a whole roll being split before the visitor offers half to the girl.
+da 30382 edit Make the current season explicit for the answer and clarify the council decision.
+da 30383 pass Exact riddle without the solution and the troll unwittingly demonstrates it.
+en 30376 pass The friendship motive is explicit and the nap explains waiting.
+en 30377 pass Four seconds remain at 29 minutes 56 seconds and the lead changes.
+en 30378 pass The baker's worry about bread is isolated exactly from the knight's own fear.
+en 30379 pass Correctly separates danger ahead from the unknown cause of the stampede.
+en 30380 pass Both children enter in the stated order before the flowers threaten them.
+en 30381 pass The moon-sized cherry follows the vanilla tunnel in their shared game.
+en 30382 pass Growing participation supports the purpose of the recurring question.
+en 30383 pass The feather suggests a transformation without confirming the crow's identity.

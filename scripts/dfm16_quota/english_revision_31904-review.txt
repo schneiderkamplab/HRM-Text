@@ -1,0 +1,2 @@
+en 31904 pass The glass stays dark and provokes the thief into showing the real gem.
+en 31907 edit The new clue helps but the boy is now the last male referent before the ambiguous final portrait.

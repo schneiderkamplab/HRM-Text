@@ -1,0 +1,16 @@
+da 32440 pass Both distractions matter and the last ear lets the girls share the sights.
+da 32441 pass The kitchen table turns the night sky into a canvas and the girl's dream is explicit.
+da 32442 pass The wedding bouquet pays off the ordinary flowers and makes the comfort personal.
+da 32443 pass The boy suggests reusing the grate while the father tends the fire.
+da 32444 edit The fish leading the hungry turtle to a party does not quite show how it protects the guests.
+da 32445 edit The missing snowball needs an indication that the dog has crushed it.
+da 32446 pass The winged boat returns in the painting and the inference respects the open moral.
+da 32447 edit The invitation to read up to chapter seven is less natural than a direct agreement between the girls.
+en 32440 pass The small steps work both as waves and as Lily's growing confidence.
+en 32441 pass Hunger explains the reversal and telling the teacher addresses the ongoing bullying.
+en 32442 edit The map needs an explicit feature indicating the sand colors for the inference to work.
+en 32443 pass The pilot's anecdote allows the cook to join in and the next crew offers hope.
+en 32444 pass Weekday restriction and Saturday supervision make the workaround concrete.
+en 32445 pass The bracelet stays off court and the invitation expresses the crush gently.
+en 32446 pass The smaller wheel recalls a specific imitation and the absence remains unexplained.
+en 32447 edit The rustling final words need quotation marks to make the start of the story audible.

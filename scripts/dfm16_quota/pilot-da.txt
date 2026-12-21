@@ -1,0 +1,15 @@
+30001 edit Repetitive opening and abstract thoughts.
+30002 edit Hvem af dem has no clear pair.
+30004 edit Wrong gender for sand and invented fatigue.
+30005 hold Rivers replace lakes and narration replaces dialogue.
+30006 edit Missing wall and ungrounded definite reference.
+30009 edit Snesbolde typo and story ends on two unanswered questions.
+30010 edit Hun var bestået and definite reference in request.
+30012 edit De stærke træer and unexplained healing.
+30013 edit Final response is narration instead of a line of dialogue.
+30017 pass Suspicion replaces gratitude in the new closing line.
+30020 edit Wrong word order and løsnede buret.
+30021 edit Final line is quoted narration.
+30025 hold Race switches from kites to flying animals without explanation.
+30029 hold Malformed ending after colon.
+30030 hold Answer is a question and child lacks introduction.

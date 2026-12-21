@@ -1,0 +1,121 @@
+id	decision	evidence
+da-00-DFM-Mimir-v1.8	defective	Returns a treasure map story instead of a request and answer. No lighthouse premise.
+da-01-DFM-Mimir-v1.8	defective	Two separate edit objects without an initial story. The second repeats the first message of self-acceptance.
+da-02-DFM-Mimir-v1.8	borderline	The summary omits the snowball strike and joining the game while repeating the abstract moral. The source opens with the calque kiggede varmt.
+da-03-DFM-Mimir-v1.8	defective	Rita takes over Peter’s actions and cruel speech and then responds to herself.
+da-04-DFM-Mimir-v1.8	defective	The quote proves the friends doubted him but does not establish that it was his greatest challenge.
+da-05-DFM-Mimir-v1.8	defective	Copies the entire fish story and references a given text absent from the creative prompt.
+da-06-DFM-Mimir-v1.8	defective	The fair story is both request and answer. No revisions.
+da-07-DFM-Mimir-v1.8	defective	Repeats en rumvæsen instead of et rumvæsen and invents specific spring lilies.
+da-08-DFM-Mimir-v1.8	defective	Returns the cave input unchanged without a viewpoint instruction or rewrite.
+da-09-DFM-Mimir-v1.8	borderline	Broken wings are supported but falling down the hill is less precise than falling back to earth after jumping.
+da-10-DFM-Mimir-v1.8	defective	Echoes the crystal input object. No standalone writing request.
+da-11-DFM-Mimir-v1.8	defective	Three copies of the same heartbeat replacement with no initial response or undo.
+da-12-DFM-Mimir-v1.8	defective	Asks a lesson question instead of requesting a summary. Source has sneglen sorg instead of sneglens sorg.
+da-13-DFM-Mimir-v1.8	defective	Shortens Leo’s story in third person without a perspective change or request.
+da-14-DFM-Mimir-v1.8	clear	Question asks what happened during reading. The glowing town and returning people are supported by the passage.
+da-15-DFM-Mimir-v1.8	defective	Echoes the broken-window story as task metadata and introduces erroneous dialogue punctuation before græd.
+da-16-DFM-Mimir-v1.8	defective	Identical user and new fields for Kim. No four edits or initial answer.
+da-17-DFM-Mimir-v1.8	defective	Asks a purpose question instead of summarizing and treats a later outcome as initial intent. The English riverbed pun fails in Danish.
+da-18-DFM-Mimir-v1.8	defective	Deletes opening paragraph but retains the Guardians’ perspective despite asking for the rivals’ viewpoint.
+da-19-DFM-Mimir-v1.8	clear	Contrasts catching the butterfly with enjoying the journey. Both the passage and ending support the answer.
+en-00-DFM-Mimir-v1.8	defective	Echoes the reading club input without a user request or resolution to the fire alarm.
+en-01-DFM-Mimir-v1.8	defective	Only one edit, no initial story, and Cautionily does not match the library opening.
+en-02-DFM-Mimir-v1.8	clear	Compresses the search and empty clearing while preserving Emmanuel’s longing and the inconclusive ending.
+en-03-DFM-Mimir-v1.8	defective	Weeds replace Alex as the agents doing the work and inexplicably rejoice in being pulled up.
+en-04-DFM-Mimir-v1.8	borderline	The secret is quoted accurately but the question implies its contents are known. The pages glow without revealing specifics.
+en-05-DFM-Mimir-v1.8	defective	Prompt echoes two specific constraints but specifies neither. Most of Samuel’s story is copied.
+en-06-DFM-Mimir-v1.8	defective	Two separate edits without a starting story. The first replacement fails to add the requested second sentence.
+en-07-DFM-Mimir-v1.8	borderline	The orb’s supposed power is presented as an ability. The summary is almost as long as the original.
+en-08-DFM-Mimir-v1.8	defective	Peter becomes his cousin’s son and the direction of the clue letter reverses.
+en-09-DFM-Mimir-v1.8	clear	The cited line supports the answer a cold and distinguishes the first riddle from footsteps.
+en-10-DFM-Mimir-v1.8	defective	Assistant invents the missing constraints. The nest at the top of the tree is suddenly among its roots.
+en-11-DFM-Mimir-v1.8	defective	One whole-story edit replaces the requested sequence. The bridge builder still takes off.
+en-12-DFM-Mimir-v1.8	borderline	Faithful but nearly sentence-for-sentence restatement of the Jose and Kim story rather than a substantive summary.
+en-13-DFM-Mimir-v1.8	defective	Rephrases Rita’s journey without changing perspective and omits the user request.
+en-14-DFM-Mimir-v1.8	defective	The meaning is supported but the required exact passage changes the comma after remember to a period.
+en-15-DFM-Mimir-v1.8	defective	Truncated. The sentence about creatures growing a forest occurs 74 times.
+en-16-DFM-Mimir-v1.8	defective	Only a single replacement about insulating the snowman. Missing the initial story and four edits.
+en-17-DFM-Mimir-v1.8	defective	Returns the treasure story with Swingin’ substituted for Swinging. No summary.
+en-18-DFM-Mimir-v1.8	defective	The answer copies Samuel’s story verbatim without moving to Lily’s perspective.
+en-19-DFM-Mimir-v1.8	clear	The boy’s belief about the sparkling string is directly supported by the quotation.
+da-00-gemma-4-26b-a4b	borderline	Chart and guiding light are present. Fragmenteret søkort and indlejrede deres viden are stilted in this context.
+da-01-gemma-4-26b-a4b	defective	Initial version already has both alterations. Neither old passage matches. The prompt assumes missing text.
+da-02-gemma-4-26b-a4b	borderline	Good compression of surprise and belonging but the supplied prompt contains the calque kiggede varmt.
+da-03-gemma-4-26b-a4b	defective	Invents a regular meeting place and turns Peter’s hypothetical into an assertion.
+da-04-gemma-4-26b-a4b	clear	Correctly connects the smile and confidence to completing the tower.
+da-05-gemma-4-26b-a4b	borderline	Pip crosses the threshold with the magical stone, but et element af en magisk genstand is an awkward instruction.
+da-06-gemma-4-26b-a4b	defective	Answer is a serialized edits object with no initial story. Refers to missing text and uses English edits.
+da-07-gemma-4-26b-a4b	defective	Useful summary but supplied source uses en rumvæsen and absolute constructions copied from English.
+da-08-gemma-4-26b-a4b	defective	Invalid JSON escape and inverted word order da pludselig blev. Large eyes shift from creature to visitor.
+da-09-gemma-4-26b-a4b	clear	Question and answer identify broken wings in the fall with direct support.
+da-10-gemma-4-26b-a4b	borderline	Clock leads to calm but et element af et gammelt ur and vinde tilbage den tid read awkwardly.
+da-11-gemma-4-26b-a4b	defective	Serializes edits inside the answer without the starting version and describes a rusty wooden crate.
+da-12-gemma-4-26b-a4b	defective	Summary loses sharing food. Source contains sneglen sorg and grådig overstates a momentary impulse.
+da-13-gemma-4-26b-a4b	borderline	The bus speaks convincingly but confirms its real presence and concealment where the original left this open.
+da-14-gemma-4-26b-a4b	clear	Identifies the dusty book on the ground and its relevance to the town’s past.
+da-15-gemma-4-26b-a4b	defective	Varen replaces vasen and han hørte hans mor uses the wrong possessive for his own mother.
+da-16-gemma-4-26b-a4b	defective	No story in initial answer, only escaped edit instructions referencing absent text.
+da-17-gemma-4-26b-a4b	defective	Accurate weekly tradition summary but the Danish source loses the riverbed pun and adds gender.
+da-18-gemma-4-26b-a4b	defective	Transfers the opening lookout to the rivals and invents celebration and planning details.
+da-19-gemma-4-26b-a4b	borderline	Accurate answer but kvinden assumes an adult where the Danish source only says hun.
+en-00-gemma-4-26b-a4b	clear	A faulty sensor explains the alarm and helping Lily outside leads to a shared admission of shyness.
+en-01-gemma-4-26b-a4b	defective	First user asks for an edit of an absent story. First answer echoes the original and postpones both requested changes.
+en-02-gemma-4-26b-a4b	clear	Condenses the search to one sentence retaining the empty clearing and loneliness.
+en-03-gemma-4-26b-a4b	clear	Weeds describe crowding the flowers and the uprooting while preserving the gardener’s hesitation and relief.
+en-04-gemma-4-26b-a4b	clear	Key and paper pile appear together in the exact quote.
+en-05-gemma-4-26b-a4b	defective	Strong nonverbal rescue but deaf_ening is a visible word corruption.
+en-06-gemma-4-26b-a4b	defective	Edits nested in answer. No complete initial story about Mia.
+en-07-gemma-4-26b-a4b	clear	Concise contrast between the legendary orb and the friends’ real source of strength.
+en-08-gemma-4-26b-a4b	borderline	Tree narrates the climb well but invents metallic composition and a hollow and implies a different location for the letter.
+en-09-gemma-4-26b-a4b	clear	Father’s riddle is distinct from Anne’s. Exact quote includes question and answer.
+en-10-gemma-4-26b-a4b	clear	Elderly gardener, hollow oak and glass spheres link his past to the villagers’ renewed appreciation.
+en-11-gemma-4-26b-a4b	defective	Missing initial story. Supposed undo keeps the new melancholy and does not restore the opening.
+en-12-gemma-4-26b-a4b	clear	Preserves the frog initiating contact and Jose finding a friend in one sentence.
+en-13-gemma-4-26b-a4b	borderline	Seller’s thoughts replace the entire journey and the crystal discovery becomes only a prediction.
+en-14-gemma-4-26b-a4b	clear	The ancestors attribute strength to remembering. Exact supporting dialogue retained.
+en-15-gemma-4-26b-a4b	clear	Forest narrates throughout. The closing door frees the explorer from mortality as requested.
+en-16-gemma-4-26b-a4b	defective	Answer is a patch object. The last change substitutes poetic dialogue instead of restoring the earlier exchange.
+en-17-gemma-4-26b-a4b	borderline	Retains moral but omits the tree and swing reveal and calls the treasure legendary without support.
+en-18-gemma-4-26b-a4b	borderline	Lily’s viewpoint works but the muted world of origin and sunset are inventions.
+en-19-gemma-4-26b-a4b	clear	Exact passage links the sparkling string to the boy’s hope of flying higher.
+en-00-gemma-4-31b	clear	Rescuing Lily’s dropped copy of The Martian prompts a friendship and Leo’s specific recommendation of Project Hail Mary.
+en-01-gemma-4-31b	defective	Two local cover edits compose correctly, but the initial story is a verbatim copy of the seed instead of an original.
+en-02-gemma-4-31b	clear	Search follows laughter and ends alone in the clearing. Concise and faithful.
+en-03-gemma-4-31b	clear	Garden witnesses Alex’s hesitation and weeding. Relief and the flowers’ recovery survive the perspective change.
+en-04-gemma-4-31b	clear	Exact quote supports the key under the pile of papers.
+en-05-gemma-4-31b	clear	Lost dinosaur narrates the reunion and then leaves with Samuel to find his family.
+en-06-gemma-4-31b	defective	The gold and shimmer edits compose but Mia’s whole initial story is copied from the original.
+en-07-gemma-4-31b	clear	Preserves the orb’s name and the friends’ realization that they need each other rather than the orb.
+en-08-gemma-4-31b	borderline	Plausible cousin narration, though attribution of hiding the treasure and planning a prank is inferred.
+en-09-gemma-4-31b	clear	Question distinguishes the footsteps riddle. The exact quote gives both the clue and answer.
+en-10-gemma-4-31b	clear	Futuristic career assignment makes the visions of an architect and musician consequential. Both constraints are met.
+en-12-gemma-4-31b	clear	Concise summary preserves Kim approaching shy Jose and the resulting friendship.
+en-13-gemma-4-31b	clear	First-person Rita follows the map, stumbles and recognizes herself in the crystals in the original sequence.
+en-14-gemma-4-31b	clear	Quotation includes the comma and attribution. Remembering is explicitly linked to strength.
+da-00-gemma-4-31b	borderline	Mechanical bird connects technician and apprentice but the prompt refers to an absent tale, and Signal-tårn is awkward.
+da-01-gemma-4-31b	borderline	Rain and raven changes preserve the mirror ending but the second edit is independent of the first.
+da-02-gemma-4-31b	borderline	Reasonable summary but omits their game and contains the source calque kiggede varmt.
+da-03-gemma-4-31b	borderline	Preserves Peter’s hypothetical and the two-minute demand. The adapted source has Rita both walking past and yet to arrive.
+da-04-gemma-4-31b	defective	Claim that he achieved the tallest tower ever is stronger than the passage about building tall towers.
+da-05-gemma-4-31b	clear	The glowing pearl guides the fish through the rocks to salt water and the requested happy ending.
+da-06-gemma-4-31b	defective	Initial request refers to absent text. Cake and bear edits are unrelated and guld-bamse is awkward.
+da-07-gemma-4-31b	defective	Summary corrects the article but the visible user source still contains en rumvæsen.
+da-08-gemma-4-31b	borderline	Animal’s viewpoint works but the visitor carries the animal’s stones and has big eyes, details not established in the source.
+da-09-gemma-4-31b	clear	One feather is directly supported by the exact passage and the question is unambiguous.
+da-12-gemma-4-31b	defective	The prompt includes sneglen sorg and summary describes a greedy character rather than passing temptation.
+en-11-gemma-4-31b	defective	Almost all of the flying-machine story is copied and the secret ingredient is never established. The name undo does preserve the glowing engine.
+en-17-gemma-4-31b	clear	The map, obstacles and discovery that friendship is the treasure are retained concisely.
+da-10-gemma-4-31b	clear	Underwater setting, near surrender and Elara’s admission about power explain the crystal’s reaction.
+da-14-gemma-4-31b	borderline	The old book is supported but the quote omits the dust and clear words in the following sentence.
+en-15-gemma-4-31b	defective	Magic prevents sound travelling but the flute and humming can still be heard.
+en-16-gemma-4-31b	defective	The riddle edit leaves the humming snowman in the story until a later turn.
+en-18-gemma-4-31b	clear	Lily recounts the kite, map, meeting and friendship coherently.
+en-19-gemma-4-31b	clear	The sparkling string is directly supported by the passage.
+da-11-gemma-4-31b	defective	The user refers to missing text and asks for later edits up front.
+da-13-gemma-4-31b	borderline	Leo’s perspective is plausible but følte tyngden af udfordringen reads like a literal translation.
+da-15-gemma-4-31b	defective	The porcelain vase becomes glass and the language shifts to feje glassene op and nyt glas.
+da-17-gemma-4-31b	defective	The riverbed riddle depends on a pun on bed that does not work with seng in Danish.
+da-18-gemma-4-31b	defective	Med forsigtige hvisken is ungrammatical and lokaliserede stenen sounds bureaucratic in the retelling.
+da-19-gemma-4-31b	clear	The exact quote directly supports regnbue.
+da-16-gemma-4-31b	defective	Var hun sporet en kilde and blendende glimt persist through all four edits.

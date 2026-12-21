@@ -1,0 +1,5 @@
+da-30274|Den aften mørket|Den aften, mørket
+da-30275|Måske skulle den prøve at fange en lur.|Den måtte vist hellere tage sig en lur. I drømme løb den videre på stedet, mens sommerfuglen hvilede sig på dens næse.
+da-30276|Der går en mand rundt ude i vores have. Kan du se ham?|Der er nogen ude i vores have. Kan du se, hvem det er?
+da-30277|blev hun siddende alene på banen|blev hun siddende alene i midtercirklen|Hvorfor var det så så svært?|Hvorfor var det så svært at more sig?
+da-30279|Alice lå på maven på badebroen og så søanemonerne svaje i strømmen. En eftermiddag blinkede et lille lys mellem dem.|En eftermiddag lå Alice på maven på badebroen og så søanemonerne svaje i strømmen. Pludselig blinkede et lille lys mellem dem.|Så lå Alice igen på broen med en våd finger.|Alice blinkede. Hun lå på badebroen igen, og kun spidsen af hendes pegefinger var våd.

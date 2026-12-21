@@ -1,0 +1,14 @@
+en 4658 pass Her brother's challenge gives her space to suggest her own play.
+en 4659 pass Feather placement shows the height of the finished tower.
+en 4660 pass The crowd sings through the interruption.
+en 4661 pass Reward pays off the dream of wings.
+en 4662 pass Pillow mirrors the shield from the dream.
+en 4663 pass Magical stone carries him up without a risky leap.
+en 4665 pass Tree riddle has a visible solution.
+en 4666 edit The childhood games still sounds retrospective for a boy.
+en 4668 pass Silver thread identifies a different kind of fallen star.
+en 4669 pass The shared lantern points the story toward the stars.
+en 4670 pass Village reflections show the lake has calmed.
+en 4672 pass Freed blade and retreating shadows reverse the opening.
+en 4673 pass Lizard answers the friends with a second transformation.
+en 4674 edit The shark's tricks lack a clear referent after the change to verbal criticism.

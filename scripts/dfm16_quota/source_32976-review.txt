@@ -1,0 +1,16 @@
+da 32976 pass The children's laughter explains his hesitation and the count makes his welcome immediate.
+da 32977 pass The speech connects the long walk with the affection visible in the gift.
+da 32978 pass The melted crystal leaves a wet patch and the rink barrier supports the beginner.
+da 32979 pass The gardener offers seeds once they are ready and names the flower.
+da 32980 pass The scarf starts the requested span and the boy's joke ends in Kim's laughter.
+da 32981 pass The remembered shadows support both clues and the spring buds leave hope.
+da 32982 pass Lena makes the request and José acts after seeing the kittens.
+da 32983 pass The invitation names the stars and the riddle without revealing the solution.
+en 32976 pass The irony of a flying apple fearing heights works in one sentence.
+en 32977 edit The follow-up introduces a report not named in the story and the confession generalizes from crops to anything.
+en 32978 edit The captain never indicates that he expects a demand for gold before the retelling.
+en 32979 pass The grumble naturally follows the ribbon tickling the squirrel.
+en 32980 pass Thumps precede the whistle and the creature's purpose stays unknown.
+en 32981 pass The letter keeps the explicit forgiveness and adds a personal invitation.
+en 32982 pass The answer explains the homophone without assuming an interior letter.
+en 32983 pass Dad is established by the prompt and the two sentences preserve the shadow play.

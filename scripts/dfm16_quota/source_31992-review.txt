@@ -1,0 +1,16 @@
+da 31992 pass The teacher names the answer by accident and Kim's suppressed laugh follows.
+da 31993 pass The single utterance fits the trap and is quoted exactly.
+da 31994 edit The light leads through a crack but the story doesn't establish the crack is in the wall.
+da 31995 edit The answer mentions a game although the friends never specify what they are doing.
+da 31996 pass The sister's question makes the launch visible to everyone.
+da 31997 pass The deadline explains their haste and the lock leaves danger unresolved.
+da 31998 pass The fish dances along and the answer gives the exact condition.
+da 31999 pass The empty cheese box extends Peter's joke into an invitation.
+en 31992 pass The three words and blank reverse keep the ending sad.
+en 31993 pass The shared watch becomes a friendship that outlasts the search.
+en 31994 pass The girl asks the tree to lift its root before it launches into more advice.
+en 31995 pass The empty pot and suspended drop leave the outcome open.
+en 31996 pass The tentative answer separates a willingness to talk from forgiveness.
+en 31997 edit The elder's revenge plot is set up but the map under the stone does not explain what became of Mia.
+en 31998 pass The balloon's single tooth contrasts playfully with Leo's gap.
+en 31999 pass The repeated coats show the change in finish time against her friends.

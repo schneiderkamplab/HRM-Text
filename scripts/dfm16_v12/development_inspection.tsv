@@ -1,0 +1,101 @@
+id	decision	evidence
+000	clear	Salt jar mix-up leads to the father asking about the ocean and reaching for water.
+001	borderline	The cat suggests stories but its status as a stray is never established.
+002	borderline	The king arrives at the workshop but the story stops before an audience actually happens.
+003	clear	Painted cardboard tower, lemon cake and the realization about scraps and company satisfy the request.
+004	clear	Map leads to a lonely dragon offering a ruby and the boy returning the gesture with music.
+005	clear	Specific kitchen and bonfire memories let Elias recognize happiness in his own life.
+006	clear	Samuel carries Zippy over the river and restores power with the recovered crystal.
+007	borderline	The cow pun changes a disco to a music festival without connecting them.
+008	clear	A plausible book riddle opens the way to crystalline storage and holographic maps.
+009	clear	The leaf locket carries a sense of village warmth back to Jean’s modern neighborhood.
+010	clear	Luis pauses his quest to reinforce the crab fortress and finds a pearl atop it.
+011	borderline	Elias leaves detective work but helping out does not clearly specify a new career.
+012	clear	The moonwalk and pulsing aliens lead back to Maria seeing the comet.
+013	clear	Maya helps Leo hide from the moving shadow after racing as rivals.
+014	borderline	Kim sets the chalice aside after freezing before taking it. The choice to listen is clear.
+015	clear	Console percussion and the tiny sparks reflection address both parts.
+016	clear	The bottle’s message redirects Elias from the city to the experience of diving.
+017	borderline	The star appears to pulse but a conversation is only implied.
+018	defective	After waking on the roof Leo steps directly onto the grass with no descent.
+019	clear	The whispered request and the silent promise about the miniature stars align.
+020	defective	Unexpected certain_output marker interrupts the JSON object. Quarantine this first attempt.
+021	clear	Storm delivers the fisherman to a grove of singing trees instead of gold.
+022	clear	Elias reassures the trapped creature then discovers a sapphire after it departs.
+023	clear	Conversation with the many-eyed being motivates Leo to make his own light.
+024	clear	Photograph prompts a future-facing letter and a hopeful ending.
+025	defective	Leo arrives at the apothecary’s door already clutching the medicine he set out to obtain.
+026	clear	Shared laughter physically changes the garden’s brightness and blossoms.
+027	borderline	The candle goes from unlit to a flame in a downpour with no transition.
+028	clear	Folk songs accompany building and the villagers find lasting value in each other.
+029	clear	Sleepy Leo doubts the map and the chest of doubloons resolves the argument.
+060	defective	The piano riddle and wish are summarized accurately but the Alice story appears twice in the request.
+061	borderline	Faithful account of Mia sharing the treasure. 65 words for 129 exceeds the stated half by half a word.
+062	defective	Accurate account of the ice island and snowflake but the source is repeated.
+063	clear	Book, memories of the beach and decision to write are linked concisely.
+064	clear	Repairs, flight and assistance to the planet’s inhabitants are preserved.
+065	defective	Repeated village source despite a reasonable account of Leo’s shelter.
+066	defective	Seed marker and second copy of the painting story leak into the prompt.
+067	defective	Sports story appears twice, once collapsed into a single paragraph.
+068	defective	Duplicated fox story and 49 words exceeds half of 95.
+069	defective	Reverses who approached whom. Mia invited the children over after overhearing them.
+070	clear	Preserves Rita’s motivation, conflict and bittersweet choice to leave.
+071	clear	Dance, shell gift and friendship retained in exactly half the original word count.
+072	borderline	Rita’s purpose is preserved but After successfully challenging him dangles and appears to modify the giant.
+073	defective	Repeats the Happyville story in the instruction.
+074	defective	Reproduces the fisherman source twice despite a faithful summary.
+090	clear	Flowers are the recurring annual offering, supported by the exact sentence.
+091	clear	Silver Castle is the location in the opening line.
+092	borderline	Waiting explains the approach but the answer omits pouncing to catch the butterfly.
+093	clear	The brave girl is explicitly named Mia.
+094	clear	The challenge is finding the flag in the forest. No invented outcome.
+095	clear	The quoted sentence places the duckling in cool water after jumping.
+096	clear	Both construction materials are identified correctly.
+097	borderline	Answer matches but the question mirrors an awkward source idiom and the supplied text contains broken hyphenation.
+098	clear	The first sentence locates the dust bunny under a bed.
+099	clear	The short exact passage supports hope as the answer.
+075	borderline	Jose’s words and play are preserved but sitting is added despite no-new-facts request.
+076	defective	Duplicated snowman source. Alex’s version keeps his sister’s return and their shared memories.
+077	defective	Duplicated fireworks story. The prompt switches from Alex to what I personally experienced.
+078	borderline	Accurate sandcastle sequence but the instruction’s uncertainty of the wave is unnatural.
+079	clear	Leo’s first-person account keeps the voyage and turtle rescue as plans.
+080	clear	Mia recounts the note, the ball guess and the cold answer in the correct order.
+081	defective	Cat story appears twice. First-person retelling correctly places intervention before escape.
+082	defective	Garden source appears twice. The butterfly dialogue is preserved.
+083	defective	Goat and bridge source repeated. Guessing about the map survives the rewrite.
+084	defective	Repeated seaweed story. Rewrite also repeats the discovery of the glow.
+085	clear	Alex narrates fears, thorns and rescue in order and preserves both internal questions.
+086	defective	Fog story repeated despite correct first-person uncertainty.
+087	defective	Key story repeated. Narrator appropriately qualifies other children’s thoughts.
+088	defective	Map story repeated. Jean’s account preserves the attic, Alice and lilies.
+089	defective	Seed prefix and duplicated rabbit story. The turtle’s final thoughts are omitted consistently with limited viewpoint.
+030	borderline	The second change targets only part of the new clause, failing the exact dependency check. Tied at game point is suspect.
+031	clear	Moonlight goes from silver flicker to rhythmic pulse without losing the vow after the crash.
+032	clear	The boot echo gets sharper and then more specific without disturbing the conversation or celebration.
+033	borderline	Swirl to swirling vortex barely refines the new ozone detail.
+034	borderline	Stopwatch and performance preserved but the first patch repeats both JSON keys and relies on a permissive parser.
+035	borderline	Sensory changes work, but the story opens with the map already found and ends without reaching the city.
+036	clear	Rumble grows into a roar felt in Elias’s teeth. Storm and betrayal stay intact.
+037	borderline	The new wind clause is refined in place but the second span is a subset of the first replacement.
+038	defective	Missing request for the second lizard eye change.
+039	defective	The alien’s third-person He took him introduces an unexplained actor and an ambiguous motive.
+040	borderline	Repeated soft rhythmic pulsing and soft rhythmic thrumming sound forced even before the next change.
+041	clear	The boot description progresses to a glass-like snap. Dialogue and warmth from the lantern remain intact.
+042	defective	The scent of brine hits and then lashes Alice’s eyes rather than being smelled.
+043	defective	Map appears without the required old book. Second change uses only part of the replacement.
+044	borderline	Elias is rescued from freezing depths with no indication of leaving the boat. Salt-spray refinements are minor.
+045	clear	Petal scent gains detail in two steps while the goose and feast stay in place.
+046	clear	The pencil’s dry scratch becomes rasping on coarse parchment and the room’s final atmosphere survives.
+047	borderline	The crab responds by gesturing rather than an explicit dialogue agreement. Copper to copper coin is a weak refinement.
+048	clear	The second edit to the gallery lighting is undone exactly, retaining the initial buzz and the accusation scene.
+049	defective	The turtle’s shell radiates a cool smoothness through water, an incoherent sensation.
+050	clear	The smell of silt and algae is added, rephrased and restored while the pearl exchange stays intact.
+051	defective	Leo decides he cannot leave the bear behind then says he will return every day. The second edit changes glow rather than showing its effect.
+052	defective	Source has generator boilerplate about a tree. Response switches to an unrelated lighthouse and uses rhythmic three times.
+053	defective	The conversation never establishes family, and the light’s vibration is a forced follow-up.
+054	clear	Touch of silver changes to a river ice comparison then returns to the first smooth surface. Fisherman remains.
+055	borderline	Handwritten dialogue is an odd request and the note is a single aphorism. The fog edits compose.
+056	borderline	The newly added smell of centuries of oxidation is implausibly precise for the key.
+057	defective	The third instruction only says change a separate sentence, and the second edit fails the dependency check.
+058	borderline	Undo preserves Orion, but change a separate sentence gives no direction and the scent attachment is awkward.
+059	clear	Undo restores the first version of the pulse while preserving the separately requested watering can sound.

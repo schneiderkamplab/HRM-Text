@@ -1,0 +1,16 @@
+da 32416 edit The cameo for the camel works but the last sentence has strained inversion.
+da 32417 edit Alphabetizing books outdoors has no setup and the pencil is not tied to the task.
+da 32418 pass The remembered bun and forgotten name make the loss unsettling without overexplaining.
+da 32419 pass Dog fetches stone and later runs in sleep, linking both sides of the adventure.
+da 32420 pass The disagreement and shared sketch make the repaired mural a real joint decision.
+da 32421 pass The book answers the riddle while the pressed leaf leaves room for the mystery.
+da 32422 pass The misplaced beat of the singing hills and the brush invite a child into the colors.
+da 32423 pass The stars' viewpoint motivates the glowing flower and the reciprocal blinking ends it gently.
+en 32416 edit Calling the rock the potato at the end could confuse a literal reader.
+en 32417 pass The gust explains who gets there first and the hand on the hat gives a comic ending.
+en 32418 pass Repeated movement and short phrases suit a beginner and the two brothers answer.
+en 32419 pass Two possible futures set up the flat stone decision and the later game is clear.
+en 32420 edit The second indefinite introduction of a boy leaves the childhood friend's identity uncertain.
+en 32421 edit Seeing the fountain from the tree does not yet show how she finds the tree from the fountain.
+en 32422 pass The bell motivates closing his eyes and the raised hand makes the disappearance striking.
+en 32423 pass The custom sled makes the expected visit clear and answers the follow-up.

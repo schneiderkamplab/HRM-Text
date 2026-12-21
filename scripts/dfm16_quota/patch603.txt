@@ -1,0 +1,5 @@
+da 6460 pass Stranger vanishes before promised reward.
+da 6461 pass Forgotten song returns to same town.
+da 6463 edit Sølvfisk suggests an insect rather than a silvery fish.
+da 6464 pass Lily pad opening leads to ankle-deep play.
+da 6467 pass Warm statue hand matches title.

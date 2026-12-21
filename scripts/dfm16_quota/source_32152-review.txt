@@ -1,0 +1,16 @@
+da 32152 edit Account for the recording reaching school and replace the stiff playback button wording.
+da 32153 pass The park landmark doubles as a ship and a forgotten hiding place.
+da 32154 pass Tapping feet give the fairy and the reader a clue to the troll's feelings.
+da 32155 pass The listening plants and six shoes justify two distinct visits.
+da 32156 edit The follow-up turns the woman's observation into a question and the red page needs a clearer sunset link.
+da 32157 pass The boy's exact question and the next page show the reading succeeded.
+da 32158 pass The bleat and eventual return of the boots mark the transformation and reversal.
+da 32159 pass The food question brings Anne out of character for a comic answer.
+en 32152 pass The fox demonstrates that Lily can name her problem and the friend offers a precise cue.
+en 32153 edit Give the core a location and account for the rest of the apple after one bite.
+en 32154 edit Clarify how the screen reflects the alley from inside the room.
+en 32155 edit Ambiguous robot pronoun and a clumsy drum roll construction distract from the flowers' reaction.
+en 32156 edit A glass boat underwater needs a cover and a ticket to return should explain how he travels.
+en 32157 pass The morning name guess neatly ties the interrupted tale to the dream.
+en 32158 pass The aligned peaks guide the search and connect the drawing and picture.
+en 32159 edit Clarify that leaving the brother behind happened on an earlier visit and give the ghosts a connection to it.

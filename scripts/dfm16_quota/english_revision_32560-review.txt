@@ -1,0 +1,3 @@
+en 32561 pass Hall leads to control room and log explains the abandonment.
+en 32563 pass Quiet admission confirms betrayal and ticket gesture supports inference.
+en 32564 pass Award announcement now a clean punchline distinct from main prize.

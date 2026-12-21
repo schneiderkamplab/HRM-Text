@@ -1,0 +1,16 @@
+da 30144 edit Newly sprouted tree claims prior meeting with Peter but recalls only his grandfather.
+da 30145 pass Repeated button presses and tentative message convey isolation.
+da 30146 pass Digging demonstrates the answer and birdsong shows new knowledge.
+da 30147 pass Last line accounts for missed connection and is exact.
+da 30148 edit Shift from den to man in the legend and an implausible excuse about wind.
+da 30149 pass Spare pig is a plausible competing guess before the food clue.
+da 30150 pass Footrace gives a reason for the loan.
+da 30151 pass Extra step leaves a haunting after the apparent explanation.
+en 30144 pass Dent means something different after the family story.
+en 30145 pass Boy initiates connection after Samuel includes him.
+en 30146 pass Three short notes allow a reversal of who calls first.
+en 30147 pass Lake reflects the sky and exact reply is brief.
+en 30148 pass Sock location and chicken pun suit a classroom.
+en 30149 pass Child sees markings and helps recover the river map.
+en 30150 pass Reflected flower preserves ambiguity and answer allows both readings.
+en 30151 pass Bow and lost crown make a playful close and quote stops correctly.

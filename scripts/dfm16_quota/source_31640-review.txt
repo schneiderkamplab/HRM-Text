@@ -1,0 +1,16 @@
+da 31640 pass The heart symbol and laughter in the box connect the dream encounters.
+da 31641 pass The river lesson solves the quoted riddle and the family shares a first.
+da 31642 edit The friends enter the cave then jump behind a bush outside without a clear transition.
+da 31643 pass The younger brother finds the clue that Selma solves.
+da 31644 pass Removing the jacket supports a tentative answer.
+da 31645 edit Standing a path open sounds unnatural and the space advice needs clearer application.
+da 31646 edit The claim that only the mate knew the island conflicts with the captain burying the gold himself.
+da 31647 pass The contrasting recordings support ambiguity and the final sound gives a clue.
+en 31640 pass Each chosen stop contributes to the discovery behind the reeds.
+en 31641 pass The two trays and repeat plan distinguish observation from conclusion.
+en 31642 pass The humming flower gives Anne a role in the music.
+en 31643 edit Picks the apples from the rock sounds as if the apples were on the rock.
+en 31644 edit Name something the color under your thumb is awkward.
+en 31645 edit Accurately reporting shared authorship to judges is framed too simply as revenge.
+en 31646 pass The two blank pages fill with the shared pond vision.
+en 31647 pass Painting the bridge together signals the wish has taken effect.

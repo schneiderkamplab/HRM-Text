@@ -1,0 +1,3 @@
+en 31753 pass Both controllers buzz and the remembered instruction translates into two foot taps.
+en 31756 pass The actual crossing now mirrors Maria's painted journey and earns the invitation.
+en 31758 pass Samuel explicitly accepts Jean's ghost theory and chooses the detour without peering into the well.

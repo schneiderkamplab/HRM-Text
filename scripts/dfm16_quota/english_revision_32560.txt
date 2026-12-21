@@ -1,0 +1,3 @@
+en-32561|This was the command center, but it felt empty and lost.|At the end of the hall he stepped into the empty command center.
+en-32563|She'd heard two strangers discussing it in the lobby, using the very words she'd whispered to her friend.|She'd heard two strangers discussing it in the lobby. When she asked her friend about it, the answer was a quiet “I only told one person.”
+en-32564|Alice was still chasing a particularly fast shade of green when they called her name for a special award for best use of the entire building.|Alice was still chasing a particularly fast shade of green when the judges announced a special award. “Best use of the entire building goes to Alice!”

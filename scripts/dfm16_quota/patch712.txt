@@ -1,0 +1,5 @@
+da 7042 pass Magical tunnel and story currency.
+da 7045 edit Stray comma after flad sten separates shared predicates.
+da 7046 pass Shell relays warning and quote matches.
+da 7047 pass Deposit joke and two-word title.
+da 7051 edit Den could refer to hand or stone.

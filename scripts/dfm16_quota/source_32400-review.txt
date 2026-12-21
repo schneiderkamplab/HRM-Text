@@ -1,0 +1,16 @@
+da 32400 edit Losing all shadow sounds literal and clashes with the proposed parasol solution.
+da 32401 pass The rope mark anchors the shared memory and their silence explains Jean's reluctance.
+da 32402 pass The painted arm sets up Anne's rolled sleeves and the inference follows naturally.
+da 32403 pass The unchanged hand conveys the loss more vividly than explaining the grief.
+da 32404 edit Repeated bag at the service line is awkward and the end could more clearly signal match point.
+da 32405 pass The order of rescue and reward gives the fairy a convincing reply.
+da 32406 pass Sound and texture make the first jump vivid and the board is explicitly rough.
+da 32407 pass The shift to a reflection lets the child catch the colors without a literal impossibility.
+en 32400 pass The dance instruction is clear and the shadows echo the opening.
+en 32401 edit The first bell is an imprecise clue since the saucepan came before there was a bell.
+en 32402 edit The gate and second giant appear abruptly and the answer assumes this is the same giant.
+en 32403 edit The subject of the earthquake joke is ambiguous after the change of focus to the artist.
+en 32404 pass The shared signal unlocks a specific memory and points them toward the ball.
+en 32405 pass The turtle's unexpected underwater turn gives the dance character and the invitation is clear.
+en 32406 pass The bird in the letter ties the feather to the missing spot on the wing.
+en 32407 pass The borrowed shadows explain the retreat and the final raised swords suggest a new threat.

@@ -1,0 +1,8 @@
+en 8399 pass The final bell returns Leo to the lockers.
+en 8400 pass The offered shell makes room for Maria in the game.
+en 8401 pass Cake and tea resolve the dragon's loneliness.
+en 8402 pass The turtle wins at the same shoreline finish.
+en 8403 pass A second race signals friendship.
+en 8404 pass Release in the garden completes the recovery.
+en 8406 pass A back scratch makes a fitting price at a dream market.
+en 8407 pass The flying boy on the canvas captures the imagined flight.

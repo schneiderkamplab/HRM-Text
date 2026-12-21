@@ -1,0 +1,2 @@
+en 32489 pass Generic boat comparison works without implying a prior voyage.
+en 32490 pass Three flicks for six points set up the sock reveal and the reply.

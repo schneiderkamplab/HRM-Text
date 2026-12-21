@@ -1,0 +1,7 @@
+en 3595 pass The edible peppermint bloom brings the seed packet back into the candy setting.
+en 3597 pass The last throw returns Leo to the lakeshore without spoiling the ending in the title.
+en 3598 pass The return to the well suggests a future hunt after this one ends.
+en 3600 pass The letter title preserves the surprise of the moon laughing.
+en 3601 pass The illusion of water and final ghost make the sinister narrator's trap concrete.
+en 3602 pass A second face in the puddle introduces the classmate's offer of company.
+en 3603 pass The drawings give substance to the stones' history and the title hints at the gem.

@@ -1,0 +1,8 @@
+en 2294 pass Light warns bus driver.
+en 2295 pass Talking rock hosts glowing show.
+en 2297 pass Seed brings whispering garden home.
+en 2299 pass Bridge points to choice of music school.
+en 2300 pass Last page reflects village transformation.
+en 2301 edit Instead no longer contrasts with previous sentence.
+en 2302 pass Teacher joins drawing game.
+en 2303 pass Picnic memory prompts steps.

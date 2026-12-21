@@ -1,0 +1,6 @@
+da 5411 pass Spejlet vokser til en passage.
+da 5412 edit Lille står tre gange i de sidste tre sætninger.
+da 5414 edit Gav en gave og gentaget lille skæmmer slutningen.
+da 5415 pass Hulningen er stor nok og bladene rasler.
+da 5416 pass Det delte brød opfylder hans stille ønske.
+da 5417 pass Dukkens spørgsmål samler ridderne.

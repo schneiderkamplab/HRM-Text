@@ -1,0 +1,7 @@
+en 2972 pass Locket anchors new nest.
+en 2974 pass Snowman guards indoor fort.
+en 2976 pass Orb records visitor.
+en 2977 edit Misplaced with a fallen stick obscures reach.
+en 2979 pass Ballroom grants dancer's wish.
+en 2981 pass Pilot connects takeoff to sled.
+en 2983 pass Dimming mushrooms lead everyone home.

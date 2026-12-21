@@ -1,0 +1,7 @@
+en 7117 pass The smile follows the children back onto the bus.
+en 7118 pass The gust spills the paint while the sprite stays seated.
+en 7119 pass Leaving a windbreak resolves both sides of the riddle.
+en 7120 pass Classroom and new route home fulfill the map's promise.
+en 7121 pass The vine draws the flower within reach and the bird can share it.
+en 7123 pass The ticklish door explains the laughter.
+en 7124 edit Reintroducing a faded photograph as indefinite weakens the loop and the simultaneous sitting and yanking remain awkward.

@@ -1,0 +1,11 @@
+en 5889 pass Silver map locates the key without spoiling title.
+en 5890 pass Duck keeps folded boat company.
+en 5891 pass Swallows identify owner.
+en 5892 pass Riddle answer opens next task.
+en 5893 pass Invitation prompts scarf donation.
+en 5894 pass Falling gates rise in reverse.
+en 5895 pass Nearby stone holds until safe.
+en 5896 pass Lights illustrate sharing.
+en 5897 pass Book opens route out.
+en 5898 pass Bubble race pays off.
+en 5899 pass Largest crab emerges.

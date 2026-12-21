@@ -1,0 +1,9 @@
+en 7028 pass The bloom becomes a natural nightlight.
+en 7029 pass Copying the butterfly gives the child a feeling of flight.
+en 7030 pass The friends have distinct tasks and the flowers mark the meeting spot.
+en 7031 pass The spaniel and popcorn answer Alex's opening question.
+en 7032 pass The marching daisies make a strong final spread.
+en 7033 edit The phrase about breaking frantic energy remains awkward in the quoted line.
+en 7034 pass Repeated nightly warnings pay off when his name is called.
+en 7035 pass The reflection and the watch make the timing of the joke work.
+en 7036 pass Sharing an apple and teaching a game give the invitation substance.

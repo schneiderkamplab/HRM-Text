@@ -1,0 +1,16 @@
+da 30248 pass Brim expanding answers Samuel's practical question and explains the carpet.
+da 30249 pass Mirror reveals stone throwing and confession resolves the legend.
+da 30250 edit Peter asks about sandcastle before Lena actually tells him.
+da 30251 pass Copying paintings explains second map without entering cave.
+da 30252 pass Deliberate repeat turns slapstick accident into shared joke.
+da 30253 pass Initial shark worry explicit before dolphin confirmation.
+da 30254 pass Sand hiding place makes Mia's game work for a clam.
+da 30255 pass Three heads give a precise count and swinging suggests flight.
+en 30248 pass Lid direction explains why teeth and claws failed.
+en 30249 pass Barefoot walk pays off missing grass.
+en 30250 pass Tall substitute returns for the assist and is clearly identified.
+en 30251 pass Windowsill forest brings whispered leaves to injured friend.
+en 30252 pass Exact instruction quoted and returning rain echoes city festival.
+en 30253 edit Unclear whose house it is so family nickname alone feels thin.
+en 30254 pass Album supports a tentative inference about family connection.
+en 30255 pass Failed shot and dance invitation preserve motivation and humor.

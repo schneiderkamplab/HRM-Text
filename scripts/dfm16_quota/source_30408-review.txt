@@ -1,0 +1,16 @@
+da 30408 edit Replace the awkward jump expression with a direct leap for the string.
+da 30409 pass Audible hooves distinguish invisibility from departure and the crystal closes the bedtime scene.
+da 30410 edit Smooth the winter shelter phrase and show Rita using a spot she found.
+da 30411 pass Counting the narrator's fingers answers the childhood question in reverse chronology.
+da 30412 pass Grass ties secure the feathers and the floating table demonstrates the restored magic.
+da 30413 pass The owl communicates silently by writing and drawing while the boy tells the story.
+da 30414 pass The answer distinguishes hoped-for luck from proof of causation.
+da 30415 pass Piano imagery works in Danish and the birds settle on the wires as described.
+en 30408 pass The exact riddle excludes the answer and tea suggests a continuing friendship.
+en 30409 edit Establish the lock before Samuel turns the key and removes it.
+en 30410 edit Make duration away explicit since a year of your life can also mean lost lifespan.
+en 30411 pass The shell stays home while its sound travels with the letter.
+en 30412 pass Exact warning and the second face preserves the mystery.
+en 30413 pass The dragon proposes flight after Kim becomes a wizard.
+en 30414 edit Start the walk at the castle where they are meeting rather than at the village.
+en 30415 pass Remembering the order and drawing each sign are both necessary.

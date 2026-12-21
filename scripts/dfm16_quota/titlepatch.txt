@@ -1,0 +1,39 @@
+da 97 pass Fountain returns home and decorates a pot.
+da 101 pass Lamp precedes reading and clock ticks in darkness.
+da 105 pass Fading steps match title.
+da 129 pass Duck noise prompts laughter.
+da 137 pass Letter explains what lies in the garden.
+da 141 pass Quiet houses frame the moving swing.
+da 145 pass Shell and tracks belong on same walk.
+da 189 pass City answers the boy's signal.
+da 197 pass Weavers introduce the magical activity.
+da 205 pass Friends replace string before tuning.
+en 0 pass Borrowed grief lingers in the mirror.
+en 4 pass Village explicitly invited.
+en 8 pass Apple enters crust with berries.
+en 20 pass Day transition and whispered rule are clear.
+en 28 pass Dropped stone makes the girl visible again.
+en 44 pass Public bloom matches title.
+en 48 pass Toy train brings a moment of laughter.
+en 52 pass User asks for a story with no missing source.
+en 68 hold Fastest hero is an unsupported superlative.
+en 76 pass City emerges from neighbouring seedlings.
+en 80 pass Keeper helps with signal.
+en 88 pass Maria enters room before sensing pine.
+en 104 pass Storm confirms river warning.
+en 112 pass School name points to next step.
+en 116 hold The painting gains butterfly wings without the artist drawing them.
+en 124 pass Wings and feather both disappear.
+en 136 pass Puppy climbs for better view.
+en 140 pass Observer identifies trail as source of hesitation.
+en 144 pass Island palm and dolphins guide route.
+en 152 pass Portrait and name supply the missing clue.
+en 156 pass Class is a concrete result of the encounter.
+en 172 pass Light disappears instead of leading to treasure.
+en 192 pass Cave is reached and tourists offer a welcome.
+en 196 pass Seed production precedes planting.
+en 204 hold Mixed quotation styles within dialogue.
+en 208 pass Vow responds to concrete lies.
+en 216 pass Toy squeaks and cat reacts.
+en 224 pass Reflection reveals attempted cheat.
+en 236 pass Island title fits the forest transition.

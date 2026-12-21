@@ -1,0 +1,16 @@
+da 31000 pass Three days alone lead into the fourth morning and the seven waving paws.
+da 31001 edit Resolve the tension between precise weighing and not yet choosing a recipe.
+da 31002 pass The animals have distinct roles and the tale outlasts the storm.
+da 31003 pass The evening meeting earns the badger's vote.
+da 31004 edit Move the oak reference so it clearly locates the book.
+da 31005 pass The flashlight ending shows how useful the gift is.
+da 31006 pass The mayor joining the grandmother supports the first-person reflection.
+da 31007 edit Establish the purchase and the visibility of the cone before the scoop falls.
+en 31000 edit Explain the two train tickets in light of the unannounced departure.
+en 31001 edit Locate the children on the grass and establish Samuel as a neighbor.
+en 31002 pass The beam finds the missing sparkle between two threads.
+en 31003 edit Establish how Alice can change back after touching the fish.
+en 31004 pass Counting from the cabin leaves the crew responsible for the fire.
+en 31005 pass The unfinished railway gives Maria a reason to explore.
+en 31006 edit Clarify how the shadow indicates a hook outside the door.
+en 31007 pass The boots preserve the requested unresolved threat and the question is exact.

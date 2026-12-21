@@ -1,0 +1,2 @@
+da 30552 edit The perch works but grenen now ends three adjacent clauses.
+da 30554 edit The global replacement leaves ellers without an antecedent in the prompt.

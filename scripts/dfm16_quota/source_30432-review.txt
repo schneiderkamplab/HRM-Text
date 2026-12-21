@@ -1,0 +1,16 @@
+da 30432 pass The meeting time makes a neat surprise on the reverse.
+da 30433 pass The owl's daytime sleep explains how it knows about the singing.
+da 30434 pass Father showed her the hiding place and the joke honors her promise.
+da 30435 pass Counting backwards on the climb explains the time shift.
+da 30436 pass The bargain is quoted exactly and the pillow adds a dream joke.
+da 30437 pass The empty corners suggest further expeditions close to home.
+da 30438 pass The spirits promise to catch him in precisely these words.
+da 30439 pass The answer explains the initial motive without guessing Anne's feelings.
+en 30432 pass The tiny passenger peers out of the slipper as it speaks.
+en 30433 pass Samuel's castle proposal is exact and the two heights pay off.
+en 30434 edit The last lap reversal lacks a host or any explanation of scale.
+en 30435 pass The pronoun shift acknowledges the wish while leaving room for doubt.
+en 30436 pass The two supply complementary knowledge and the answer specifies which.
+en 30437 pass The missing tracks lead naturally to further exploration.
+en 30438 pass Exact words and the bell registers the bike's relief.
+en 30439 pass The invitation changes hands and the answer tracks both children.

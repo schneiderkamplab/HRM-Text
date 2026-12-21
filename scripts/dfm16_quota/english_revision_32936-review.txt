@@ -1,0 +1,2 @@
+en 32939 pass The loss is explicit and the two sentences recall shared laughter and express anger.
+en 32940 pass The earlier start and wish to repeat the move answer the invitation naturally.

@@ -1,0 +1,16 @@
+da 30744 pass The seven strokes and the violin behind her are distinct clues.
+da 30745 edit The original drawing in condensation is unlikely to last through an evening with the window open.
+da 30746 edit Make the medal identification independent of a first name alone.
+da 30747 pass The exact question distinguishes the recording from the alibi.
+da 30748 edit The repeated at clauses in the question make it hard to follow.
+da 30749 pass Turning the shell toward the photo answers the question without overexplaining grief.
+da 30750 pass The singing flower and the tumbling rabbit have separate roles.
+da 30751 edit Establish that Peter took the music box before Lena woke and recognizes its tune.
+en 30744 pass The feather sail at the pond continues the dream.
+en 30745 edit Show the remaining lines appearing as she reads beyond the first two.
+en 30746 pass The cups underline the failed hope for cures.
+en 30747 pass The leaves suggest a crown without proving the encounter.
+en 30748 pass Lena's hope and current hurt coexist in the present scene.
+en 30749 edit By the celebration the robot also knows verse two so scope the question.
+en 30750 edit Specify that the pages turn into the stairs to explain the empty covers.
+en 30751 pass The clearance near her own goal explains the accidental score.

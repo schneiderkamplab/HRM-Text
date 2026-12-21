@@ -1,0 +1,13 @@
+da 800 edit Two small dinosaurs appear without clearly identifying the original one.
+da 804 pass Axel shares the colorful treasure with Jon.
+da 807 pass Ellen holds still for the deer's gaze.
+da 809 edit Han after father takes the oars leaves the subject unclear.
+da 811 pass The discarded hat shows the captain's shame.
+da 812 pass The hare's speed earns a surprising goal.
+da 814 pass The hare family helps assemble the nest.
+da 815 pass The promised travel leads into a silk sea dream.
+da 816 pass The snail riddle and glowing fruit suit the magical islands.
+da 820 edit Fået Eske ind i et stort knus sounds forced.
+da 821 pass The terrace preserves the view with safe access.
+da 823 edit Torvet stadig tørt conflicts with rain and mud.
+da 824 pass Rival builders laugh at their shared mishap.

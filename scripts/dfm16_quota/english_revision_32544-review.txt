@@ -1,0 +1,4 @@
+en 32546 pass Cover explains disguise and brief spell matches the quoted first line.
+en 32547 pass Imagined applause contrasts with laughter and the chicken float pays off.
+en 32548 pass Garden start and woodland route now match the prompt.
+en 32550 pass Robot backs out before redrawing and both enter together.

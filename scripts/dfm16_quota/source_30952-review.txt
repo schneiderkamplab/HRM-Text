@@ -1,0 +1,16 @@
+da 30952 edit Explain why both are counting together when they fall asleep.
+da 30953 pass The ears on the map point to the music of raindrops.
+da 30954 pass The bench gesture returns in a convincing first-person answer.
+da 30955 pass Both sentences of the chat message are reproduced exactly.
+da 30956 pass Being left out despite standing right there motivates her wish.
+da 30957 edit Give the reflexive possessive a clear subject in the answer.
+da 30958 edit Correct kile to kilde in the throat sensation.
+da 30959 pass Riding on the tip makes the crab's victory a visual joke.
+en 30952 edit Show the key coming out of the lock before the inventory.
+en 30953 pass The parade makes the owl's lesson accessible without magic.
+en 30954 edit Align the offer with the seat repair instead of a whole new rocket.
+en 30955 pass The rain notes connect the fantasy to the window.
+en 30956 edit Avoid repeating weekly and moving slowly down one page.
+en 30957 pass Waiting on the steps lets the family choose.
+en 30958 edit Smooth the repeated wind and soon phrases.
+en 30959 edit Establish how the badge lands under the sandwich while leaving a mark inside.

@@ -1,0 +1,16 @@
+da 32688 pass Alice notices the glint and the boot becomes an imaginary landing place.
+da 32689 pass The boy excludes his friends from building and his final invitation offers a change.
+da 32690 edit Show the chest tipping over as requested and remove the unexplained queue at the end.
+da 32691 pass The flower seller's pun answers the juggling question exactly and the dropped orange starts their conversation.
+da 32692 pass The invitation identifies the narrator and the turning page interrupts her chance to get home.
+da 32693 pass The carrot in her pocket sets up the memory and the butterfly suggests a gentle farewell.
+da 32694 pass The maze interests Leo and the missing door sparks five new pages.
+da 32695 edit Keep the pirates at the market and use a natural expression for starting the song and dancing on cobbles.
+en 32688 pass The simultaneous blink contrasts with Emmanuel choosing when to close each eye at home.
+en 32689 pass The recovered seed grows into a new deep red flower and the cape is a playful detail.
+en 32690 edit Remove the suggestion that the pair sled past a tree with both riders' eyes closed.
+en 32691 pass The bird guides Curly to the bush and back to the lawn for a game.
+en 32692 pass The prediction addresses Lily directly and specifies the third trip.
+en 32693 pass The teasing line and imagined cheers explain how surfing recalls her brother.
+en 32694 edit Give the creature ownership of the tail flick rather than attaching it to the air.
+en 32695 pass The map guides the submarine and the arm frees the seahorse before it rings the bell.

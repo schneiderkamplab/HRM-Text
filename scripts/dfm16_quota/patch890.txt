@@ -1,0 +1,11 @@
+en 8042 pass The burrow shelters both friends from the fox.
+en 8043 pass Jose's trembling voice demonstrates real fear.
+en 8044 pass The handprint gives the birds a perch and Emmanuel a lullaby.
+en 8045 pass The pencil shaving helps Kim connect the clues.
+en 8046 pass The dated invitation connects generations of children.
+en 8047 pass Kim fulfills the old man's wish by sitting down.
+en 8048 pass The dolphin gives Maya a swimming companion.
+en 8049 edit Avoid distracting leg count and explain Alex's nervous behavior.
+en 8050 pass Emmanuel exposes the plan without saying a word.
+en 8051 pass The ghost apologizes for the bats and invites a return through his friendliness.
+en 8052 pass The feather carries the rhythm of Peter's visit.

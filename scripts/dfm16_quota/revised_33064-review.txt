@@ -1,0 +1,6 @@
+da 33064 pass The nightly light explains the delayed discovery and both locations are correct.
+da 33065 pass The farmer tests the soil and decides independently as the answer describes.
+da 33067 pass special-content Explicit endpoints identify the exact passage replaced by three treasure sentences.
+da 33069 pass special-language The translation covers just the quoted Friday line and keeps its double meaning.
+da 33070 edit special-style BUM stands alone as an exclamation instead of beginning the requested sentence.
+da 33071 pass special-content The new opening locates the planet and Una tells both experiments in sequence.

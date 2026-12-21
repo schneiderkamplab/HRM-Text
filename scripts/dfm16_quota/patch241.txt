@@ -1,0 +1,8 @@
+en 3793 pass The basket explains the cheese used as a rolling decoy.
+en 3795 pass Practicing daily in the pond pays off in the swimming race.
+en 3798 pass The light message links the creatures to the mysterious door.
+en 3800 pass A warm current reverses the opening chill after the rescue.
+en 3802 pass Waiting out the rain and sharing retrieval gives both siblings a role.
+en 3803 pass Using his pack lantern reveals a credible route out of the pit.
+en 3804 pass The cloud improvises a floating dance among the inverted trees.
+en 3807 pass Complete invisibility becomes lonely and the title keeps the reveal intact.

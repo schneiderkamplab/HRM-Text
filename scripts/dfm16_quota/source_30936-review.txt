@@ -1,0 +1,16 @@
+da 30936 pass The live map mirrors his wave and rewards his curiosity.
+da 30937 edit Explain how taking the book would affect the chained woman.
+da 30938 pass Moving the pigeons with an eraser keeps the promise on paper.
+da 30939 pass The spirit spots shelter and Samuel saves it from blowing away.
+da 30940 edit Compare the scarf with the neck instead of the gap between buttons.
+da 30941 pass The surviving bell motivates the boy's request and the bird's reply.
+da 30942 pass Her reply reveals why she kept reading and the gift is precise.
+da 30943 pass The tree makes a roof and the sea trip recalls her earlier dream.
+en 30936 pass Two colors encode the steps and sounds on the map.
+en 30937 pass The runner slows and uses rhythm to settle her nerves.
+en 30938 edit Avoid the redundant later objection to the answer.
+en 30939 pass Complementary jobs and a hidden walnut provide a comic ending.
+en 30940 edit Give the friend a reason to answer a question about an unspoken memory.
+en 30941 edit Show when the man takes hold of the rope in the present scene.
+en 30942 pass The roar intended to frighten the dinosaur calls it to serve food.
+en 30943 edit Ground the winning count in the final round.

@@ -1,0 +1,16 @@
+da 30488 pass Asking to repeat the music supports a renewed desire to dance.
+da 30489 pass The queen's exact question leads to the daisy among the rubies.
+da 30490 pass The valley's scent recalls what her mother told her.
+da 30491 pass The original schoolgirl grew up and Nora offers a new chance.
+da 30492 pass The changing forms on individual sheets explain the apparent motion.
+da 30493 pass The question about autumns precedes the shower of leaves rather than the single leaf.
+da 30494 pass His isolation explains the decision to speak directly to the class.
+da 30495 pass The teacher's habit reveals the spider and gently conveys the loss.
+en 30488 pass Counting the arrivals sets up the smallest seahorse forgetting herself.
+en 30489 pass The stopwatch makes a one-bike race plausible and both times match.
+en 30490 pass The owl's page turn sends Jean back with the dragon and moon idea.
+en 30491 pass The mile marks a temporary distraction rather than abandoning the search.
+en 30492 pass The giant's words are exact and the opening stops before the riddle.
+en 30493 pass The wolf refuses to move and the missing acorn grows in the retelling.
+en 30494 pass The thought is exact and the bird's reaction reverses the surprise.
+en 30495 pass Wild mint is the concrete scent on the imagined route.

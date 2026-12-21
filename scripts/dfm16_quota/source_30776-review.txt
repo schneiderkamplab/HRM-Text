@@ -1,0 +1,16 @@
+da 30776 pass The remembered first step and extra turn show how the anxiety fades.
+da 30777 pass The voice moves from cave to reef and the prompt calls for this precise stopping point.
+da 30778 pass The ship on the book cover earns the friends' question and the quote matches.
+da 30779 edit Clarify that the boy asks the driver to wait rather than physically holding the bus back.
+da 30780 edit Avoid the ambiguous subject of Hvem lover Alex in the follow-up.
+da 30781 pass The helmet gives the knight a practical alternative and the dragon can leave.
+da 30782 pass The eyebrow gesture links the fleeting image to her own reflection of his smile.
+da 30783 pass The extra shadows make for a bloodless scare and the candle is a guess.
+en 30776 edit Remove ambiguous sister pronouns after the future self disappears.
+en 30777 pass The potted rose survives and both spoken parts of the apology are present.
+en 30778 pass The photo taps out a familiar knock that brings back the breakfast offer.
+en 30779 pass The rescue team returns to the tree and the boy's interpretation fits.
+en 30780 pass The balloon image makes the fate of the airship easy to picture.
+en 30781 pass The control room makes Alex's role clear without a physical confrontation.
+en 30782 pass Putting down the still visible crystal reverses the effect.
+en 30783 pass The carrot rows anchor the memory in a small act of gardening.

@@ -1,0 +1,7 @@
+en 8288 pass Recognizing footsteps makes the friendship mutual.
+en 8289 edit Gus opens the curtain and is suddenly inside the house.
+en 8290 pass The three tools let all three contribute.
+en 8291 pass Tiny footprints preserve evidence after the landing.
+en 8292 pass Every night fits the star's promise.
+en 8293 pass The two halves fit and the mirror signals the boat.
+en 8294 pass The crescent confirms the orb's identity.

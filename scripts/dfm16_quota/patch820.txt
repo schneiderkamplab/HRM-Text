@@ -1,0 +1,6 @@
+en 7444 pass Wave reveals friendly intent.
+en 7446 pass Door opens with the key.
+en 7448 pass Fire enables rescue.
+en 7450 pass Perforations explain watering.
+en 7451 pass Crystal steering fits title.
+en 7454 pass Patient care and quiet praise suit bedtime.

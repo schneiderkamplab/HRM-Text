@@ -1,0 +1,15 @@
+en 4507 pass Bloom persuades father to join daughter.
+en 4508 pass Snow ferry replaces failed bridge on bank.
+en 4509 pass Grumpy beetle supplies beat in darkness.
+en 4510 pass Scuttling shell explains turtle warning.
+en 4511 pass Violin answers musical challenge playfully.
+en 4512 pass Familiar song comes from grandmother's portrait.
+en 4513 edit Icing is a factual answer without a clear joke.
+en 4514 pass Single beard hair serves as giant-sized brush for children.
+en 4515 pass Countdown launches imagined rocket.
+en 4518 edit Handed a handful is clumsy repetition.
+en 4519 pass Reading returns characters to ink.
+en 4520 pass Transparent fingers make ghost a poor seeker.
+en 4521 pass Melting marshmallow shows absorbed attention.
+en 4522 edit Mother already tasted both before getting first slices.
+en 4524 pass One guest rule makes Leo's choice generous.

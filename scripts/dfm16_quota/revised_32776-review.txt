@@ -1,0 +1,4 @@
+da 32780 pass The first-person passage now includes the interjection and preserves both endpoints.
+da 32781 pass The yellow island is identified by the flute without a location assumption.
+da 32782 pass The slope sets the cars rolling and the tape joke explains the stuck wheels.
+da 32783 pass The replacement starts with hesitation and returns the same question implicitly.

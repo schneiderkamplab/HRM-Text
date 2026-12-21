@@ -1,0 +1,16 @@
+da 32928 pass The lavender invitation and the shade resolve the wait on the steps.
+da 32929 pass His size is clear from the swing and his dry reply.
+da 32930 pass Five senses are distinct and the follow-up preserves both sensory details.
+da 32931 pass The invitation sounds natural and fits their plan for tomorrow.
+da 32932 pass The change to first person keeps all three actions and the threat.
+da 32933 pass The coin sticking out explains the glint and the roles are distinct.
+da 32934 pass The sign credits the visitor and identifies both helpers.
+da 32935 pass The blanket resolves the argument by cushioning the apples.
+en 32928 pass The marching echoes evolve into a plausible answering song.
+en 32929 pass The grass quip makes sense for the pretend landing.
+en 32930 pass The school steps anchor the reversed sequence to today.
+en 32931 pass The two sentences keep the invitation and goal in the spectator's voice.
+en 32932 edit Peter's wish to wear the sunglasses barely works as a joke about being unable to find the robot.
+en 32933 pass The silent gesture suits the request and both actions are grounded.
+en 32934 pass The lawn mower gag fits a dive into the ground within the cap.
+en 32935 pass The low branches and wind account for the tapping and the answer gives the original reason.

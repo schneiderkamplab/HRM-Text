@@ -1,0 +1,19 @@
+da 640 pass First gust rattles the ship after the rescue.
+da 641 pass Shared fear lets Theo speak up.
+da 642 pass Revising the list brings Emil into the party.
+da 643 pass Two smaller balls complete the snowman.
+da 645 pass Lina recovers from the slip and keeps dancing.
+da 646 edit I hånden repeats awkwardly and the map destination is ambiguous.
+da 649 pass Rehearsal site explains where the script was left.
+da 650 pass The trade gives both siblings a car to race.
+da 651 pass The unmarked winger puts the plan into action.
+da 652 pass Mud on the nose draws the others in.
+da 654 edit Mærkede han en mærkelig is a distracting echo.
+da 655 pass The empty hook gets a miniature sun.
+da 660 pass The opening colors and concert suit the gentle encounter.
+da 661 pass They recreate the kite from the mirror.
+da 662 pass The dancing fish earns the storyteller a coin.
+da 664 pass Broken stems show the cost of the struggle.
+da 665 pass The rooted axe fits this cautionary tale.
+da 666 pass The flute gives the drummer a way back in.
+da 667 pass The second drawing captures the change of heart.

@@ -1,0 +1,16 @@
+da 32424 pass The tank labels suggest accessible fuel and the blanket brings the warmth back to Kim.
+da 32425 pass The loud crunch attracts the neighbor and the melon suggests the next round of samples.
+da 32426 pass Toy placement at the end reflects the mixed sizes and the answer marks the inference.
+da 32427 pass The repeated home prompt carries the ending and the dog's snoring is distinctive.
+da 32428 pass Involuntary laughter and dancing explain why the apparent happiness is frightening.
+da 32429 edit The return to normal time skips the rescue and the bicycle goal appears without setup.
+da 32430 edit Several feminine pronouns around the bucket make it hard to follow who starts laughing.
+da 32431 pass The empty bucket precedes the herring catch and four sharing one fish reverses the boast.
+en 32424 pass The photograph and two leaves give Rita a concrete way to compare without claiming certainty.
+en 32425 pass The fern rehearsal makes the shy confession mutual and supports a tentative interpretation.
+en 32426 edit Their laughter could refer to the men instead of the family and the answer assumes an empty home.
+en 32427 edit Mistaking a helmet for a lunch box does not explain wearing a bucket.
+en 32428 pass Fast pea growth and the stuck shovel show the benefit and the note specifies placement.
+en 32429 pass The back yard accounts for the silence at the doors and the ladder gives Alex a role.
+en 32430 pass The teapot supplies the horse and the blanket becomes snow over the toes.
+en 32431 edit The boy states he was still playing but never explicitly asks for the truck back as implied by the answer.

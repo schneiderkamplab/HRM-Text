@@ -1,0 +1,8 @@
+en 7105 pass The pillow links the game to bedtime.
+en 7106 pass The bell establishes midnight as the catch comes in.
+en 7107 pass The sneeze lets both classmates contribute to one joke.
+en 7108 edit The quote still compares a solution to a speaker rather than its output.
+en 7109 pass The steps to the square recall the dance.
+en 7110 pass The paper gives Maya a riddle to solve before the invitation.
+en 7112 pass The fairy awards the prize to the flowers and exposes the trick.
+en 7114 pass The sideways poster makes room for all three ideas.

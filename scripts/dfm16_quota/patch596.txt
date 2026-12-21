@@ -1,0 +1,8 @@
+en 6388 pass Wagon turns picnic transport into game.
+en 6389 pass Moon hatches at bedtime.
+en 6390 pass Finishing tea suggests quiet recovery.
+en 6391 pass Robot learns turn from Maria.
+en 6392 pass Skipping rope explains rhythmic echo.
+en 6396 pass Freckles identify hero before rescue.
+en 6397 edit Maya and sketchbook repeated across opening sentences.
+en 6398 pass Classroom hears the answer.

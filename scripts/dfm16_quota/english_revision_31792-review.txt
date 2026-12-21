@@ -1,0 +1,4 @@
+en 31794 pass The guide regrets the hiding place and the offer stops short of revealing the cave.
+en 31796 pass Waking up gives Maria a reference point for the final puzzle and the quote matches.
+en 31798 edit Traveled far from her village at the far end is repetitive.
+en 31799 pass The older dinosaur acknowledges ignoring the call and visibly changes her behavior.

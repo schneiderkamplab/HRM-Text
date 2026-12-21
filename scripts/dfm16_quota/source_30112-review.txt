@@ -1,0 +1,16 @@
+da 30112 pass His solitary dance step supports the tentative reading of insecurity.
+da 30113 pass The fox's lost tail becomes a specific drawing and a shared interest.
+da 30114 edit Replace en småsten with en lille sten for an unambiguous singular.
+da 30115 pass The songbook brings the saved petal back to Mia's morning songs.
+da 30116 pass The child's measurements fit the viewpoint and the question is exact.
+da 30117 pass The boy requesting blue starts the shared painting.
+da 30118 pass The crowded tabletop explains the shared wall and the long drawing.
+da 30119 edit The answer adds haste whereas the story gives Kim a deep breath before the last throw.
+en 30112 pass Sharing the edible middles helps Rita and feeds Lena.
+en 30113 pass The present-tense scene shows the jar's light taking human form.
+en 30114 pass The feather restores the broken wing before Peter takes flight.
+en 30115 pass Cat's mistaken sighting sets up Jean's joke at the market.
+en 30116 pass The cat's transformation gives the forest's welcome a bittersweet second meaning.
+en 30117 pass Alex's backward glance sets up the last line and the quoted retort matches.
+en 30118 pass The tapping trick returns as the colors practice by themselves.
+en 30119 pass The answer distinguishes the map box at home from the buried coins.

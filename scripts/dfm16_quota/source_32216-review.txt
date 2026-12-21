@@ -1,0 +1,16 @@
+da 32216 edit The example confession does not identify a real lie since he might also be looking for his brother.
+da 32217 pass The cape catches on the lid and the direct apology acknowledges the intrusion.
+da 32218 edit Frost precedes the winter countdown without explaining the timer.
+da 32219 edit Give a clear reason the cutting is unauthorized beyond the sign and account for secrecy after involving the ranger.
+da 32220 pass The hat and note identify the edible prize and the ribbons guide the return.
+da 32221 pass Reusing the stones for a gathering lets the new setting carry the inference.
+da 32222 pass A glimmer and possible voice leave Mia's claim open and the answer separates sight from belief.
+da 32223 edit The toaster handles only the first two slices on page and the final inference could sound more playful.
+en 32216 pass The month dial and birthday question show how the ceiling device works.
+en 32217 pass The giant's look leaves speech uncertain and the driftwood closes the frame.
+en 32218 edit Explain how the sky light leads behind a tree and avoid a palm-sized portal apparently pulling a whole boy.
+en 32219 pass The second bird is distinguished from the injured one and moving the chair is a small change.
+en 32220 edit The last second is spent taking a breath instead of setting up the shot and the coach lead-in needs a smoother answer.
+en 32221 pass The knee touch and later lap ritual show the kitten choosing to approach.
+en 32222 pass The exhausted winner's admission gives the fantasy a human twist.
+en 32223 edit The first to second bounce transition is too sudden for the stated gradual confidence.

@@ -1,0 +1,16 @@
+da 30368 edit Clarify that Leo wants happiness rather than gems and smooth the closing parallel clauses.
+da 30369 pass The wheelbarrow stays ordinary and the opening question is reproduced exactly.
+da 30370 edit Make the transition from hearing translated birdsong to teaching the alarm call explicit.
+da 30371 pass Straightening her back at the compliment signals pride and the lemon scent is concrete.
+da 30372 pass Skipped lines allow the remembered words to sit immediately under the first sentence.
+da 30373 pass Moon encourages Kim before the large stars copy her and the count shows progress.
+da 30374 edit Reduce the exaggerated moon size in the attic window for a quieter opening.
+da 30375 pass Wednesday slice checks Saturday's loaf and the customer's later experience confirms it.
+en 30368 pass Right turn is explicit and the miniature reader makes the map unsettling.
+en 30369 pass The question is exact and swapping ducks shows a gain in confidence.
+en 30370 pass Shadow keeps dancing while the girl puts on the necklace.
+en 30371 pass Reflected flashlight inspires the solution to the hidden stars problem.
+en 30372 pass Kim supplies the rhythm and Anne proposes the next verse.
+en 30373 pass Blue and yellow memories are distinguished and the song leads onward.
+en 30374 pass Bells precede the sighting and clearing condensation enables the view.
+en 30375 pass The walking request is exact and the reversed pace gives a satisfying ending.

@@ -1,0 +1,14 @@
+en 5648 pass Returning coins releases door.
+en 5649 pass Lunch and exploration grow into friendship.
+en 5650 pass Crown becomes nest after garden destruction.
+en 5651 pass Hinge shadows give key to unlocking.
+en 5652 pass Wet socks confirm journey.
+en 5653 pass Ink replies to missing friend.
+en 5654 pass Waves and towel suit bedtime.
+en 5655 pass Parrot recovers before flight.
+en 5656 pass Time inside orb reveals growth.
+en 5657 pass Ballroom copies Leo's hop.
+en 5658 pass Pilot guides rescuers from above.
+en 5659 edit Tablet location after leaving cave unclear.
+en 5660 pass Tail illustrates first page.
+en 5662 pass Letter's magic powers flight.

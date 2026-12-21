@@ -1,0 +1,16 @@
+da 30472 pass The fence locates the future orchard and motivates the spade.
+da 30473 pass Liv recalls the fort and the father's flag returns as a joke.
+da 30474 edit Calling Signe is itself a choice so the yes or no wording is ambiguous.
+da 30475 edit The mother explicitly calls but the boy's reply is not marked as shouted.
+da 30476 pass The brothers call together but the animal moves the rock.
+da 30477 pass Samuel reads the engine warning before the landing decision.
+da 30478 pass A floating boat beside the forest tent signals magic from the outset.
+da 30479 pass The exact wish is fulfilled by both the song and the story.
+en 30472 pass Rolling up the list sets up the personal memory of the apple peel.
+en 30473 pass The train time answers the years of postponement with a concrete plan.
+en 30474 pass Exact question and the finger falling behind shows growing confidence.
+en 30475 pass Visible tears motivate the handkerchief despite the jester's invisibility.
+en 30476 pass The note enters the moving bus and the hunt remains open.
+en 30477 pass The clown signals the weather and the girl provides the return trip.
+en 30478 pass His answer about the mill shifts immediately to the boats.
+en 30479 pass The full intercepted message matches the cliffhanger.

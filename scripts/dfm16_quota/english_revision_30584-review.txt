@@ -1,0 +1,2 @@
+en 30587 pass The direct sensory question matches both sights and sounds.
+en 30588 pass The reply is explicitly his own voice and the hint stops short of naming the echo.

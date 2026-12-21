@@ -1,0 +1,16 @@
+da 32880 pass The voice calls Liv by name without identifying the speaker or resolving her travel dilemma.
+da 32881 pass The cloud worries it resembles nothing unlike the elephant and castle.
+da 32882 pass Sara tells both parts of the phone scene in first person in two sentences.
+da 32883 pass The friends bring blanket and broom and Kim handles the broom.
+da 32884 pass Rehearsing a greeting replaces the player's preparation to jump out.
+da 32885 pass The knight frees the princess within the tale while Lily uses the key.
+da 32886 pass The orderly line for the snowball carries the man's obsession into the game.
+da 32887 pass Alice addresses her father directly about the feet visible behind the boxes.
+en 32880 pass Anne steers toward the constellation and Kim listens for ringing.
+en 32881 pass Two first person sentences include the matching crooked finger.
+en 32882 pass The owl asks to keep the ball out of the tree and calls it a bedroom.
+en 32883 pass The joke refers to the leaf on the fox's nose protruding from the bush.
+en 32884 pass The quoted question matches both speakers exactly.
+en 32885 pass Direct speech requests help with a collarless puppy before the trip in three days.
+en 32886 pass Flight and kite rhyme across the requested slash.
+en 32887 pass The new friend proposes meeting and Kim promises harder riddles.

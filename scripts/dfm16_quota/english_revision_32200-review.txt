@@ -1,0 +1,4 @@
+en 32200 edit The oranges now have a source but the ending still stops at the hiding game before they actually share lunch.
+en 32204 pass The shifting stone reveals the door but the key proves no deception.
+en 32205 pass The signature clue links the letters to the marked tree and the village benefits directly.
+en 32206 pass The clay dries before painting and the windows answer the shortened question.

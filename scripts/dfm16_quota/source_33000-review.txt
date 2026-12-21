@@ -1,0 +1,16 @@
+da 33000 pass The uncertain sender is preserved and Jean asks for both identity and location.
+da 33001 pass The bubble bursts at the summit and the steps light the stones.
+da 33002 pass Yesterday's lie gives the warning about purity a concrete personal meaning.
+da 33003 pass Three sentences preserve the farewell and the shift to Rita's voice.
+da 33004 pass The greeting and the moat account for the missing crown in character.
+da 33005 edit The crew recognizes a century-old vessel but the link between the two recorded pranksters and the ongoing distress call needs support.
+da 33006 pass The bow and question turn the invitation around with the first snowflake.
+da 33007 edit The antenna's position under the lid is unclear when the robot is between boxes.
+en 33000 pass The nested tale and the train and jasmine details fit the virtual street.
+en 33001 pass Two sentences carry the dawn return and pearl into the son's voice.
+en 33002 pass The spoken invitation brings the red boat and grandfather together again.
+en 33003 pass The old woman's final admission directly establishes the bell ringer's identity.
+en 33004 pass The catch-up answers the rule about linked hands at the line.
+en 33005 pass The named pressed flower and the book are both explicit.
+en 33006 pass The tail hints at the fox without naming the guest.
+en 33007 pass The sign names the seashell bed and pays off the mermaid's earlier sleeping arrangements.

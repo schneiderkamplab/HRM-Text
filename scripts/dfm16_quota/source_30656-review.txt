@@ -1,0 +1,16 @@
+da 30656 pass The advice from practice explains the inside gap and the crowd returns at the end.
+da 30657 pass The hippo's wish leads to the painted door and the colors match.
+da 30658 edit The queen announces her secret through translation without acknowledging the change.
+da 30659 pass The first rabbit asks for company and the quote matches.
+da 30660 pass The dog's ears suggest an explanation without asserting certainty.
+da 30661 pass The apple on the zipper recalls collecting without explaining the absence.
+da 30662 pass The approaching footsteps leave the escape uncertain.
+da 30663 pass The shared tune draws the guard away at the precise time of the theft.
+en 30656 pass The imagined loss explains the call and the ear confirms recognition.
+en 30657 pass The returning waltz and flute bring the dance to the village.
+en 30658 pass The teacher sets the challenge and the girl demonstrates the answer.
+en 30659 edit Show the shed owner's refusal when the children notice the matching crowns.
+en 30660 pass The cloud's smile motivates the rhythm before the whole sky joins in.
+en 30661 edit Alex has gone to the office but the ending says he is still on the dock.
+en 30662 pass The claw suggests the same game of tag but the answer stays tentative.
+en 30663 pass The shared story carries the letter forward without settling the father's fate.

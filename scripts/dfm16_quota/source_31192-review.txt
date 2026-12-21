@@ -1,0 +1,16 @@
+da 31192 edit The sound clause lacks a subject in the Danish request.
+da 31193 edit The placement of the violin after the concert hall makes the sentence awkward.
+da 31194 pass The hiccups during the hunt make the later mix of feelings credible.
+da 31195 pass The dwindling water dates frame a concrete final memory of rain.
+da 31196 pass The stationary planter gives the broken car a purpose and the cress haircut is playful.
+da 31197 pass The question from the oracle shapes Lena's first words and the seven years belong to the brothers.
+da 31198 pass A rook taking the queen beside a cornered king sets up a plausible smothered mate and the reply matches.
+da 31199 edit A tiny shell casting blue on every elephant's nose strains the otherwise grounded ending.
+en 31192 pass The bells call the dogs before the knight has his boots on.
+en 31193 edit The cloud race arrives abruptly after the memory without placing the scooter there first.
+en 31194 pass Stroke count measures progress and the forgotten count gives the coach a final exchange.
+en 31195 edit He offers to open the window but the action is skipped before the butterfly flies outside.
+en 31196 pass The moved bag invites silent company and the empty swings recall his son.
+en 31197 edit Turning in place to make more angels would erase the first impressions in the snow.
+en 31198 pass The humming sea connects the whale's guidance with waking on the beach.
+en 31199 pass The familiar bicycle cue brings out the dog and the raised ears confirm it.

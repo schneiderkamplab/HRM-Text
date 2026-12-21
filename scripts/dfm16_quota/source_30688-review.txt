@@ -1,0 +1,16 @@
+da 30688 edit The follow-up asks why but the task is detail and the red scarf is only implied.
+da 30689 pass The monster's words match the single requested quotation.
+da 30690 pass The three roles stay distinct at the cliffhanger.
+da 30691 pass The invitation to sit leaves forgiveness open.
+da 30692 pass The oak's slow count is grounded in the closing letter.
+da 30693 pass The drawer explains both discarded objects and the marble's appeal.
+da 30694 edit Specify that the timer triggers a sequence of pictures.
+da 30695 pass The prince's reading creates the echo that supplies the answer.
+en 30688 edit Give the sheep search a short resolution beyond the answering calls.
+en 30689 pass Three distinct roles and a vanished rainbow support the open ending.
+en 30690 pass The firefly suggests a connection without settling the dream question.
+en 30691 pass Emmanuel's complete two-sentence reply is exact.
+en 30692 edit Show Mia actually posting the letter as requested.
+en 30693 pass Being heard on the first day motivates the invitation on the second.
+en 30694 pass The oak and firefly each have a distinct role in the second letter.
+en 30695 pass The rewritten riddle is verbatim without Lily's answer.

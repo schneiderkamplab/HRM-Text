@@ -1,0 +1,16 @@
+da 31008 edit Show how the hook stops the bubble rolling away.
+da 31009 pass Holding the reeds apart gives the turtle a clear route back.
+da 31010 pass The crooked ear links the vision to the missing bear.
+da 31011 pass The earlier tumble explains the lighter touch in darkness.
+da 31012 edit Make the island's treasure visible on the map and smooth the final location phrase.
+da 31013 edit Match the singular downstairs neighbor and explicitly show the shared meal.
+da 31014 pass Two runners pass while she helps her friend and he supports her in turn.
+da 31015 edit Smooth the crew description and establish why the pirates follow the probe.
+en 31008 pass Mia directs the rescue from the cabin and the video closes the story.
+en 31009 edit Replace the unfulfilled opening idea with the map and show them correcting their course.
+en 31010 pass The unanswered call makes the visitor's isolation more painful.
+en 31011 edit Clarify how the narrow painted path can take her foot.
+en 31012 pass The repeated introductions and the hat gift reward the exact question.
+en 31013 edit Make the neighbors recognizable in the painted crowd.
+en 31014 pass The reader physically bridges the crease and then turns the page.
+en 31015 pass The transformed friend supplies a model for the first spiral.

@@ -1,0 +1,8 @@
+en 8704 pass Empty chat and welcoming gesture show contrast.
+en 8705 pass Lost gem offers new hunt and quiet finish.
+en 8706 edit Game repeated awkwardly in one sentence.
+en 8708 pass Invitation returns encouragement.
+en 8709 pass Magic door grows to fit friends.
+en 8710 pass Rescue crew works while children watch at distance.
+en 8712 edit Two nearby uses of cleared and mixed quotation marks.
+en 8713 pass Familiar faces deliver haunted twist.

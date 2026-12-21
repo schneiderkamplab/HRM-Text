@@ -1,0 +1,10 @@
+en 8376 pass The sprout answers her wish for speed.
+en 8377 pass The paper sky makes a memorable way out.
+en 8378 edit She reaches for stones but never clearly picks them up before returning them.
+en 8379 pass Returning the fish earns both a friend and a guide.
+en 8380 pass The rose tells an actual garden tale.
+en 8381 pass The matching maps bring the old friends together.
+en 8382 pass The remembered rhythm leads to his name.
+en 8383 edit The shovel is still raised after the trip back to the village.
+en 8385 pass The dragon candles give the campfire audience a joke.
+en 8386 pass The bike and bridge make a concrete invitation.

@@ -1,0 +1,16 @@
+da 32824 pass Anne accepts the flight and offers a subsequent snowmobile ride.
+da 32825 pass The two recollections tie the platform image to his own honeymoon.
+da 32826 pass The red scarf is the single object linking sun and moon.
+da 32827 pass The boy acts out the cat's chase and falls into the basket himself.
+da 32828 pass Anne asks the neighbor to help replace the arm he tore off.
+da 32829 pass The sand in the crab's eyes explains the need to release the shell.
+da 32830 pass The children vanish at dawn while their laughter persists among the stalls.
+da 32831 pass Leo complains about his soaked chair and requests a towel in the established letter format.
+en 32824 pass Leo asks to catch the mouse before the cat offers him a turn.
+en 32825 pass Both the kneeling position and the gaze into the pond precede the splash.
+en 32826 pass The king was concerned with the appearance of weakness.
+en 32827 pass Present first person preserves the fading faces and the loosened grip.
+en 32828 pass Resetting the car for another run suggests another child might use it.
+en 32829 pass The robot claims reduced weight while Samuel objects to deception.
+en 32830 pass The stranger guesses five and discovers the hidden sixth leaf in first person.
+en 32831 pass Eight words warn that eating the fruit causes floating.

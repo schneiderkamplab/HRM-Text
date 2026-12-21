@@ -1,0 +1,16 @@
+da 32272 pass The count sets up the visitor's turn and the object is unambiguous.
+da 32273 edit The possessive for the birthday could refer to the musician and the drum's origin invites clarification.
+da 32274 pass The dog follows the detour and the winner's choice extends the chase naturally.
+da 32275 pass The childhood voice offers a clue while keeping the story open to both readings.
+da 32276 pass Time pressure explains the single warning and the quotation matches exactly.
+da 32277 pass The landing on a printed planet makes the translation memorable and the box is identified.
+da 32278 edit The answer adds a road edge where the story simply says the road vanished.
+da 32279 pass The hiding place makes a gentle joke and the boy explicitly calls to the others.
+en 32272 pass The moving dotted line connects the guide to the mapping tool and the sky color is direct.
+en 32273 pass Her confession and voluntary singing support the qualified interpretation.
+en 32274 pass The drawing gives the wait a purpose and the color contrast pays it off.
+en 32275 pass The griffin returns the favor without needing its injured wings.
+en 32276 pass The tiny scale supports the leaf shade and the coat seam is explicit.
+en 32277 edit Make a show sounds less idiomatic than put on a show for the skater's invitation.
+en 32278 pass The empty half of the stage suggests a missing partner and the joke feels personal.
+en 32279 edit The napkin eyeholes alone do not make a recognizable snowman on a shirt.

@@ -1,0 +1,16 @@
+da 31880 pass Five pieces account for the dog and its four legs.
+da 31881 pass The humming key bridges the garden and meadow.
+da 31882 pass The final blink plays out the fairy's exact explanation.
+da 31883 pass The gathering makes the metaphor clear without spelling it out.
+da 31884 pass The fall belongs unambiguously to the earlier writer.
+da 31885 pass The remembered kindness motivates the warning.
+da 31886 pass Rita's playful reply makes the beginner welcome.
+da 31887 pass Two recognizable voices give the spell a personal cost.
+en 31880 pass The scarf pays off the example of the hidden boat.
+en 31881 pass The deer distracts the men after the spy learns the time.
+en 31882 edit Wasted time and hopes sounds awkward and repeats the earlier frustration.
+en 31883 edit Newly powerful man feels stilted at the pivotal moment.
+en 31884 pass The bug wins the game on the dinosaur's nose.
+en 31885 edit The opening pronoun could describe the shadows or trees.
+en 31886 edit Balance of giving sounds abstract and unnatural for a threat.
+en 31887 pass The cake gives the friends a concrete way to include Kim.

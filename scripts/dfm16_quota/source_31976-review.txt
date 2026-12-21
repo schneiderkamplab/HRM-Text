@@ -1,0 +1,16 @@
+da 31976 edit The answer says she writes but the ending shows her finding a pencil and speaking.
+da 31977 pass The painted pair gives the stranger's promise a second possible meaning.
+da 31978 pass The first name in the book gives Jean a place to start and the quoted request matches.
+da 31979 pass The two pinecones connect the moss to the imagined moon trip.
+da 31980 pass The stone in the shoe gives the return a physical sensation.
+da 31981 pass The driver answers with a joke before the splash and the quote is exact.
+da 31982 pass Rita organizes two visitors per day and the teacher joins the queue.
+da 31983 pass A figure at each window suggests the friends' planned voyage.
+en 31976 edit The others Mia goes to fetch are never introduced and could be confused with the thieves.
+en 31977 pass Humming before entering the classroom demonstrates the fairy's quoted promise.
+en 31978 edit The shoe's final location under the piano is never shown in the visit.
+en 31979 pass The coach's sign refers to the original mistake and acknowledges the cookies.
+en 31980 pass Grace redirects Flex to the beat and his boots help the other robots dance.
+en 31981 edit The matching moon and star need to be identified as the stolen pair before the inference.
+en 31982 pass The makers' words are distinct from the teammate's later invitation.
+en 31983 pass The napkin cushion and invitation to tell a story make Anne welcome.

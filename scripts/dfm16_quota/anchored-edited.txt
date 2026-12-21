@@ -1,0 +1,23 @@
+da 30049 pass Amulet lights return after crystal found in hollow tree.
+da 30051 pass Potato errand resolves missing leader and markings support answer.
+da 30052 pass Stage call explains urgency and finger callback works.
+da 30053 pass Poppy reply grows into wheelbarrow of mail.
+da 30054 pass Sheet caught before rain and ball floats afterward.
+da 30055 pass Pencil acts and seven minus three works.
+da 30057 pass Rabbit leads to buttons after map turned.
+da 30058 pass Paper airplane carries playful solar reply.
+da 30059 pass Low tide reveals sandbank as instructed.
+da 30061 pass Image of future dance fulfills magical promise.
+da 30063 pass Soil removal precedes failed ring.
+en 30048 pass Needle leads to gold before ghost vanishes.
+en 30049 pass Gingerbread star travels home from future.
+en 30050 pass Match illustrates solution to riddle.
+en 30051 pass Long reach earns robot an orchard home.
+en 30052 pass Stargazing wish follows campfire story.
+en 30053 pass Siblings recreate lemonade tradition.
+en 30056 pass Flight is purpose and feather is means.
+en 30057 pass Time puzzle leads to grandfather on red bike.
+en 30058 pass Goose honk echoes lost friend's joke.
+en 30060 pass Breeze grants imagined flight from worries.
+en 30062 pass Reflective path helps children get home.
+en 30063 pass Restored necklace leads to safe channel home.

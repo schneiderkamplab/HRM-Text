@@ -1,0 +1,16 @@
+da 30976 pass Listening for the swallows lets the slower bird play on foot.
+da 30977 edit Introduce the cooler before using its lid and clarify the bump in the blanket.
+da 30978 pass The three-letter clue supports a restrained imagined greeting.
+da 30979 pass The creature's wish to play turns the prank into a shared game.
+da 30980 edit Make the suspected animal explicit and explain why the sound follows her.
+da 30981 pass The real roof gap becomes part of Bilal's story.
+da 30982 edit Show the ships docking before the guests arrive with cake.
+da 30983 edit Smooth the list of wishes and clarify how Kim dances to the song.
+en 30976 edit Introduce the boy in the question and avoid holding hands while flapping wings.
+en 30977 pass The willow makes the old direction meaningful again.
+en 30978 edit Extend the rediscovery from Lily to the villagers as requested.
+en 30979 pass The beetle rescue costs Lily time while the song fades.
+en 30980 pass The new kitchen floor gives her a way to carry the village dance with her.
+en 30981 edit Avoid the implication that the flying parrot has not seen a blue sky.
+en 30982 pass Three waves give the opening line its beat and the quote is exact.
+en 30983 edit Explain why a deceptive pirate would leave a signed confession and why it was overlooked.

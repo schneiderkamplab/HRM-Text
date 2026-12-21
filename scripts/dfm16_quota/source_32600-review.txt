@@ -1,0 +1,16 @@
+da 32600 pass Quiet company after cheering Kim supports the robot's wish for friendship.
+da 32601 pass Sunflower centerpiece and green soles recall grandmother's party.
+da 32602 pass Crab asks about seaweed after tasting salt and bath joke fits.
+da 32603 pass Apology and correction distinguish grief about knight from sibling argument.
+da 32604 pass Comb clue and tangled hair motivate solution and answer is exact.
+da 32605 pass House and boat trade dreams and yellow curtains are explicit.
+da 32606 pass Stuffed astronaut and pillow landing support Lily's role.
+da 32607 pass Volume linked to distance and listening at bark verifies source.
+en 32600 pass Paired carvings reunite the voices and Mia touches the heart.
+en 32601 pass Splash frees spoon and river carries boat just across line.
+en 32602 pass Shared ambitions and table in the sketch support gentle romantic inference.
+en 32603 edit They lie down to sleep but wake sitting and the knee tickling is hard to picture.
+en 32604 pass Library proposal clearly Kim's and the plan replaces digging.
+en 32605 pass Sky scale callback and shell colors support the art detail.
+en 32606 pass Nut clue makes earlier exchange with squirrel useful.
+en 32607 pass Rhythm starts recovery and José explicitly carries the tune home.

@@ -1,0 +1,4 @@
+en 32185 pass Paper stands let paintings mark locations on Alex's map.
+en 32189 edit Two consecutive separately quoted speeches from Anne read like a change of speaker and same riddle lacks a clear referent until later.
+en 32190 pass The waking recollection stays distinct from a real accusation.
+en 32191 pass Both the king's declaration and Mia's counterexample are explicit.

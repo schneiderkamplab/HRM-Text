@@ -1,0 +1,6 @@
+da 33016 pass The storage location and the harbor master's role are both explicit.
+da 33017 pass special-style Højt og helligt gives the promise a formal ring before the shoelace punchline.
+da 33018 edit The new common-gender skodde leaves the old pronoun det with an unclear referent.
+da 33019 pass special-devices The full quoted sentence now matches the story and conveys difficulty speaking.
+da 33020 pass special-content Only the planting sentence is returned and both roles switch correctly.
+da 33021 pass The book enters the pocket explicitly and its applause is easy to picture.

@@ -1,0 +1,4 @@
+en 5115 pass Cabin window reveals a nursery instead of gold.
+en 5117 pass Repeat visitors explain the restaurant's success.
+en 5118 pass Tracks lead to a convincing rescue and relieved whisper.
+en 5119 pass Childhood drawing makes distant transmission personal.

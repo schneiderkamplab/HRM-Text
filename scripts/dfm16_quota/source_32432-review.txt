@@ -1,0 +1,16 @@
+da 32432 pass The red door and steep street provide two concrete clues to a forgotten home.
+da 32433 edit Repeated flying verbs and two nearly identical cupboards make the lamp's route cumbersome.
+da 32434 pass The stream leads to a waterfall and the shell keeps Mia in water until she has wings.
+da 32435 pass Warm boots give the wish a cost and the widening bench extends the gift to visitors.
+da 32436 pass The kitten turns battle into play and the sword left behind implies his choice.
+da 32437 pass Reading the tiny print gives the rabbit a role alongside the climber and lookout.
+da 32438 pass Rising air accounts for the glide and the early summer makes a fitting fairy tale ending.
+da 32439 pass Four more butterflies join the first and the cold coffee shows how long he watches.
+en 32432 pass The hollow log adventure is funny enough for the eagle to want another telling.
+en 32433 pass The tiny pouch is explicit and the stick reveals the candy at the end.
+en 32434 pass The little brother invents the baby dragon's identity from the squeaky ball.
+en 32435 edit His sister recently asking for help conflicts with two years of no conversation unless the request is written.
+en 32436 pass The Bent Fork gives specificity to a private game without explaining the absence.
+en 32437 edit A regular snorkel mask should not appear to allow underwater breathing without a clear magic cue.
+en 32438 edit The actor question gives away Samuel and asks for a person when the more useful detail is what he carries.
+en 32439 edit Leaving a comet then seeking a separate ship is unexplained and the route into the woods lacks a reason.

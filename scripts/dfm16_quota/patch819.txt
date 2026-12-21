@@ -1,0 +1,10 @@
+en 7434 pass Returning secret completes opening ritual.
+en 7435 edit Adjacent promised tags sound redundant.
+en 7436 pass Count makes new record concrete.
+en 7437 pass Letters visibly carry invitation and title works both ways.
+en 7438 edit Trailing fin modifier appears to describe Leo.
+en 7439 edit Stray comma after reeds.
+en 7440 pass Opening gates answers king through action.
+en 7441 pass Three turns motivate magical transport.
+en 7442 pass Niece echoes uncle at feast.
+en 7443 pass Invitation explains hidden letter.

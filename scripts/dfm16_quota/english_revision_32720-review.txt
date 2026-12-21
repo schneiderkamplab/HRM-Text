@@ -1,0 +1,2 @@
+en 32725 pass The report corrects the generalization with two observed groups and preserves their numbers and locations.
+en 32726 pass The warning retains all three words and the dash behind the tree while the delivery changes.

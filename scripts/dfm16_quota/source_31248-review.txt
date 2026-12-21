@@ -1,0 +1,16 @@
+da 31248 edit Introduce the need for a new quilt and let Mia start the promised story.
+da 31249 pass The drone breaks down the route and gets the final word.
+da 31250 pass The dark sail helps against the watchful storm and the unseen coins clink.
+da 31251 pass The last question implies the boy wanted company.
+da 31252 pass The double peak connects the first vision and the flight.
+da 31253 edit Show how the new tail reaches the bird.
+da 31254 pass Replay reveals the matching helmets and mistaken identity.
+da 31255 pass The returned wave provides a restrained answer to feeling invisible.
+en 31248 pass Her handwritten milestone gives the clearing its meaning.
+en 31249 pass The daisies and the bridge stand for his two gifts.
+en 31250 pass Exact sentence explains how the riddles provided cover.
+en 31251 pass Rita's apology and jam give Anne a choice about sharing.
+en 31252 edit Specify the right pillow and make the chair clue location unambiguous.
+en 31253 edit Name a purple ingredient or a visible purple result before the call.
+en 31254 pass The fishing memory shows his mood changing and the full reply matches.
+en 31255 pass The huge ladybug draws her eye to the leaf.

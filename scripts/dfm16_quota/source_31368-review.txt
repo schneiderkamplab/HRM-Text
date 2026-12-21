@@ -1,0 +1,16 @@
+da 31368 pass The wind dropping offers an alternative explanation for the witch's apparent power.
+da 31369 pass The ferry closing shows the cost of the prank and blowing the boat makes amends.
+da 31370 edit The bee clapping all six legs while perched on the wand needs to take flight.
+da 31371 edit The first match dribbling description is awkward and the finish of the new corner is left implicit.
+da 31372 pass Father's oversized boots explain the trail and the last joke about feet.
+da 31373 pass The joke falls flat until the ant carries off the mustache.
+da 31374 pass The library already supplies books and the fairy helps Leo sound out the pirate word.
+da 31375 edit The old map is covered by the new one and the class never sees where the original route would have run.
+en 31368 pass Last Tuesday sets up a comic contrast with the dinosaur expedition.
+en 31369 edit A folded letter rising through seawater needs an underwater material and delivery mechanism.
+en 31370 pass Drawing on an envelope brings the imagined flight back to Earth.
+en 31371 pass Asking for authorship risks the friendship and makes courage costly.
+en 31372 edit His own reflection stepping out of hands is ambiguous about the copy and the location of the second alien.
+en 31373 edit The friends need openings to put the sled gates in and packing them in snow makes them hard to open.
+en 31374 pass The two confessions lift the boat in stages and lead naturally to a dance.
+en 31375 pass The mother supplies the tune and the dragon gets a gently comic chorus.

@@ -1,0 +1,11 @@
+en 5560 pass Handmade broom wobbles and birds guide descent.
+en 5561 edit Mixed quotation styles in market dialogue.
+en 5563 pass Quill's greeting gives room a history.
+en 5564 pass Scroll appears on the seeker himself.
+en 5565 edit Mixed quote marks and unnecessary comma before until.
+en 5566 pass Orchard test shows fruit picked intact.
+en 5567 pass Local expedition echoes faraway dreams.
+en 5568 pass Sideline observation helps teammates score.
+en 5569 pass Wave carries shell home.
+en 5570 pass Starfish offers specific guidance after dance.
+en 5571 pass Kitchen light confirms choice after remembered offer.

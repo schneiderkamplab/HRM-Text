@@ -1,0 +1,4 @@
+da 5552 pass Fortællingerne giver trøst og tænder lys.
+da 5554 pass Nøglen åbner porten før de går ind.
+da 5560 edit Gentager både igen og jollen i slutningen.
+da 5561 pass Ankeret identificerer fiskerens lykkemønt.

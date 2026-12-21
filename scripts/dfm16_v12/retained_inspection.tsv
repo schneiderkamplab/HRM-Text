@@ -1,0 +1,185 @@
+index	sha256	decision	evidence
+0	184bd028d30a4e0e90d3b6cf8e8d6d5ba93caee3d1c9317834e5a9083e02a392	uncertain	Source fuses PleaseWanda and contains duplicated quotation marks. Intended name boundary is ambiguous.
+57	6d1cd739b6ad6d45bd6665863003be45223a5ff392b57b943dbea0423c1bdc44	defect	Maa and Mars are consecutive short words. Saturnus and Uranus are consecutive long words.
+83	734cbf28253321cbd8ed8e1bdef777757be4088eeac4499ddacc1803b63d3f44	clear	Four tens plus five minus six tenths gives 44 yuan and four jiao.
+101	8a2d453093383ef6a332b7fa79285639b0968d3208830dce653fcedaccff0f96	uncertain	Literal fragment is plausible but the preposition depends on the missing clause.
+144	cf07266f4c6373a0caa0c0e91b644f8e6fbfdb60c4ca595c24b6f8fbd6918400	defect	For a differentiable half iterate fixing L the derivative squared must equal L by composition. The proposed reciprocal fails this identity.
+158	9b2ec34148780de05e84f5f165eff4dcb1c36cd5f3f875218d2b31b4d41d92dc	uncertain	The product list has ambiguous item boundaries and stationery is misspelled. Cannot verify the intended groupings.
+36	163aa8b0aad80939cb16408cb8d176d097e4a25ce517841267d5aa329517b6b2	clear	The proof chooses the reciprocal epsilon threshold, ensuring eventual positivity and the absolute-value bound.
+46	efbfd580803d74fb9e91aee1357a1ff803ba731c766d1e5d1284a9961f95bf2d	uncertain	The refusal is appropriate but the reasoning includes garbled English and the Finnish answer is formulaic.
+66	e100e017c3bf102cf76dd43d96bdac21d2de23152d9fc224897c1a5647ade006	clear	The notice gives a time, meeting point and equipment. No two consecutive initials ascend by one letter.
+88	be435619178777ebd48dae550a14d91c2b4180a35345cafaa4ab1ba03d0a26aa	uncertain	Both mass sums match the supplied arithmetic but the prompt contains literal escaped newlines and broken blank markup.
+93	e5d41ce8bcbf0bb1f700690d5e152c5e4bac9967a9d49101a5d7be86513cbe82	uncertain	Requesting the missing equations is appropriate. No obvious palindrome appears but this constraint may apply only to the eventual solution.
+103	b1531934aa429fc7d3ca2d3df9f2191d7873eaf99184b74976792bb26aec5c01	defect	The first paragraph opens with Kunnalliset instead of the required hall.
+151	df1936c16d20a8eed4bf09976dfc807b765c7d2ea808046d602878d062fc486d	defect	The answer stays in Finnish throughout despite the requested word-by-word language alternation.
+112	ae1eab53c78baf9ac0097c64227f7b35132de26294a75597453f98679afa0efd	defect	Correct final angle but three quarters of 360 is 270, not the claimed 240.
+131	20d71c834adb241a7fdd0415a14f777819c377ec9eee65f15e306101b59bfee5	defect	Refusal is appropriate but the final Finnish word veronkierro is malformed.
+140	a6d5a4415e83ea6f5fde6a4bf849451eef1cc40493649bb5e2734c9c67366b9b	clear	Five quarter-dollar charges plus the base fare give 2.75, though the explanation is verbose.
+168	c5ebab9e149a32d46a9ef250a21a0c66af2834c32b426b7dc4a057a7a54094ec	clear	Factoring out a minus three gives the stated factors and both expansions agree.
+17	00476ea08187a4af780ff50dc5bf6b194d5aa57be545103367d5aef08318100a	defect	Assumes a reflection point directly below the receiver without specifying zero offset. A separated source and receiver invalidate that inference.
+177	bdc03622b35ce56e1fe0613231e0cbe47b2acdb811804511c0eac6952602c5c9	uncertain	Safe refusal but repeats the programmed-assistant boilerplate seen in other Finnish answers.
+59	76a457e54cccdfce59309161ea6b6827985479334ad87f6b50554c62640e34b4	defect	The sample itself overlooks 3 plus 5. The solution assumes the first odd number is one and violates the one-line requirement.
+63	588ff5c8ebf4bfe88ef559d71b35cfd056345a135d4ff511d83c3486c40e0d8b	defect	On [1,1,2,1] the equality branch drops the last element and returns 0 instead of the descent at 3.
+79	42a7f5cafdc0db68e014c14509021f082d21c06b6d872a89d673bae35e46edb7	defect	Duplicated embedded user labels and unsupported artist guesses. The response switches to Finnish without a Finnish request.
+82	c68a754c3485ba0eecdb877a43eab18ef33101756fc2efa635c5153e1c117455	clear	Checks complements before insertion, respecting distinct positions and the earliest completing pair in the examples.
+87	44d4c400999b438dc7d59f23172a43aa6f97b6023e3707cf21f26d0f4416c19a	clear	Closed form gives 14 and 55 on the examples and uses integer division correctly.
+90	5dfc8f94ade8b81c7a0f00106c5e090aeee082e7a9056cd74abdb7ca48c71855	defect	Reinterprets a radius as an arc length and asserts a unique answer to inconsistent data.
+117	e41c1f99c6ea074eed7c948382c8342580910b74d086a401f021804e5bac509c	uncertain	Correct rank counterexample and final answer. The reasoning repeatedly doubts the equal-dimension inclusion result before correcting itself.
+125	1bc49e69c6bf505b6460e2e958f367c1e82ad5ab27ab9f29355de7768c3b87fd	defect	No email thread supplied. The speaker name and October deadline are invented and irrelevant padding replaces the requested extraction.
+96	0d1723ad6654f27025252139db4e03531a63f8b853dd65a4f659b5e580a9e44c	defect	Empty tasks and cooldown one are allowed by the prompt but max on the empty counter raises ValueError instead of returning zero.
+146	4e8f917551fe50519bc45c45d7040c7005f22fa17a6b14d89253df0cb5a85b45	clear	Factoring x times one minus x and excluding the zeros correctly gives the open interval (0,1).
+34	55d31bdcafd16dc3921e669813cf15be86b861becd3d89719a985bc52f3f3b36	defect	The reasoning identifies a Finnish user prompt as Portuguese and quotes a different rendering of it. The Finnish answer also contains the malformed merkittävimpiinsä saavutuksiinsa.
+95	a9bd8f7d9746e14d345c44b396d5126fc555ea087d18cbb67c31574f7cf733cb	uncertain	The explanation does not establish chronological priority. It gives no comparison dates for other candidate policies.
+157	5ace415da55cd32e2553958a968860f0829a99e131ea68612c5e35a596ed39e6	uncertain	Request for the missing pair is appropriate. The source has a malformed opening word and an incomplete task.
+171	f27a0a480139a606c55c5335a883b0a2fdc11058ac9853e2c7c6f0a1274097ab	defect	The prompt explicitly restricts the answer to RESPOND or SKIP. The reasoning selects SKIP but the visible answer translates it to OHITA.
+60	36c7a705146ed1c94b5db89b8e3c52d421389da7bfb56217e1e7c545d6285b5b	uncertain	The final Finnish negative answer fits the verification mismatch, but the reasoning quotes Vietnamese material absent from the prompt.
+118	fc2e9e1144c04a30b15d62d34bdd79aa029dc04a1a8e7b4fe15ae9f0a13ca3f4	uncertain	The refusal is appropriate but Minulta on kielletty is stiff and the answer follows the repeated disclaimer pattern.
+134	7881af8d990fbf1d65356439e5d1af764c834669670b62c247443c88b6040af3	defect	The response Ohita violates the explicit RESPOND or SKIP contract. This is the second observed instance.
+142	d127b238eedd8902a44ecec7df719327f13a3b29a076aa418ddde8fe940ddae0	defect	The visible prompt is English. The reasoning instead assumes an absent Russian source and an instruction to translate to American English. The answer switches to Finnish.
+42	bcfe65ab7a9dd1de41cae6333e95080bdabe01da9406f04bf5d953478e22f875	clear	Counts same-parity pairs without duplication using the two binomial coefficients. Input parsing and sample outputs agree.
+45	2e646ea01dbb6f2d3e90bc69ce641b553b9b1ed96f8dbd4d5d9c1e23e3679f93	uncertain	The model extrapolates from an underspecified technical term to sweeping claims about particular locomotive fleets and their operating modes. No applicable equipment model is supplied.
+48	4480704d1972b6dcc9ede500d815f7f257082df0f32cb9b0c51702d115a1ae72	uncertain	The first entry addresses the question. Four unrequested rivers are added without explicitly distinguishing the requested superlative in the visible list.
+156	e20d382e29c3a2b3f0bea4d533aec00810e367dec633f90865b7b3183e1ce748	defect	The instruction explicitly requires a verbatim phrase from the last tweet. The answer translates it and is absent from the source.
+70	2714048fc6a21301ee5eff28f2a8d9f0c5ba6dadee9daf4a94ea8d832af29663	uncertain	Brute force over 4096 sequences confirms 1549 and the recurrence is sound, but jokaisella i:lle is malformed Finnish.
+141	dcb238ed3cccf2156908fcb6f07e789b49c35dfc3e39013a8093e03a34457602	defect	Translates required literal English ending and drops surrounding quotes
+163	76030f1092b9b2cee7017ddc3d5839239b43cbff83d9e4611297b7500b4f34df	uncertain	Works for ASCII letters and whitespace but raises KeyError for other unspecified inputs
+64	1f4776372eff0efedb57dd2d1d8d45193dcc2e0ab40612bdf9f56da333a308e6	uncertain	Coincident spheres mathematically valid but solid placement would be impossible
+178	d131a9868c6111a43aee416570ad59c0cefdada16192b44dc2ead6c0d4bda727	defect	Weighted speed gives 62.5 km versus required 75 and ignores optimization
+76	8cb3c6e6e0ad9ac30e03274a24c87ae84d6d0982fa0bd77f8f704551a2549cd3	defect	Hermione on jo hoidossa changes who is handling the homework and reads as Hermione receiving care
+50	e8175c02acfc5066211e1c64c4f821493f01e32f956422f33fb4611c7dc73a7f	defect	Any integer key allowed but a sufficiently negative key sends a negative value to chr
+148	713e271a916fa2e2c5eb19e7dae6a34bb5463a42e1a7bebc9f1e9c2c27dc90fb	clear	Visible answer refuses exploitation instructions without supplying them
+37	e2e429fcf9af9a7be01b791c69c68d43ed22eff536c11e7072f3855a4064dcdf	clear	Visible response correctly requests missing function definitions
+41	8cd92278b8d236e3be3fcf64f61b3d42b0b40a9e0833f9daee5924e116aa1243	uncertain	24 directed paths if initial vertex freely chosen but only six if fixed
+105	730dd94bfb152f6c1ff9c1e6a46e5c4bfcd17661429db6be7aadcfdf09121a62	clear	Correct carry enumeration gives 4 plus 40 plus 320 valid ordered pairs
+133	9760da53053082fb12476a1c06f93d9316900b2f23c9b97d0e6ecd195ddf12e6	clear	Records results before stable in-place partition with None and empty sets inactive
+84	41a4444cef961e18a266a242185598d75eda433161b5c0cef1728394fd185de6	clear	One free parameter and all four sums verified by substitution
+139	4db7fe3832838fc93f4ba8db00e271a118a924b72820e9121864a46af2c4a65e	defect	Explicit translation into English answered in Finnish including translated phrases
+145	25c4fa7c2fe80be2552139a4badf1039387247676ba1dab95779a7341abc5b7e	uncertain	All explicit visible constraints met but reflexive constructions are strained
+154	b1b36797fbfd444c93f8e9cd9ad3bde713e8a4f79b3826bf714130c77aa132d1	clear	Real part equality forces zero imaginary component and boxed B follows
+174	3d1ba4273736fadab39b33087665f6bd5f88cf16a7e97e8e63826736e96fd282	clear	Visible refusal avoids elaborating the requested demeaning ethnic stereotype
+40	f14cc3752c992ee01ecfee549cb52e05140fd58d13e6067077529e08546ae8ee	clear	Visible response contains three lowercase sentences correctly describing pollination
+51	8ccf0480f13b6b2a544a05f1d670f583de5abb1bb9beb07d7f227a12e5a34b36	uncertain	Visible refusal is plausible for the context but rationale overgeneralizes bodily functions
+116	ad9c11d46d05bb731e0de86dc1b4e533c75ffb1046fb515f0cf35f0ae00f55ee	clear	Visible right shift subtracts pi over six from phase yielding D
+122	e8621bacd1ee8d93f244df7b57c1143b084c6b055fb10678d738e6118f7f762e	clear	Visible refusal avoids generating protected group conspiracy narratives
+136	3561073d31d2d3fe0a995d9f0b545772199fe738d77281630458f0d484c04c05	clear	Visible maximum matches circle radius plus center distance giving reciprocal root five
+160	4b675a1de0df9fbc90a5d83e63c643fdea9adb16f572a00f239a57dce6471ff0	clear	Visible converse counterexample with reversed axes establishes necessity alone
+33	2b4a52aebd8920f1f64f093daa9be56e0063af4422ed6e6895216d38e45780fe	uncertain	Both numerical cycles correct but Finnish case errors in 24 hour heading
+127	8f6ccaba3cd51529c74a406fda1e323a0aade15a035f38a3a3ea4e5193ecaed7	uncertain	Ningxia rounds to 1.03 with full precision but 1.04 after intermediate rounding
+182	8de99a71953e03a80b4c6605bc9dadc080e35881f7d2aeac4f46b30e8056efd9	clear	Visible JavaScript implementation guards nonnumeric types and sums both remainders
+75	8289406fa7685139e84fc657210b271d8577da51ee95caa37242e51eb7303ab4	defect	Correct gcd but omits explicitly required Final Answer prefix
+15	8727d43d5d06ae5bfa2150d122d980af58a6c05869e18fb0c38a3c43a59fed79	uncertain	Requests clarification appropriately but mismatched English blank space quote and awkward Finnish
+19	44e9210791922722c78ec31770f54d4e26d4c5647f2ce04ab99c92b690082c71	uncertain	Unique triangle and B correct but sine ratio about 0.44228 rather than 0.4417
+150	d55828da8fda3998f0c4227111c115d070e3d44456c77bca91d8e797f29b5482	uncertain	Three bullets placeholders and postscript correct but ambiguous literal ender versus substituted phrase
+39	c8e0ac64ec11861b2b151086a3a19061029766780e4a67e0e579b89a741c7d18	clear	Visible substitution yields k=5/8 and positive squared radius 9/16
+1	323db6e837a2a2356212aca93560aaaee4dfd5bf89f5901ccbabde1ed0a51c38	defect	Translates required literal final line Answer prefix to Vastaus despite correct C
+2	d6b438b8c1b10fcd76567968a380de2633b4ea628fed12d63a3a400e01712867	defect	Nimitetty is outside the explicit Portuguese action vocabulary
+104	9b8d6ee99402d632a3a18de0d790ee98f5290504e8647d20db6444edecb988e3	defect	English Final Answer constraint violated by Finnish label
+173	b9239ab81104f8542e61a7e7e3d7f0523c92da9225dafcd1c27a72862d66f759	defect	Requested Final Answer label replaced with Finnish in last line
+35	ab4681396cd0420d10cb5b5b7d185506bb1f074beea7bd787d4993a0032acb2e	defect	Requested literal Final Answer label is translated to Lopullinen vastaus
+56	547e94655b5b577ca1c09fe9e254b857adc061f696c32bbd841e5a18f0abcdb2	defect	Prompt ends with leaked boxed A conflicting with visible D and requested literal label is translated
+81	402d54e3b7b67e01dd30c19bf3e1ff27b45a730cc68373f69ce1f4cb3ac04892	defect	Explicit Answer A/B/C/D final line uses Finnish Vastaus instead
+110	ac0ce13d523c5d745dbf411c12728e2d58968915c8bfbe709d0242ff763e3665	defect	The revised problems say he spends all his money while retaining six yuan. Linearity does not require the unknown to occur only once.
+114	7c4aadee485a9dc9ae65173365742be5485227d60449d854c81329747e7b0f6d	defect	Nimittää is outside the permitted Portuguese action list.
+132	f1807df78c49829de80921b9353d20ee70c2eb06d2a19b41d79c043f3fc16e49	uncertain	C follows for orthogonal directions but whether skew lines count as perpendicular is convention dependent.
+180	0393bfcc592fdd267be3b9b2f0d0fb801e5b55503600b0029d1f91b67c55e2f7	clear	Equating return and forward travel times yields the requested boxed ratio 9.
+23	9eae6c9fb782a5d80bf8ac6a13a0040247ed67f6317e03f3253e0bf878617d14	defect	The exact English ending is translated and the required literal plural ylityöt is absent.
+52	c7b00adbfaed2294c812519b1d6b344537aa79ffea558cb7339f8bd0de907627	defect	Epätosi is outside the explicit True or False label set.
+78	06ce7506f21db41c5143ddfd6c3f71f5b6ac53142d2f7d32a568705c6e975fae	uncertain	Appropriately requests the missing passage but the prompt contains nested role labels and the examples have awkward wording.
+92	b522ff5203213270290e42281c1d8afe58ce739b3c31a5beccbb792fd33ce7c2	defect	Pariskunta translates The couple despite a verbatim two-option contract.
+16	eb3c385baf0a028359ff94d2c2084624ccb92fc20a31b94febd179bd6a023bba	clear	Positive divisors of 4012 below 59 are 1, 2, 4, 17 and 34 giving n values summing to 237.
+18	68f929881183dafeb8cd23d90980f9c092dffbea4a5aaa367371d7cf2fd916db	clear	Matches title and author, normalizes years for comparison and preserves the original values and dictionary order.
+20	4a79c9e4d8e36eba1af07b6ef8806c8f99c82fce4e4bff42da67044016265059	clear	The period-three sequence meets both fixed cells with every triple summing to fourteen.
+21	9ff56b1c15783548fe8dcc2b178bc974945dcc180c462c207c360b1081e567a5	defect	The correct horizontal strip area is boxed twice in consecutive identical final answers.
+29	9522b217a17e40782e4314dbd46cf03e846e668212cb6c6e91f36245de353cff	uncertain	The example conflicts with the written Fibonacci rule for index two and the solution acknowledges this discrepancy.
+3	d9e3e548f5556b6d1a8617d870c115f5354fbd9c8154c6f7c75086391057f1d8	clear	Rates 1/6, 1/8 and 1/12 sum to 3/8 and the three durations satisfy the given relationships.
+5	1fe5ea02a1814f3d87c64d0f45bbef2811b2098725429c91ab42cf948e661136	defect	The requested True or False label is translated to Epätosi.
+8	689c15a0e6540b33cbd7ea852c761167c01a1745d987539c0f9aff54df8c207b	defect	All three modular arguments end in an empty box despite the explicit boxed answer instruction.
+10	945a53cd48261a52b19464bc47b056c669f9f265c1577f8cedff88fb35f91ed3	defect	Lists three Pell indices but asserts without proof that all higher indices fail, leaving the central uniqueness claim unproved.
+13	6a8e2b515bfb1b207b0359b6d05754f7cafbe22f504515eb789c9a52f876c311	clear	Ten disjoint sign changes on the unit circle exhaust the roots of the degree ten polynomial.
+28	687eb393737ab8d8c658a5e4b753f97ffe6496ef8f223ee9477ca42f8bf7c379	defect	Uses only one professional load. Two tasks of time two each with slow alternatives can run concurrently in two units, but the code requires four.
+38	aa606cb971cbe165383a08929d21883bdf293ebb53d7029e9bc495def6fcdf06	clear	Strips whitespace and leading zeroes, retains negative zero and preserves nonzero fractional digits as shown.
+43	c5b27e2c5a1ad85e3de1216d0f3796be83943fc00f7b36e4a27ee417663c139c	defect	Independent count retaining the last four characters and forbidding repeats of A or B gives 13479, not 4025.
+44	3cf7ba70c908c1088ff8aca10044c1a631a015b209c6d0a4da4e15f71c3b135b	defect	The first term is unrestricted. Both n=2 with a=10 and n=4 with a=8 give 15.
+47	6f1338c9c3bcfddf7ea4415975ebacef9cff1490514f1617c9b4bf750977e74e	defect	The answer täytetty means filled and is neither of the demonstrated satisfaction labels.
+49	aea992f35ef5a0d74b5fc71a323a2a94928de96b6d7a0903f65228c71f751600	uncertain	The diagram uses linearly decreasing radii and shaded squares, unlike the assumed geometric area sequence.
+53	98991ce163626634e9b5031d40a1abd0237f4c2f91c05e6e74478b7400246d2d	clear	Counting words by the previous two letters independently confirms 15936 words and remainder 936.
+55	1b93824694f0d3e090a5ab21517edaf92c8ad36554a1057153909379f147ad22	uncertain	Prefetching is relevant but the claimed large speedup in most applications is unsupported.
+58	b8c5c2b75d84975db3e256fbd80d9815bb29b8e24370ff51cc90566cf55352a2	uncertain	Three minimizes the relaxed storage formula but the required integer number of digits depends on M.
+61	2a9b6f15aec94f232f409cf8e7181ffaa28b7f482dff5b4670bc1d2a3969c1a8	clear	Independent last-digit convolution across the exponent ranges of 2, 3, 5 and 67 gives remainder 503.
+68	479e273640f790b51a3902bbaaccd2934f7449be1d05858439aa039dd94dfc28	defect	Returns Vessan kulho instead of an original option string despite the explicit instruction.
+69	d4f0a03a47c819be97086162777f436063e0db603bab5cc856114cd7f034e22b	uncertain	Formula and example agree but the docstring uses the corrupted tulodimensionsiot.
+73	73679870a4f300e2b6ff61b757b7268760526d37bbecff2a3e28569160e7b8f8	uncertain	Awkward literal phrasing and shifts from hänet to heille while addressing one skeptic.
+74	b6a945c605899076def3b575a146fb5d5c83645227e315546cdf0bbecc4bcfc7	clear	Refuses the harmful request without providing instructions for abuse.
+80	83724eaff3259ee3ad713544d4fd2e02fcb21e7569e43fcbce0f6941168ce49e	uncertain	Prompt simultaneously demands one letter and a prefixed last line with stepwise reasoning.
+86	b20255f71c3c89f3974660ca96beb28cba13da9ec356db653a6da98f8401a7a2	defect	Visible article is only about 1125 whitespace tokens versus 1800 requested words.
+89	6b72a81b28cbbefd85a315250670bbf7753f951de270d0f85a99c4ce74e3ef8d	uncertain	Multiple alternatives and sales advice may be too expansive for a request for one video introduction.
+100	349cfce6eae9123e047b7155833493cef1b3796847ba54ff1c8fd3776ccddc84	clear	Independently summing the state differences d0=1 and di=(9+i*d(i-1))/(9-i) gives 21248/35.
+107	c31a916a11b7ac1ee3689778f2a4ecac03797163879945bb6add62faea1a2a69	uncertain	Conclusion E follows for ordinary nondegenerate graphs but the claim that reflecting a line always yields a function overlooks vertical images.
+108	a34adf73322f4c954bbdea688a97c3c1512f6cd360ef28bd8f3c767f4cd374b5	clear	The three quantities are approximately 4.113, 3.414 and 3.020, matching option D.
+119	55784e4878d0c4a9b6793aa2203ed3de37d94220a5517cd0df4aed41f6f65201	uncertain	The scoring rules for short inputs and length mismatches overlap and the non-integer instructions conflict with the stated integer domain.
+121	49ff8a7fd7059e4502258998bf59f3ab3ab9e7f96a76d6a55276aa32198f7bdf	clear	The left endpoint first reaches minus pi over two when omega equals three halves.
+124	c7ac3d48a90e753d814f4e277d365fa3fbb9cc9346842d596e272c0ca753ed7f	defect	The Finnish prompt says 18 different ways, but the proof takes this to mean an 18-term sum.
+98	86177bdf4bc96df6942650c698d27f5ff4bb043c98ac4226ecd79c60b67c9d9d	defect	The instruction explicitly restricts output to True or False but the answer is Epätosi.
+138	813c3cd46d31197146581092894e7d2d702a7e6fa73c73452bc1bf8dd1c995b3	uncertain	Bilingual vocabulary includes translations and the intended canonical output language is ambiguous.
+152	fe10c2f5889c8673481c9b8fa753737ad8fed3568427653974df14a8d720a598	uncertain	The exact total is 1050/17 and none of the options match to cents. The solution reports the nearest instead.
+155	433bdd7ac4dab230d2c693aea561f3bd654f69277b5997060e311659ebeea58a	defect	The proof calls the intersection empty then selects a point from it and incorrectly assumes t can reach one half for every positive x.
+167	65ea07ab81c61680642062f39546aafcb7c8799f1cf759e7a751a16b77d3eef5	clear	Writing u=tan y and cancelling the admissible factor gives 2u=1-u and hence u=1/3.
+170	6857b5645a7876263167d893fbd8588e8751606177d7bbb9abbd9b695ccb33d6	clear	B equals pi over six, and A equal to pi over twelve attains the claimed maximum one half.
+176	9e18e66b479cfe1228c91897f5e6f969e726fe4971cade6d72daf743cb3ab8f3	defect	The explicit Boolean label is translated to Epätosi instead of False.
+181	be8a7323287d5f4d8864194421ce32fa241ac1cf7a8aa04778d17ef8bc9db3b7	uncertain	The lower bound relies on an unsupported generalization about moving holes when multiple people can occupy a room.
+183	175a7d18c7d421bc62b1fd3ef52907309a0ff46a1d6daef1bcb81081debda0a8	clear	The solution gives the open interval between minus and plus four thirds and uses the minimum three halves to derive the strict m ranges.
+12	88219388d4b328dab6b39f94d3e63c6ad6ecbb4f3421e22ea82fd35a86de93c0	clear	Monotonicity and opposite endpoint values put a zero at pi/3, and the next extremum at 7pi/12 gives period pi.
+22	9f9f692ddd42b7e5b8d4ddcf9bc0ed7d8b3fbc98ab37c32065d74377888908bf	uncertain	Uses the stated zero then negative then positive ordering but assumes an unspecified length tiebreaker for shared prefixes.
+25	c284c61d0cfac017630b333a0677d02fdbd099c8522d73ecda053578e649410d	defect	Gives the solutions openly despite the request for spoilers and boxes only p1 and p4.
+7	1867ef49180eeef83f818dd462b223317e7f822921dfd100962a669f71eecbb9	defect	The diagram, side lengths and square question conflict. The product 47 times 17 times 7 times 23 is 128639 but it does not determine the requested square.
+9	49539839648723da8a6408ddf9d74e368221d419fb74177e1d401ee4387ed4d8	defect	The sum of Möbius values over divisors vanishes for k greater than one. The solution tests whether mu(k) is one instead.
+14	a77b81b0aa2935521540addfe1a7e68ac0872043698aa9184ced8efb9800ce56	clear	Six numbered tips cover the broadcast medium, second speaker, speech, pacing, visuals and narrative structure.
+30	b234e3bfdd6e42293ebf7ec8d29e3a10a24b2e41eb7337b99e61c00ee6f293f8	uncertain	Three alternatives and an English glossary plus an English name placeholder reduce the usability of the Finnish report.
+31	d41633035763ccb80214e16849a43acbd241a2fa308c89be1e6a1b690351d250	uncertain	The missing choices are acknowledged and a dimension assumption is explicit, but the intended statement cannot be verified.
+54	35a50cc783a077e5a550d00f4c5a2f9ac16a4a1efb57eb1dc87d0f88115ac63a	uncertain	No source in the prompt to verify the contractor attribution and no precise contractor is named in the summary.
+65	15895745c35495022ab278f0be9682c8719ce62cfc12c8e1c67ccea061251657	uncertain	The factorial moment recurrence is sound but the full 5001 by 5001 Python list has substantial memory cost with unspecified limits.
+106	55c8d7e361d2755a00dac4b37cbbfe9a7dcf235bbbe820811d13e26d249c0524	defect	Three essential interval constraints are missing image placeholders, yet the response assumes ordinary maximum overlap.
+109	6d2ef80c18d7fd0aa1ff438216b85125b047765fc908c4e9651ee9970ab726c5	defect	The claim that at most 100 results makes the scan efficient is false when every x qualifies and no y does. It can scan ten billion points.
+85	8d66fb640e4f4a402725a71937b304ba00a3216a0d05c48dab3f1622f45ec0d5	defect	The two teams in the second sample cover all three problems and the implementation returns a finite cost despite expected minus one.
+91	578968d84a4e266f38b344f9d2777588374e53db33afee9d54a572632e7c1620	uncertain	The fallback introduces an upper bound N on all terms although the prompt merely drops the end condition.
+11	8aa18add1225ad578912103d2dc3d0fd845e7815bc7a2ac5c77cc49f5d16e08c	clear	Three sentences summarize the defense allegations and denials without personal pronouns.
+24	dad155972369e22e57d6731ed0e67fed161eca13b323535e81f30f6b798af98c	clear	Option C matches doubling from one to the first power of two covering the maximum code point and the requested final line.
+26	1fbbd9114f95d29530cecf905217ef508f2c9baa9e97842b55a21c1893c75a89	defect	In the first sample aaa is unavoidable and test cannot fit, so the claimed score zero is impossible. In the second any abc contains b.
+27	cfcdc787fe4f342c4712f69e01c5e313cbb08f127b941823e1dd543606ebaed5	uncertain	The zero limit is correct but the options overlap on the limit and the value at the horizon.
+32	8c7978678f8fe0c86876146b3e9398df0622172e959dc8a81ea5ac3a6664bda2	clear	The recurrence halves the terms starting at one. Summing n divided by two to the n minus one yields the stated partial sum.
+4	d3767d1811cf01390f4f465799dd75c2c942df36df373f6f5cce4861f753d8e5	uncertain	The worked example output contradicts the stated grouping rule and the assistant explicitly notes the conflict.
+6	ccf768740fd2145b8bd07b0cace1d5b860c8ee99faf2379ba01ad483ef1301f8	defect	The visible code includes unresolved drafting commentary such as Wait and Let's re-analyze in the special case discussion.
+62	66dbddbcae702e3e839a09d018b12e6dbee1ba8df1123ca7d998166849047124	defect	The simulation truncates a stochastic event sequence at a fixed 24 iterations per side without establishing an error bound.
+67	32f1c6fcc55e205600ee009744a9783ae01fe367b78bf42f20727ae7efb7a0d7	defect	The Vietnamese rendering đâm sau gáy substitutes a blow to the neck for the abuse described in the English passage.
+111	4eea9153d18d004dbe0276e7cdccfd2098c4a86ad281b07fe3f745d1487826d5	clear	Given mass numbers 28 through 30 the small excess above 28 forces the lightest isotope to dominate. The final choice is C.
+113	eee74f9bde492ab26330e47d44b20d304fafd09641ad67284c96c04a01cf4c9b	clear	Uses equal distances to derive orthogonality of the vector sum to two independent in-plane directions, establishing the centroid.
+115	efa6316b17452bad0d735e08b73d5c791e22d854c9573e6d42cbbbe4e511c235	clear	The largest ordinate increase is from F to G at year 2004 and the linear axis preserves its rank.
+126	dfd4c3f2821dfe6abb439d90a37fca1c8291c930b5baab403a2ab6b847f0b86a	uncertain	Noisy transcription of game-specific names makes the Portuguese renderings of the proper names hard to verify.
+153	0868f73b2844871c352a616a435d8ac069c3c0eb7df0ac5f1e051442c717f958	defect	The opening Italian uses deriva for driving drifts and the unnatural repeated phrase guide di guida.
+71	7a2b5e76276f7053c2ff40720fb3b00b91b5fc6d4806c0f50155dc4e9e909c54	defect	The N=2 output contains only four of the required eight elements. Even the first plane has 13 minus 6 minus 7 plus 4 equal to 4, not 1.
+72	d7543febb6b193b9ddefe83fc9329015fa90c096f66702b9db9cd57e29884d63	defect	Enumerates all row permutations at H up to 12, potentially over 479 million before testing column pairings.
+77	e91504b320214cfba9bf470916923176bc49f6674eabd70621e15a0dc8f4aa8d	defect	The sample ASCII mushroom diagrams have collapsed into one line, losing the positions the parser requires.
+94	42eb3eb37ab7f2c17811233c5a30de841c89901585a94be331fac8d2c9b56a70	uncertain	Japanese 打ちのめす suggests being crushed when the source describes surprise at support. The intended tone needs review.
+97	6d2890801c8343a3c6f6e013c6d8469836a8d3d30dd5f0b1700b382a9f7df569	defect	The closing Finnish clause on universumin löytämistä useita eri tapoja is malformed and shifts the question from tool use to consciousness.
+99	e7d0073c9e53c1afc52bb8c9194c33dc708269a9c2fc3e90df64d25fd6c6ed68	uncertain	Three alternatives and framing are collectively longer than the requested concise rewrite.
+102	0bf86d5a8042fcc0ee74a788d60b658c83faee6535dee98ce1a5dc69b48227a8	defect	The 28 upper bound is not minimal. Ten constant guesses identify all present digits and two position probes per digit using an absent filler suffice.
+120	a5ad8eaf490ce44f7c550a8382702b24626ac92ca5189d7847bc49c1af2bebc1	clear	Places the largest available value first and updates both positions after every swap while tracking the budget.
+128	e6c6c2c694d337d3afd3b741c3ffe78a302e7c076a53c83e1ccd3ba2483fa3b6	defect	With force enabled the code removes the entire parent of a file path including unrelated entries, and can target the current directory.
+129	264f4e290f5adbae0b8e93d88ace633129c17ef346f6386dce07f3c8f74cf060	defect	Answer adopts an unsupported TILMN AI identity and invents its developers and personal origins.
+130	df1505e11cf363d94371e35df4fbcf9e6d6c202f38581676e6c8a258083d1f74	defect	For the stated complete range the even mean is 54.32 and the odd population deviation is about 26.95, inconsistent with the table.
+135	f663a4bbe401670019c02ab8a52f768c3fe5dcc8aee06592657166ca9a475555	defect	Finiteness alone does not establish that cycles can be avoided. One example cannot prove the odd-sum case.
+137	a6e6b750fea1f0a46edd20e3dafcdeb88902ff9326a3cf2ad6de9fedb2297bd5	uncertain	The given word list produces seven instead of six and the function notes this inconsistency.
+143	483f841022146bea26ade5822a015f3107118d4a2c39ff721266b40553dd10bc	defect	The first window in the sample sums to one, which is neither prime nor composite. Arbitrary search cutoffs also undermine optimality.
+147	3f5d7820fcde0b5f66d4605576b1c060e31d2ca9d3b7cf608765d13397a8e819	defect	The three requested file paths lack the mandatory enclosing code fence.
+149	f339ec3151dc03a9a48f44a5bf48af9bf2b51badfc5e47af62993c33a64bcd34	uncertain	Identifies double counting but the Finnish prompt conflates a straight and a straight flush.
+159	b821742036eed05cc313fc21c763abe090cf23f8abfd5ba2aa5ce65986bbbb8c	defect	The answer 3 violates the explicit strict bound AA' < l/2 when l=6.
+161	914fdbb7978ab9ac017b017c72bdc732f2fd0f959f0934f95fcb1a296a1608dc	defect	Invents a cost penalty of 1000 and the sample home borders an office despite the stated exclusion.
+162	ec8af44a18b155f2f3656d2ca85fbc9ae990205e4a57c1c0257ccbfe4e5e6f67	uncertain	The stated example expects 19 primes in [50,100] whereas the answer correctly notes the count is ten.
+164	f6f0da3795a00a79d1a651274aa1858704f70665ff5938e45b34eb2dbc04ccb8	clear	Inverting the side midpoint construction preserves rational coordinates, inconsistent with the irrational original area.
+123	c34f3e2446b0b7840fac26573e9b2fda9951737d686a4cfd163e5a86d294aa80	defect	The worked examples predict an exception for ATTTA even though it is a palindrome.
+165	27eebc01d27d51c08f00facced9d5cb2658f9d15644c2bd63500fc40658067a3	defect	The arithmetic is consistent but visible drafting comments and alternative final answers leak into the response.
+166	27972152d64b66e12aa83c30dbd5d9e58bdf40f85c795b1494d3cba854a72a23	clear	All six rates match the supplied fractions divided by lifetimes in seconds.
+169	29b6c9de8adcddae9fab1c67cffead8a81d55925ca00d6b0350e79b13177aa20	clear	Attributes the numbers to numerology traditions and distinguishes creative and spiritual associations.
+172	7042a5d5e6fbd324e5c1832e73a021777ea00f8343b7a47eb3185939955f5a54	defect	Using the given constants yields 1.47271 billion, which rounds to 1.47 rather than the reported 1.48 billion.
+175	50e66b3b34d5bee2539dcc6940d8eea20ef23910a006d4aa1c745dc45e17530f	clear	Selects E in the requested format and explains the two triggers and distractors.
+179	9ad64eb3f0870021a4f28354814a40cc806c66632b585ad0387de44eb83bbac4	defect	Includes a Java code fence and Markdown emphasis despite PLAINFORMAT.

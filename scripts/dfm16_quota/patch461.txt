@@ -1,0 +1,7 @@
+da 5602 pass Øvelsen fører til dans på torvet.
+da 5603 pass Den forsvundne by vender joken mod den rejsende.
+da 5605 pass Den nye buket forklarer glassets hjemkomst.
+da 5606 pass Vennerne flytter festen hjem til Mia.
+da 5607 pass Flasken kommer med i lommen.
+da 5608 edit Hun efter mormors replik gør det uklart hvem der ønsker.
+da 5609 pass Hest og sten følger med på rideturen.

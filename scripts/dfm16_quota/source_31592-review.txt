@@ -1,0 +1,16 @@
+da 31592 pass Distinct suggestions lead to the tulip pot at the end of the rainbow.
+da 31593 pass Signe directs Bo from the boat and the carton holds the three stones.
+da 31594 edit The girl's question about Chill's own gift goes unanswered.
+da 31595 pass The opposed wheels explain the spin and Alex's invitation follows the dance.
+da 31596 edit The answer asserts how deeply the star misses her sisters without showing that feeling.
+da 31597 pass Three roles in one catch lead to the three flavors.
+da 31598 pass Enchanted boots explain the destruction and the giant helps restore the field.
+da 31599 edit The scent connection between honeysuckle and honey cake needs to be clearer.
+en 31592 pass The temporary council appointment explains why Leo fears losing the throne.
+en 31593 pass Bridge and ducks turn the streak into a recognizable river.
+en 31594 pass The repeated lyric doubles as directions and matches the reply.
+en 31595 edit The collar suggests a pet but the knight never clearly identifies the tiny dragon as his opponent before Felix challenges him.
+en 31596 pass The grandfather's turn follows naturally from the hidden tin.
+en 31597 pass Hearing bees gives the queen's wish for peace a concrete form.
+en 31598 pass The ship provides the light needed to bring the boats back.
+en 31599 edit An old letter promising the first hunt does not explain who buried the correspondence for this one.

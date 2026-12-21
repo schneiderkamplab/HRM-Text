@@ -1,0 +1,8 @@
+en 8448 edit Under the vines repeats the previous sentence and the tree never gets its star back.
+en 8449 pass The river clue leads into the painted canoe.
+en 8450 pass The released genie grants a helper's map.
+en 8452 pass The five arms give the dance a starfish finish.
+en 8454 pass The skylight restores the moonlit dance.
+en 8455 pass The lake title leaves the colors a surprise.
+en 8456 pass The pockets and fort show Hugo got to play.
+en 8457 edit The mitten moves from under the kitten into the scarf without explanation.

@@ -1,0 +1,16 @@
+da 30208 pass Remembered confidences support the tentative inference.
+da 30209 edit Turtle's direct question about the discovery goes unanswered.
+da 30210 pass Small toy cave and visiting dragon motivate inviting friends.
+da 30211 edit Kæmpen fangede Samuel i to skridt needs med or på.
+da 30212 pass Luis spots the key and asks a playful ghost question.
+da 30213 pass Cardboard queue neatly reverses children's fascination.
+da 30214 pass Ball in flight measures time outside the forest.
+da 30215 pass Crooked hallway fits guests and exact party reply.
+en 30208 pass Finding pleasure and still feeling left out coexist naturally.
+en 30209 pass Sparkle draws fish before they play.
+en 30210 pass Market stall supplies the clue and question repeats exactly.
+en 30211 edit Unanchored she in the request makes it feel clipped.
+en 30212 pass Butterfly returns to the map marker.
+en 30213 pass Ungrown seed contrasts with bean in ordinary time.
+en 30214 pass Fruit recalls grandmother's description.
+en 30215 pass Librarian fetches book and waiting list gives exact count.

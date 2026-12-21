@@ -1,0 +1,13 @@
+30002 pass Both friends bake the cake and share it with the villagers.
+30006 pass Distinguishes finding the stone from knowing the dragon's intent.
+30008 hold At dusk and remembered the night leave chronology unclear.
+30009 pass Green footprints connect the final line to the pretend aliens.
+30010 pass Rooftop establishes the point of view.
+30011 pass Scrolls alone do not establish the presence of books.
+30013 pass Farmer's new line hints at another hidden coat.
+30014 pass Creature makes its own choice to leave.
+30017 pass Peter's line casts doubt on the pretend game.
+30024 pass The stated reason for the feast matches the answer.
+30026 pass Kim is explicitly the one who brought paints.
+30027 pass Plea for help is not embellished.
+30031 pass Joining the parade does not imply surprise.

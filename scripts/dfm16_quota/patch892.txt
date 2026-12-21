@@ -1,0 +1,10 @@
+en 8067 pass The villagers hear their own recovered stories.
+en 8068 pass The tomato's ripening gives Maya a reason to write again.
+en 8069 pass The palm gives Kim a view of the hidden opening.
+en 8070 pass The glass heart lights the cave with each beat.
+en 8071 pass The notebook and planned letter preserve the old game.
+en 8073 pass The stitched name identifies the trader's loot.
+en 8074 edit Foot of the valley is an awkward meeting point.
+en 8075 edit A drawn star is not readily identifiable as her handwriting.
+en 8076 pass A toy rescue echoes the father's childhood.
+en 8077 pass The underground train explains the roar.

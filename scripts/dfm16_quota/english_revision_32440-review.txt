@@ -1,0 +1,2 @@
+en 32442 pass The map explicitly records sand colors and the new opening line fits the island.
+en 32447 pass The quoted rustle gives a story opening and pays off the guardian's secret.

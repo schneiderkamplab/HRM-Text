@@ -1,0 +1,5 @@
+en 8345 pass The guide changes roles when the trail is blocked.
+en 8349 pass His sister's call anchors the game in the room.
+en 8351 pass Shared lunches and reading establish the friendship.
+en 8353 pass The flashlight reveals the crystals from the path.
+en 8354 pass The sunflower models the girl's wish.

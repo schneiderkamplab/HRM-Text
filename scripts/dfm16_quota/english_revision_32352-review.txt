@@ -1,0 +1,3 @@
+en 32352 pass The circle around the square explains the path after the magic fades.
+en 32353 pass The house is clearly distinct from the fort and the bench is identified.
+en 32358 pass The first shimmer follows the sharing offer and the line suggests the stone can divide.

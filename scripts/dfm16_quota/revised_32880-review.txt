@@ -1,0 +1,4 @@
+da 32880 edit The story never specifies the words spoken and the follow-up does not clearly ask for invention.
+da 32882 pass Sara retrieves the number and puts the phone down in two first person sentences.
+da 32884 pass The revised prompt specifies the hiding place and the replacement sentence rehearses a greeting.
+da 32887 pass Alice reminds her father directly about his visible feet behind the boxes.

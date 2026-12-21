@@ -1,0 +1,35 @@
+0	clear	Opposite sort orders and both lists preserved.
+1	inspect	Check local factorial terminology.
+2	clear	Three indices correctly yield 5, 13 and 55.
+3	inspect	Factorial term and separators need confirmation.
+4	inspect	Check reverse-string wording.
+5	hold	No final answer for the requested three parts.
+6	hold	Only leap years handled.
+7	clear	Median 5 and descending list checked.
+8	hold	No array minimum delivered.
+9	inspect	Factorial term.
+10	clear	2000 leap, 2023 common, 2024 leap.
+11	clear	Both English strings reversed exactly.
+12	clear	10th and 15th Fibonacci results both correct.
+13	inspect	Verb for reversing strings is questionable.
+14	clear	49 is a square and 50 is not.
+15	clear	Both century exceptions correctly handled.
+16	clear	Only the first set is balanced.
+17	clear	Both bracket tests and 4 and 7 factorial results correct.
+18	hold	No bit counts or answer.
+19	clear	121 square, 97 prime and 21 plus 14 equals binary 100011.
+20	clear	Same leap-year problem as 15 in another language.
+21	hold	Factorials and final answer missing.
+22	clear	55 and 610, same question as 12.
+23	clear	Middle of seven is 9 and binary sum is 24.
+24	inspect	Redundant indices and awkward agreement.
+25	clear	2024 and 2100 handled correctly.
+26	inspect	Check Icelandic wording for reverse.
+27	clear	2024 leap and 2023 common.
+28	clear	22 and 16 correctly represented in binary.
+29	hold	Answers and string tasks missing.
+30	hold	Square checks missing.
+31	clear	Descending order and all five squares reported.
+32	inspect	Awkward phrasing of square test.
+33	hold	Inconsistent participle agreement.
+34	inspect	Questionable factorial wording.

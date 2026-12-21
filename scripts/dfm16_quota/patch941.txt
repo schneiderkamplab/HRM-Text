@@ -1,0 +1,9 @@
+en 8576 pass The ring keeping the map rolled explains both discoveries.
+en 8578 pass Lily summons help and reassures the dog.
+en 8579 pass The trill becomes the signal for a coordinated push.
+en 8580 pass The bubble signal sets up the secret gathering.
+en 8581 edit Etched with carvings is redundant and the sailors are too distant for such precise sizing.
+en 8582 pass The lesson about the home symbol earns the goodbye.
+en 8583 pass The teams have clear roles and plants have time to grow.
+en 8584 pass Gilding and stone frame the trap.
+en 8585 pass Nameless among guests makes his isolation clear.

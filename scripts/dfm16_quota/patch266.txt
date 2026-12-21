@@ -1,0 +1,12 @@
+en 4002 pass Swallow memory makes the recovered chain personal.
+en 4003 pass Waiting for visitors to leave establishes the secret.
+en 4004 pass Injured baker guides helpers and jokes about waiting.
+en 4005 pass Hammering and new mast make hope concrete.
+en 4008 edit Island arrives with definite article after only a headland is mentioned.
+en 4009 pass Pond supports landing before stepping ashore.
+en 4010 pass Feather acts as a sail with help from birds.
+en 4013 pass Returned daisy acknowledges birthday surprise.
+en 4014 edit Two girls leave final speaker unclear.
+en 4015 pass Individual tunes show magic and tea answers loneliness.
+en 4016 pass Pillow surprises explain the secret mission.
+en 4017 pass Mist title preserves ghost reveal.

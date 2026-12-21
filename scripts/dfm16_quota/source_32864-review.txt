@@ -1,0 +1,16 @@
+da 32864 pass The mother hears about the dream before suggesting thanks to the owl.
+da 32865 pass He anticipates the lightning while covering his ears in the requested first person.
+da 32866 pass The count and intended recipient of the coins are correct.
+da 32867 pass Five rows of eight plus two rows of eight make fifty-six without individual counting.
+da 32868 pass Maria fits the strings while Emmanuel assists with tuning.
+da 32869 pass Two left clogs complete the joke about two left feet in one sentence.
+da 32870 pass The new warning identifies the branch and swing and preserves the exact signature.
+da 32871 pass The toy box in the attic is distinct from the bush behind the house.
+en 32864 pass The apparent mess explains his initial reaction before he recognizes the station.
+en 32865 pass One direct question about the password replaces the narrator's closing challenge.
+en 32866 pass The map in the knight's hand is distinct from the writing on the wall.
+en 32867 pass Two first person sentences end with the fox melting as the music stops.
+en 32868 pass Three taps continue the mystery without identifying their source.
+en 32869 pass The princess drew the plans and Peter undertakes to tell the story.
+en 32870 pass The postcard describes the climb and the river's threadlike appearance.
+en 32871 pass The message contains ten words ending in tomorrow.

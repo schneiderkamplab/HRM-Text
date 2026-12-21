@@ -1,0 +1,10 @@
+en 3643 pass Swaying with the visitor becomes a bedtime melody.
+en 3644 pass The rhyme celebrates the narrator's chosen vehicle in a playful first person voice.
+en 3645 pass A library shelf lets both writers return to the bottle.
+en 3646 pass The spilled paint becomes a dragon who completes the portrait.
+en 3647 pass Keeping lunch dry explains why frogs need a raft.
+en 3648 pass The doorstop joke gives the robot a distinct stage voice.
+en 3649 edit Braving the silence lacks a referent as Samuel starts walking after hearing a voice.
+en 3651 pass The remembered example leads to clearing neighbors' doorways.
+en 3652 pass Folding the map restores Kim's hands and she seeks out company.
+en 3653 pass The largest dinosaur's safe crossing demonstrates the team's success.

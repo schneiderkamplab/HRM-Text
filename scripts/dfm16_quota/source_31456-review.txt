@@ -1,0 +1,16 @@
+da 31456 pass The repeating staircase in the image makes Anne suspect a trap.
+da 31457 pass The dog leads and the captain welcomes her with a recognition of the hat.
+da 31458 edit The last sentence leaves whether the bear letter also goes to the children unclear.
+da 31459 pass The scarf becomes a tail and the extra caramel pays off the loan.
+da 31460 edit The question is exact but the setup for the failed greeting sounds wooden.
+da 31461 pass The echoing tail beats let the youngsters apply the old rescue story.
+da 31462 pass The picture motivates using the little plot and the butterfly ending avoids a sermon.
+da 31463 pass The sequence of maps narrows to the well and the stone ring hints at its remains.
+en 31456 pass The tree explains the oversized snowflake and the two details are exact.
+en 31457 edit The answer assumes the branch is lower and the story calls the kite free twice.
+en 31458 pass The quoted riddle is exact and Samuel allows other reasonable guesses.
+en 31459 pass The eventual bee and earlier butterflies make the arrival order clear.
+en 31460 pass The bench quietly restores Peter's stop in the shade.
+en 31461 pass The glass reflection and ledge explain the illusion and the souvenir.
+en 31462 pass The dancing arrows directly guide potential adopters.
+en 31463 edit The shift from the window to one night and back to the first stars muddles the timeline.

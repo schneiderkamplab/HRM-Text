@@ -1,0 +1,2 @@
+da 31045 pass Shopkeeper demonstrates the moving toy before the visitor builds one.
+da 31046 pass The friends defuse the race question with the ducks already at the lake.

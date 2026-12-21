@@ -1,0 +1,4 @@
+en 31168 pass A single shadow can reach one of several stars and the waiting now makes sense.
+en 31169 edit Pointing to the kitchen table before lighting a fire under the pot leaves the cooking location unclear.
+en 31175 pass Friday's dressing now connects the growing wings to the folded sweater.
+en 31173 pass The explicit limit and second player's note establish the sharing rule.

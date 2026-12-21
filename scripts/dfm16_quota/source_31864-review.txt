@@ -1,0 +1,16 @@
+da 31864 pass The hidden stairs and shared sunrise make the fox's final thanks feel earned.
+da 31865 pass A laughing blue flower undercuts the color theory and the answer remains tentative.
+da 31866 edit The laundry and childhood courtyard locations need a clearer spatial link and he sees flames only in the prompt.
+da 31867 pass The heavy stone motivates the flight and the clover marks a specific resting place.
+da 31868 edit The invitation through an outdoor table works but one favn of firewood undercuts the modest request.
+da 31869 pass The gesture in the photo explains her curiosity without supplying identities.
+da 31870 pass The two sentences are quoted accurately and the trembling knees tie advice to performance.
+da 31871 pass The umbrella wave triggers the flight and the creature gets sunshine too.
+en 31864 edit The fresh loaf suggests the outcome but the actual fate of the threatened village needs closure.
+en 31865 pass The specific breach of confidence makes the apology personal and the whole quote matches.
+en 31866 edit A scarf that reaches the gate has no clear scale and the response to teasing jumps straight to celebration.
+en 31867 edit The opening mentions cave laughter without a source or connection to the decision at the festival.
+en 31868 pass The repeated collapse prompts her to intervene and the tied tops explain stability.
+en 31869 pass The model and tokens let the friends visit their imagined city and the brass button belongs to Emmanuel.
+en 31870 edit Walking after school is an invitation for the future but reaching for a leash at sunset needs a clearer immediate reason.
+en 31871 pass The stream bed riddle guides them below the water while the bridge answers how they crossed.

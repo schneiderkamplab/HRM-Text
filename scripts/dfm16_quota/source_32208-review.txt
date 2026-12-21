@@ -1,0 +1,16 @@
+da 32208 edit The boy's assumption about money earned conflicts with the uncertainty in the answer.
+da 32209 pass The girl's own memory of a shoe hiding place leads Lily to pass on the fun.
+da 32210 edit The faces changing one at a time then speaking together need a clearer image and the answer should mention rescuing both.
+da 32211 edit Maria climbing further onto the wing conflicts with only having one foot on it.
+da 32212 edit Friends knocking rain off boots sounds strained and their arrival could connect better to the song.
+da 32213 pass The riddle turns postponement into a first step toward writing about the family.
+da 32214 pass The father frees the tail while both friends take distinct roles below.
+da 32215 edit The record is a fun boast but the answer's final phrase could mean they built the robot into the rocket.
+en 32208 pass The carousel hiding place and the remembered teacup ride are distinct.
+en 32209 edit Explain how changing color lets Jose seem to be a sneezing gate and who is there at bedtime.
+en 32210 pass The tear gives the fish a tangible payment and the pearl recalls it.
+en 32211 pass The two scores add up to the reader's eleven bells.
+en 32212 edit A floating piece of seaweed needs a mast or raft to keep flying.
+en 32213 edit The cardboard box and bus roles are confusing and the first hide lacks a setup.
+en 32214 pass The riddle leads to the map comparison and the duck joke follows from the pond.
+en 32215 edit Sparky's bark and the cave discovery need a direct link after Alex hides.

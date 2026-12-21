@@ -1,0 +1,56 @@
+en 1029 edit Steadying until steady repetitive.
+en 1033 pass Shared canvas now follows explicit invitation.
+en 1034 edit Door closes before he flings it open.
+en 1035 pass Last catch and youngest player identified.
+en 1036 pass Mirror quest now motivates park search.
+en 1037 pass Charm promised to guide Leo.
+en 1038 pass Grandmother away during planting behind shed.
+en 1039 pass Umbrella covers both before splash.
+en 1040 pass Bee settles next to butterfly.
+en 1044 pass Older boy consistently identified.
+en 1045 pass Flapping laces replace didactic summary.
+en 1047 pass Ella uncovers scarves before dance.
+en 1048 pass Closing question stays in present.
+en 1049 pass Tree top view evokes another world.
+en 1051 pass Favorite book leads into castle courtyard.
+en 1054 pass Captain finds route on paper.
+en 1055 pass Alien draws flower before hunt.
+en 1056 pass Mage conceals entrance while others stand guard.
+en 1059 pass Lost singing dream prompts first notes.
+en 1061 pass Turtle directs traveler and flowers change color.
+en 1063 pass Balloon loses air before becoming silk birds.
+en 1066 pass Discovery and necklace metal explicit.
+en 1067 pass Runner arrives second before treasure shared.
+en 1078 pass Invitation precedes butterfly display.
+en 1079 pass Comet sees wave before requesting rest.
+en 1085 pass Recipe received and used before tasting.
+en 1086 pass Empty chest holds only sand residue.
+en 1088 pass Leaves reveal forgotten village names.
+en 1090 pass Moonlit vines cover bare ground by song end.
+en 1095 pass Lookout spots workers who later invite crew to supper.
+en 1108 pass Coins spill after lid opens.
+en 1114 pass White fence posts capture early snow.
+en 1115 pass Large chest accommodates picnic.
+en 1123 pass Leo hears hopeful tune and writes music.
+en 1147 pass Rider calls for speed.
+en 1149 pass Kitchen mishap turns anxiety into laughter.
+en 1151 pass Children cast individual spells before collaboration.
+en 1156 pass Title reflects collected wishes.
+en 1157 pass Sorting leads to turns taking one from each pile.
+en 1159 pass Imagining city precedes writing first word.
+en 1161 pass Key retried after repair.
+en 1175 pass Flashlight signal and boy clinging establish rescue.
+en 1184 pass Performance day follows yarn repair.
+en 1187 pass Rabbit dance ends with memory of dew.
+en 1190 pass Map reveals path back home.
+en 1201 pass Maternal handwriting supplies family link.
+en 1205 pass Closet specified before winter donation.
+en 1210 pass Excited observation replaces unexplained quest.
+en 1211 pass Bird guides turtle and scouts ahead.
+en 1218 pass Meadow path replaces absent frame.
+en 1220 pass Garden discovery opens Martian doorway.
+en 1247 pass Buzzer coincides with one point win.
+en 1256 pass Dock warning explicitly prior to voyage.
+en 1257 pass Returning to help animals shows purpose.
+en 1261 pass Meeting now aboard ship.
+en 1277 pass Clock restores grandmother's laugh through photographs.

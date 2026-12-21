@@ -1,0 +1,7 @@
+en 8624 pass Gift purchase and opening clear.
+en 8625 pass Tulip song reopens door.
+en 8627 pass Quiet title preserves farewell.
+en 8628 pass Pirate joke explains laughter.
+en 8629 pass Parallel futures make the choice visible.
+en 8630 pass Speaking guardian dispenses personal coin.
+en 8631 pass Pressed flower lasts until gust and planting restores bond.

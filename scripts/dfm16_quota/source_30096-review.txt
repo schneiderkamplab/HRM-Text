@@ -1,0 +1,16 @@
+da 30096 pass The painted dragon becomes the storyteller and its characters join Jean.
+da 30097 pass Same bench and remembered hands carry the mood and the promise is exact.
+da 30098 pass The two disasters explain shutting the book and friends restore the world.
+da 30099 pass Second trip is for visiting and the answer treats disappointment as conjecture.
+da 30100 pass Stream games interrupt both teams and the exact location of the coin is given.
+da 30101 pass Painting one wave makes years of practice concrete and gives the boy a first step.
+da 30102 edit Repeated da clauses in the cheering sentence and a slightly forced question about disentangling the bird.
+da 30103 edit Passede hende på en prik sounds less idiomatic than passede hende perfekt for gloves.
+en 30096 pass Painting a village wall with friends answers the apprentice's loneliness.
+en 30097 pass First person regret and the final loaf support the interpretation.
+en 30098 pass Samuel spots the last kitten himself and the glasses match the child's situation.
+en 30099 pass Invitation and precise reply connect the weekly meetings to the rainbow.
+en 30100 pass Tractor appears tiny from the balloon and its noise explains the startle.
+en 30101 pass Consistent time limit and remembered paint smell lead to the teacher's specific compliment.
+en 30102 pass Six extra chairs show how the grandmother's tradition spreads.
+en 30103 pass Clock conceals the counting player and the shared game replaces the treasure.

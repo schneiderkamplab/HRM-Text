@@ -1,0 +1,11 @@
+en 8868 pass Bird descends to collect feather.
+en 8869 pass Matching lantern signals bridge towers.
+en 8870 pass Familiar hat identifies older friend.
+en 8871 edit Drove straight up the morning sky is awkward.
+en 8872 pass Reciprocal apologies break silence.
+en 8873 pass New postcard echoes arrival.
+en 8874 pass Battery delivery explains second robot.
+en 8875 pass Chorus spreads along wall.
+en 8876 edit Lantern itself sweeping across sea instead of beam.
+en 8877 pass Feather enclosed as evidence.
+en 8878 pass Untouched salty soup grounds suspicion.

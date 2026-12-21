@@ -1,0 +1,4 @@
+en 32401 pass The spoon clue now uniquely recalls the teacher's story and Ben picks it up.
+en 32402 pass The same gatekeeper appears in both tales and the tail trick makes a route home.
+en 32403 pass The passenger initiates the joke and a spare pencil supports the invitation.
+en 32407 pass Each shadow has a raised sword and the enemy's mistaken inference is clear.

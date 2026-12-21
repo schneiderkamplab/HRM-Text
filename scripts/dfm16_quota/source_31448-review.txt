@@ -1,0 +1,16 @@
+da 31448 pass The murals show the apples left for birds and lead to real planting.
+da 31449 edit His return needs a clear point after the kiss and unanswered question.
+da 31450 pass Glimmer's exact instruction sets up the contrasting ages of the storytellers.
+da 31451 pass The dance and photograph support the interpretation of his smile.
+da 31452 pass The wand and the wall give the fairy a self-deprecating story.
+da 31453 edit The question about forgetting adulthood is stilted for a boy addressing his old friend.
+da 31454 pass The silent invitations bring back curiosity without erasing sadness.
+da 31455 pass The bow connects the pirate letter and the dream visitor while their roles stay distinct.
+en 31448 pass Her question challenges the royal marriage rule in the traveler's own idiom.
+en 31449 edit What does the mermaid call her stars can be read as asking for their names.
+en 31450 pass The knot joke closes the race and the quote is exact.
+en 31451 pass The second chair makes his desire for company visible.
+en 31452 pass The final reversal distinguishes the initiator in each exchange.
+en 31453 pass The duck is distinctive and Lily conceals it until the owner describes it.
+en 31454 pass The ball and retreat are clear cues for the invitation to play.
+en 31455 pass The repeated reach now offers a visible invitation to a partner.

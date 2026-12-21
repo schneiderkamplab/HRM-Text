@@ -1,0 +1,6 @@
+en 6400 pass Croak fulfills patient wish.
+en 6401 pass New pebble offers tactile surprise.
+en 6402 pass Tail gives Fluffy away.
+en 6403 pass Pocket robot helps locate shell.
+en 6406 pass Crab contributes door to shared build.
+en 6407 pass Rescuer lands before shrinking.

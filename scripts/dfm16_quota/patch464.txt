@@ -1,0 +1,7 @@
+en 5377 edit Her friend and Luis appear to be separate people.
+en 5378 pass Silver towers make the mirage visible.
+en 5380 pass Pearl doubles as a monster's night-light.
+en 5381 pass Wave answers the victory salute.
+en 5382 pass Second wave shows cost of being invisible.
+en 5383 pass Ship's horn answers restored light.
+en 5384 pass FLOAT button makes the imagined trip possible.

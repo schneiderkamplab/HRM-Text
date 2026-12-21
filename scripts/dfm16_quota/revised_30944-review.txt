@@ -1,0 +1,5 @@
+da 30944 pass The opening identifies the players and the adapted game clearly.
+da 30945 pass The stones visibly form the rainbow and the jump starts at the bank.
+da 30946 pass Alex explicitly identifies the bottles as engines.
+da 30948 pass The first-person explanation names the two sensory cues.
+da 30949 pass The small circle demonstrates the lack of space in the jar.

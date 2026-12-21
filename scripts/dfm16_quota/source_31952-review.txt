@@ -1,0 +1,16 @@
+da 31952 pass The sneeze identifies the family and the quoted question omits the statement as requested.
+da 31953 edit Only Mia explicitly laughs although the request asks for both siblings to laugh.
+da 31954 pass A cobbler is a modest hopeful answer to the worn boots.
+da 31955 edit The narrator sees the spirits moving the string but the answer claims she did not notice.
+da 31956 pass The crooked letter slot distinguishes the familiar door in a magical setting.
+da 31957 pass The request for sevens anchors the moment when both notice the light.
+da 31958 pass The miller's question reveals his changed understanding of the storm.
+da 31959 pass The whistling pilot and the ferry support the inference about the window.
+en 31952 pass The photo preserves the contract and the chase begins on the stairs.
+en 31953 pass The self-moving sled on the icing makes the surprise visible.
+en 31954 pass The silent farewell follows a specific failure to slow down.
+en 31955 pass The foul directly creates the scoring opportunity.
+en 31956 edit How late does the last bus run is less natural than asking when it leaves.
+en 31957 edit The dog's first sniff comes after it has already found the crown so the advice goes unused on the page.
+en 31958 pass The old shoes and the returned slipper distinguish the two hunts.
+en 31959 pass The exact coat and home make the map unusually personal.

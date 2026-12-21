@@ -1,0 +1,7 @@
+en 8008 edit Page repeats awkwardly inside the opening action.
+en 8010 pass The long neck lets Pip reach the fruit.
+en 8011 pass The talking light ties back to the opening.
+en 8012 pass Washing the posts explains their shine on game day.
+en 8014 pass The second star answers Jean's invitation.
+en 8015 pass City and exit resolve the cave-in without a revealing title.
+en 8016 pass The stream answers a wish for the village.

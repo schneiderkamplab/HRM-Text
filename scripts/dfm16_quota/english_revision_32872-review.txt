@@ -1,0 +1,3 @@
+en 32874 pass Both closing sentences switch tense and person consistently with the hand in front of her eyes.
+en 32876 pass The runner explicitly finishes and the photo caption recalls the moon joke.
+en 32879 pass Her return through the door is explicit and the invitation is a standalone question.

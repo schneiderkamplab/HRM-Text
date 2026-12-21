@@ -1,0 +1,16 @@
+da 32088 pass The marked coin explains the false lead without resolving the buried treasure.
+da 32089 pass The raspberry river leads to the chocolate wall and a hungry companion.
+da 32090 edit The opening doubles så and introduces two indistinct dinosaurs.
+da 32091 pass The exact message contrasts with the return of unseen occupants.
+da 32092 pass Her reply about asking earlier leaves room for hope without a promise.
+da 32093 pass The split tune gives the friends a concrete plan after moving.
+da 32094 pass The loose plug distinguishes the last robot from the other repairs.
+da 32095 pass A freed wheel and an apology restore movement and cooperation.
+en 32088 pass The rain from the dog foreshadows its cloud form.
+en 32089 pass The family mint and later cutting distinguish sharing from taking.
+en 32090 pass Her speed allows a lonely game of catch as the quotation shows.
+en 32091 edit The answer overstates Rita's belief about being the only one afraid.
+en 32092 pass Rita arranges the potted choir while the islanders hang candy.
+en 32093 pass The small green lights turn the glen into a reflected sky.
+en 32094 pass The message is quoted exactly above the signature collection.
+en 32095 pass The yellow door joke inspires bright paint that stands out in shade.

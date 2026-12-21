@@ -1,0 +1,4 @@
+en-31617|She pushed the coats aside and pressed the button.|She pushed the coats aside. The label above the button read “Emergency Stop.” She pressed it.
+en-31618|the rock gave shelter to a family of mice and a place to rest to a tired eagle|a family of mice found shelter under the rock and a tired eagle rested on top
+en-31619|The door only opens when the well is empty|The door opens when the well runs dry and shuts when it’s full|He knows the door only opens when the well is empty. As the water rises, he realizes he’s about to lose his way into the village.|The gnome told him the door would shut when the well was full. He wants to wave while the gnomes can still see him.
+en-31623|They hurried inside with the flowers and a big glass bowl.|They gathered under the porch roof and set a big glass bowl out in the rain. When it was half full, they brought it inside with the flowers.

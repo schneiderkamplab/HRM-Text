@@ -1,0 +1,7 @@
+en 6440 pass Larger half makes the gift tangible.
+en 6442 pass Last name gives the map a personal twist.
+en 6443 pass Title and two sound riddles with opening quote intact.
+en 6444 pass Tiny suns echo the orange orb.
+en 6445 edit Scrubbing sticky plastic film off seabed still strained.
+en 6446 pass Fireflies explain light and missing girl is found.
+en 6447 pass Friends share the impulse to bake.

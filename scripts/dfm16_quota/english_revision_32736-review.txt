@@ -1,0 +1,4 @@
+en 32736 pass The two picture sentences change only subjects and agreement and keep the order.
+en 32740 pass The commentary keeps the score and stops at the whistle without a ruling.
+en 32742 pass The brick and memory of his mother's bread are anchored in the mural scene.
+en 32743 pass Refusing to lift the crystal targets the trap directly and keeps the requested tag.

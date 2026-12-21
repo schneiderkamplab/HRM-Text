@@ -1,0 +1,9 @@
+en 8018 pass The invitation for tomorrow shows Peter's new confidence.
+en 8020 pass Lily applies the queen's example with her brother.
+en 8021 pass The gap allows a complete landing.
+en 8022 pass A tin and umbrella make the visit plausible.
+en 8023 edit The school project itself disappeared from the repair.
+en 8024 pass Other families reach the tree before Jean drifts off.
+en 8026 pass The seedlings have time to grow and get shelter before the storm.
+en 8027 pass The hammocks establish the pirates' new home.
+en 8029 pass Library exhibition connects the discovery to the map.

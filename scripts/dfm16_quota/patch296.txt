@@ -1,0 +1,16 @@
+en 4237 pass Familiar voice answers the question directly.
+en 4238 pass Future swing answers the shared childhood argument.
+en 4239 edit No indication the song comes from the jar before she breaks it.
+en 4240 pass Remembering name is the treasure.
+en 4241 pass Feather and thread make a light replacement lure.
+en 4243 edit A bright treasure sounds unnatural.
+en 4244 pass Recognizable signpost locates the path.
+en 4245 pass Size change and ant guides explain movement.
+en 4246 pass Chocolate drop confirms painted world carried over.
+en 4247 edit After days of waiting grammatically attaches to flower rather than friends.
+en 4248 pass Finder appears in the historical drawing.
+en 4249 pass Twig helps untie the string.
+en 4250 pass Bubble gives magical transport to coral city.
+en 4251 pass Failed growth spell makes wearable hats.
+en 4253 pass First branch clears the hedge.
+en 4255 pass Matched pebbles recall the shared lake.

@@ -1,0 +1,10 @@
+en 8179 pass The snore shows the power of Mia's painting.
+en 8180 pass The familiar flashes tell Lily when to light the beacon.
+en 8182 pass Drawing their real route repairs the false map.
+en 8183 pass The book leads to the umbrella and rainbows.
+en 8184 pass Low tide reveals the location of the buried chest.
+en 8185 pass Garden and canvas align in the closing picture.
+en 8186 pass Missing questions and spare gloves convey a one-sided friendship.
+en 8187 edit Consecutive Mia starts and a distant ship visible circling a star strain the scene.
+en 8190 pass Astronomy night gives Maya a setting for her first voyage entry.
+en 8191 pass The boy's repeated question makes a playful ending.

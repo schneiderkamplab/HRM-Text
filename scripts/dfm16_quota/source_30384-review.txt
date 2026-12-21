@@ -1,0 +1,16 @@
+da 30384 pass The familiar cat flap marks the magical route back home.
+da 30385 pass Two answering squeaks per drumbeat explain the teacher joining in.
+da 30386 pass The next visit and the payment in stories are both explicit.
+da 30387 edit Make the earlier denial about the voice more explicit and simplify the answer's stacked verbs.
+da 30388 pass Dew and a kiss enact the advice and the quote gives only that advice.
+da 30389 edit Streamline the question and avoid nested pronouns about learning to swim.
+da 30390 edit Show him carrying the kite up the stairs before calling out to his friend.
+da 30391 pass The bud waiting for voices fits the open ending and each idea unfolds a leaf.
+en 30384 edit Establish what Rita knocks on and make the orchard's growth interval clear.
+en 30385 edit Specify the lengthwise split so both pieces can form a wider slide.
+en 30386 pass The relay restores contact and the first image has both moons and the desert.
+en 30387 pass Leo joins the laughter and the doglike shake answers how he reacts.
+en 30388 pass The river makes following the needle impractical and the bend reveals the bridge.
+en 30389 pass Exact wish for play before the ladybug and the final sunbathing echo work.
+en 30390 pass Inside cover contains the instructions and the ribbon works as promised.
+en 30391 pass The knight supplies blankets in the dream and Dad tucks her in awake.

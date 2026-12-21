@@ -1,0 +1,16 @@
+da 30712 pass The half hour between buses supports the dry detour.
+da 30713 edit Make the last dispute explicitly friendly so the ending shows progress.
+da 30714 edit Introduce the gull before it gives the starting signal.
+da 30715 edit Hvad tror du, der tiltaler is awkward and the fearful animals should have a reason to return.
+da 30716 edit Make Samuel's wish to stay outside explicit before Rita persuades him.
+da 30717 pass The missing screw explains the robot's lopsided gait and the closing bench joke.
+da 30718 edit Align the tenses of the two follow-up clauses and answer.
+da 30719 pass Lena offers an hour and the first task without promising the day.
+en 30712 pass The raised spoon recalls the chief and leaves the outcome open.
+en 30713 pass Uneven wheels account for the return path and the child's delight.
+en 30714 edit Singing all three together could suggest an impossible solo chord.
+en 30715 pass Lena's reluctance and Samuel's suggestion are both explicit.
+en 30716 pass The platform viewpoint connects the repeated curtain detail.
+en 30717 pass The fear of changing the friendship explains her hesitation.
+en 30718 edit Clarify that Tuesday's walk precedes the sunset opening.
+en 30719 pass The shell eye and outline distinguish the sand dolphin from the dream.

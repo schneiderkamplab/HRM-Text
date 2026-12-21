@@ -1,0 +1,4 @@
+da 7110 pass Glowing ticket promises return.
+da 7114 pass Seeing fish fulfills wish.
+da 7120 pass Dark screen reveals blinking eyes.
+da 7121 pass Book chimes with constant rain.

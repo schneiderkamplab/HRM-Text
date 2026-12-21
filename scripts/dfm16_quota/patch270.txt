@@ -1,0 +1,11 @@
+en 4068 pass Light reaches Leo in bed.
+en 4069 pass Sewn names and notebook give the stories lasting force.
+en 4070 pass Singing shell and fish translate to vivid scenes.
+en 4072 pass Mayor's panic explains need for humor.
+en 4073 pass Itchy statue gives the reveal a comic turn.
+en 4074 pass Shelter workbench completes the robot's journey.
+en 4077 edit Apple seed appears in cave with no explanation.
+en 4078 pass Family portraits prompt specific stories.
+en 4079 pass Reflected starlight eludes the hunter.
+en 4081 pass Rooster imitation fits harvest and laughter.
+en 4082 pass Two seats demonstrate companionship.

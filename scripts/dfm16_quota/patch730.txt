@@ -1,0 +1,6 @@
+en 6976 pass The flag and vine curtain give puppeteers clear actions.
+en 6977 pass Repeating lights become recognizable as streetlamps.
+en 6978 pass The ghost's impossible bow makes the spooky setup sweet.
+en 6981 pass The squeezed seat and letter turn absence into a conversation.
+en 6982 pass The departing ship makes the cost of his choice clear.
+en 6983 pass A known bearing gives the star a credible navigational role.

@@ -1,0 +1,22 @@
+30000 edit Missing piece and strained villain dialogue.
+30001 edit Mission never identified.
+30002 edit No piece supplied for polishing.
+30004 hold Unsupported knowledge claim and wrong opening task.
+30006 edit Last answer ignores the question.
+30008 edit Missing source and weak reason for guilt.
+30009 edit Follow-up copies the instruction verbatim.
+30010 edit Missing source and unspecified street.
+30011 edit Scrolls mistaken for books.
+30013 edit Opening asks for a replacement line without a story.
+30014 edit Opening asks a causal question but receives a story.
+30015 hold Response invents Kim and answers the wrong question.
+30016 hold No source and a string of abstract morals.
+30017 edit Missing piece and copied follow-up.
+30020 hold Both assistant turns answer the wrong question.
+30023 hold No source and action ends before the test.
+30024 edit Missing piece and unclear route to the lagoon.
+30026 edit Missing piece to polish.
+30027 edit Invented pointing gesture.
+30028 hold Both answers dodge the questions.
+30030 hold Unspecified friend and unsupported answer.
+30031 edit Jose appears from nowhere.

@@ -1,0 +1,16 @@
+da 31344 pass The ears in blue marker bring back the shared wish and the rabbit gets the last move.
+da 31345 edit Holding the collar to his neck is not putting it on, so taking it on again is imprecise.
+da 31346 pass The children asking him to join them answers the old wizard's loneliness.
+da 31347 edit The partner is heard speaking but the follow-up asserts shouting and a collision instead of stepping on toes.
+da 31348 pass Kim turns feeling like a mouse into a joke the prince wants to join.
+da 31349 pass Removing the button breaks the circuit and sets up the game of lighting the night.
+da 31350 pass The three notes complete the tune and the roses make room for the wind.
+da 31351 pass The troll sees his own footprints and the paving stones offer a lasting solution.
+en 31344 pass The fringe and the branch guide the discovery and a double knot protects the scarf.
+en 31345 edit Rita brings the notebook but the story never confirms it contains the requested final chapter.
+en 31346 pass The girl chooses both heights and the boy returns the shared sled.
+en 31347 pass The quoted instruction and the spoon microphone return naturally at breakfast.
+en 31348 pass The spreading mustaches culminate in the stone lion sneezing.
+en 31349 edit The opening repeats the walk through the halls and the sword appears without showing the door opening.
+en 31350 pass The grandmother identifies herself as the hider and the girl plans a detour for her brother.
+en 31351 pass The tiny inverted field gives Maria a new way to see another world.

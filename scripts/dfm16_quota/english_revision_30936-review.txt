@@ -1,0 +1,4 @@
+en 30938 pass The challenge motivates both balloons and his birthday joke.
+en 30940 pass Retelling the story gives his friend a cue to supply the missing part.
+en 30941 pass His grip on the rope distinguishes the live scene from the recording.
+en 30943 edit Two adjacent sentences repeat The friends at the close.

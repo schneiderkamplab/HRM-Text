@@ -1,0 +1,8 @@
+en 6768 edit Remove unnecessary exact leg count for crab.
+en 6769 pass Loose ring explains location.
+en 6770 pass Window seat links bird to drawing.
+en 6771 pass Rattle signals wish granted.
+en 6772 pass Squirrel shakes off failed attempt.
+en 6773 pass Parrot performs the answer.
+en 6774 pass Glowing traveler returns down hill.
+en 6776 pass Toy car travels across map.

@@ -1,0 +1,16 @@
+da 31104 edit Heroine tips head back but never explicitly places a spoon.
+da 31105 pass The shell repeats its teacher's lullaby on shore.
+da 31106 pass Fox explains release and antlers carry the lantern.
+da 31107 pass Missed glove touch contrasts nicely with their second attempt.
+da 31108 pass Roses and running water supply separate sensory clues.
+da 31109 edit Gøre gengæld risks sounding retaliatory in the answer.
+da 31110 pass Four towers precede the forest and sudden night.
+da 31111 pass Teaspoon shifts from impatient digging to gentle watering.
+en 31104 pass Three defenders follow the captain away from the scorer.
+en 31105 edit Riddle permits several left fingers and thumb is part of the hand.
+en 31106 pass Parrots and Mia divide the rescue roles before the cliffhanger.
+en 31107 pass Tunnel sighting explains abandoning cover to warn the group.
+en 31108 edit Captain claims full hands while taping a letter to a tree.
+en 31109 pass Shrinking puddle explains immediate rescue.
+en 31110 pass Returning color drains the door and leaves clean fingers.
+en 31111 edit No recording is made before the ferry message.

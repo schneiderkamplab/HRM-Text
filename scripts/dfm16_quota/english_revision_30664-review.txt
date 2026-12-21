@@ -1,0 +1,4 @@
+en 30664 pass The market crowd now gathers beneath awnings in the remembered square.
+en 30667 pass Bakers and families join in before the guards run out of space.
+en 30668 pass The answer distinguishes the friends from the missing joker.
+en 30670 pass The man stands among the ruins and his doubts stay unresolved.

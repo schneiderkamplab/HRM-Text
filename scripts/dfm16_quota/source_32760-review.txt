@@ -1,0 +1,16 @@
+da 32760 pass An explicit promise to return explains the extra blanket.
+da 32761 pass The girl narrates the fall and recovery in order and ends on the bicycle.
+da 32762 pass The neighbors again carrying unassembled rainbows signal the return to morning.
+da 32763 pass The boy directs them back to the park and Buster jumps into her arms.
+da 32764 pass The challenge to Dad retains the eleven seconds of holding a straight face.
+da 32765 pass The glowing eyes and lifted branches are both retained in one first-person sentence.
+da 32766 pass The wooden fish explains why the catch cannot swim.
+da 32767 pass The polite request asks for a break and refers to eating colors.
+en 32760 pass The ink knight provides new evidence of the visit and hangs from the key.
+en 32761 pass The possible reply offers tomorrow's help and declines tonight without closing the original story.
+en 32762 pass The hour from noon back to eleven opens the door as specified.
+en 32763 pass The spoken thanks name the cloud and include the promise without narration.
+en 32764 pass The giants teach the skill that makes the ladder unnecessary.
+en 32765 pass Leo's two sentences cover just the flying sensation and the first splash.
+en 32766 pass The question names the choice without recommending either outcome.
+en 32767 pass The personified sled going nowhere at speed is a fitting final joke.

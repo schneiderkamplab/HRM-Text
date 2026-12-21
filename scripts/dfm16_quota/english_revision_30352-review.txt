@@ -1,0 +1,4 @@
+en 30352 pass Their conversation explains missing the first bus and the last arrival stays open.
+en 30353 pass The carrot now starts on the snowman and ends on the dog.
+en 30354 pass Chocolate coins can be divided and the answer quotes only the challenge.
+en 30359 pass Both gardeners are explicitly named on the label and the answer matches.

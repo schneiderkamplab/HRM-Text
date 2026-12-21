@@ -1,0 +1,9 @@
+en 8245 edit The abyss is hard to locate inside the building.
+en 8246 pass The sock and blanket make the weaving imagery tangible.
+en 8247 pass Catching apples together resolves the quarrel.
+en 8248 pass The moon emerges after the close call.
+en 8249 pass The lights coming on show the village saved.
+en 8251 pass Rain clouds explain what the rescue achieves.
+en 8253 pass The tiny rake and mice make a playful surprise.
+en 8254 pass The final stretch shows how her focus changed.
+en 8255 edit The title places the bottle at dusk without establishing that time.

@@ -1,0 +1,22 @@
+en 0 edit Valley cave and lost city mismatch and pictures of city unsupported.
+en 1 pass Autumn leaf farewell with mud detail supported.
+en 2 edit Letter describes player but omits requested dreams of game.
+en 3 edit Petals become stems for replanting.
+en 4 edit Answer adds team motive and second dive needs pool exit.
+en 5 pass Riddle encounter ends with father's caution.
+en 6 edit Handwritten fan attribution inferred and diamonds implausible.
+en 7 edit Obscure stars and echo of a lost choice strained.
+en 8 edit Mask moral and abrupt switch to sadness.
+en 9 edit Petals become flowers and if you leave reverses warning.
+en 10 edit Parts absent from story and desire to help becomes butterfly chase.
+en 11 edit Transition from swimming to diving without exit.
+en 12 edit Forced treasure moral and fan attribution inferred.
+en 13 edit Stilted follow-up answer about transforming feelings.
+en 14 edit Lost city replaced by cave.
+en 15 edit Hearing her journey awkward and town celebration abrupt.
+en 16 edit Legacy of bitterness invented and answer verbose.
+en 17 edit Laughter sadness joy weeping stacked without development.
+en 18 pass Father arrival resolves tense airport riddle.
+en 19 pass Peace signal defuses attack near nebula.
+en 20 edit Dreams not actually included in letter.
+en 21 edit Map does not establish peaceful intent before sudden alliance.

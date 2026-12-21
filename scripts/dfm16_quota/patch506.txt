@@ -1,0 +1,11 @@
+en 5706 pass Gems light marked trail.
+en 5707 pass Mirror creatures fall asleep.
+en 5708 pass Stirring starts apprenticeship.
+en 5710 pass Tall tale continues after goat discovery.
+en 5712 pass Audience reaction rewards boy.
+en 5713 pass Lilies cross from reflection to hair.
+en 5715 pass School door shows recovery.
+en 5716 pass Skipping gives pebble distinct skill.
+en 5717 pass Spell makes stones bloom.
+en 5718 pass Distress signal prompts reversal.
+en 5719 edit Footsteps against fence repeats location and sounds awkward.

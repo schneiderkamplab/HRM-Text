@@ -1,0 +1,16 @@
+da 33040 pass The final dog painting shows the choice she lacked as a famous artist.
+da 33041 pass special-style The two sounds and the scent each get a separate simple sentence.
+da 33042 pass special-devices Whispering secrets is accurately identified as a human action assigned to trees.
+da 33043 pass special-content The daughter takes over narration and covers the map through bedtime without private thoughts.
+da 33044 pass The poster invites participation and recalls the shared dragon drawing.
+da 33045 pass The early closure restores the promised family meal without an extra wish.
+da 33046 pass special-style Four short sentences keep the yellow cover, reading and drawings.
+da 33047 pass The answer distinguishes the workshop from the courtyard bench.
+en 33040 edit special-content The voice assumes a pickup while the narrative shows only seeing the gem and leaves its recovery unexplained.
+en 33041 pass special-content The treasure hunt changes the game and Kim's discovery brings her into the group.
+en 33042 pass special-language Three finite verbs change to present while the participle remains intact.
+en 33043 pass special-devices The repeated opening is correctly quoted and named and the interpretation fits the doubts.
+en 33044 edit special-style The answer retains a sound but the story describes a page turning without explicitly establishing the group heard it.
+en 33045 pass The word date makes the distinction from another game clear.
+en 33046 pass The stars identify themselves and Luis's friends form the second group.
+en 33047 edit special-content The response includes a speech tag despite the request for speech only.

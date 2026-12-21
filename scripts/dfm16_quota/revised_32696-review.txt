@@ -1,0 +1,4 @@
+da 32698 pass Ten replacements per tree show how the villagers block the route.
+da 32700 pass Mother explicitly names the find and the stone covers the final mark.
+da 32702 pass The gold and diamonds are Leo's guesses before he finds the glowing stone.
+da 32703 edit Ask why he initially missed the flight according to the bird since he does fly yesterday after travelling back.

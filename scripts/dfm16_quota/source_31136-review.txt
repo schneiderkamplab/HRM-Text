@@ -1,0 +1,16 @@
+da 31136 pass The feather game draws the bird upward without any push.
+da 31137 pass The two missing teeth and shovel give the photo specificity and the ending respects the request.
+da 31138 edit Viggo gets a tap in but Bo has already found him so the promised reversal is weak.
+da 31139 pass The carrot measures how much time Lily has to work through the long word.
+da 31140 pass The boots and striped dress bring back an earlier game before the reveal.
+da 31141 edit The shadow swallows stars yet they end up beneath a leaf without a visible link.
+da 31142 pass The four children attract a passerby and the missed bus shows her interest.
+da 31143 pass The pair copy each other's movements and the direct quotation is intact.
+en 31136 edit The wording makes it sound as if the mother has moved away before covering the eggs.
+en 31137 pass The week's delay grounds the tentative interpretation and the snail story supplies contrast.
+en 31138 pass The growing giggles offer an audible clue and the quotation matches exactly.
+en 31139 pass The earlier willow count explains the discovery before the giggle.
+en 31140 edit The box says goodbye although Lily only waves so it goes beyond the stated echo trick.
+en 31141 edit Leo already loves to fly before the story explains his wish to leave the village by jumping.
+en 31142 pass The jester's professional admiration follows from the crab getting the laugh.
+en 31143 pass The second gust and shaft of sunlight explain the shadows without breaking the mood.

@@ -1,0 +1,16 @@
+da 32832 pass The possibility of being laughed at explains the secrecy before the invitation.
+da 32833 pass Jose closes the umbrella before reopening it with a wish for snow in the Alps.
+da 32834 pass The phoenix explains the trip home and the loan of the feather in first person.
+da 32835 pass The dog digs a moat deep enough to need assistance.
+da 32836 pass The giant celebrates yellow against the green and explicitly calls it his favorite.
+da 32837 pass The two colors correctly distinguish button and dress.
+da 32838 pass The narrator switches pronouns throughout both closing sentences and keeps the habitual gesture.
+da 32839 edit The sunrise implies a long stay but the story never establishes evening on arrival.
+en 32832 pass The perforated hose is the centerpiece of both the solution and the toast.
+en 32833 pass Both golden lions locate the vacant carousel spot.
+en 32834 pass Rita speaks directly to Grandma about the effect and surprising size of the stream.
+en 32835 pass Only the new question appears and its sunny walk and dark room indicate a shadow.
+en 32836 pass Father tells the stories and the friends play pirates.
+en 32837 pass The impatient boat keeps a question as requested.
+en 32838 pass Shape and maker of the patch both match the morning sewing detail.
+en 32839 pass Two sentences from the owner's perspective retain the handoff and dance.

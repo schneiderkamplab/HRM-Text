@@ -1,0 +1,16 @@
+da 33048 pass The hinge is the first visible clue to the hidden gate.
+da 33049 pass special-content The bee describes the grass stem and warm paving stone from its own position.
+da 33050 pass Kim hands him the ball and the answer marks his motive as an inference.
+da 33051 pass special-language Both verbs move to present tense and the map stays in the chest.
+da 33052 pass The father's suggestion is explicit before the animal disappears.
+da 33053 pass special-devices The quoted whisper conveys both secrecy and intimacy in the opening.
+da 33054 pass special-style Setting down the peelers shows attention using the current kitchen task.
+da 33055 pass Both inventions are named and the bench gives people a view of the birds.
+en 33048 pass special-devices The answer relates the moving dreams to the still figure on shore.
+en 33049 pass special-content The tuba takes the hat's place and the rock music joke fits.
+en 33050 pass The captain's chair reveals the girls' game and explains the small shift.
+en 33051 pass special-devices The rocket comparison captures the lingering physical excitement.
+en 33052 pass special-language Both finite verbs shift correctly and the participle stays intact.
+en 33053 pass special-style The new posture and sounds show attention without an adverb.
+en 33054 pass special-content The neighbor describes his surprise before the invitation in first person.
+en 33055 pass special-language The Danish sentence retains the warmth and rain scent.

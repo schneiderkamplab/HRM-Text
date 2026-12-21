@@ -1,0 +1,10 @@
+30001 pass Invitation turns into rejection.
+30002 pass The turtle is the explicit listener.
+30004 pass Cave and chests are both grounded.
+30005 pass Stone becomes threatening in the alternative line.
+30006 pass Drawing a dot answers the fading light.
+30009 pass Three heads restore the suspense.
+30010 pass Exam result explains the smile.
+30013 hold Village wall does not identify a particular house.
+30020 pass The drone explains how Alex gets past the thieves.
+30021 pass A perch makes a playful challenge to the rabbit.

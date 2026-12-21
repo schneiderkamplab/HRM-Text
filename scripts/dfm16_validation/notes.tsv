@@ -1,0 +1,70 @@
+86155661	support	التتكسير repeats a consonant in the derived noun. التكسير restores it.
+29278478	support	уладды has an extra д in the genitive улады.
+31136126	support	The district term is окръг, not окраг.
+32641898	support	Ostali agrees with the nominative plural simptomi. The genitive plural is zrnaca.
+1929874	support	cpies lacks the accented vowel of còpies.
+3286758	defer	The edit changes a place name. Check the gazetteer before using it as a grammar example.
+87929669	defer	The nasal mutation and actors word improve, but the coordination a mae also warrants review.
+278963	residual	Banegården fixes gender but leaves the double stop after evakueret.
+480741	support	The subject of blev afhørt requires Han. Ham is the object form.
+4537962	support	The participle of opfern is geopfert. The final consonants were transposed.
+5886042	support	τιμάται restores the missing accented vowel in the passive verb.
+42476755	defect	The positive mixes what is the world going to do with how is the world going to deal. Copying it preserves the error.
+8373682	support	The tour noun gira takes the feminine article la.
+9765052	support	mõningate agrees with the genitive plural klientide before jaoks.
+89928266	support	ezagna lacks the vowel in ezaguna. The edit also restores erretoriko.
+48055401	support	گلچین restores the missing ی in the word for anthology.
+10915948	support	The partitive of kitara is kitaraa. The original drops the medial vowel.
+12107072	support	herurin is the definite noun for the army. herruin transposes letters.
+91512162	defer	ammach to amach is warranted. Check the other simultaneous lexical changes separately.
+93211816	support	The adjective curto has its middle letters reversed in cruto.
+95112996	support	מצפן restores the compass noun and סליל removes a doubled letter.
+97153902	defer	The doubled consonant is suspicious. The proposed transliteration of dollar needs a spelling check.
+54711738	support	nepotvrđen restores the distinct letter đ in the participle.
+56564113	support	The adjectival form előtti requires doubled t.
+98953349	plausible	Pangsa total ekspor komoditas can serve as the subject of menurun. No obligatory agreement change.
+13773926	support	Following með, skýringu restores the missing r in the explanation noun.
+60131692	support	The noun for façade is facciata, with i after cc.
+100763639	support	アクセセス repeats セ in the loanword アクセス.
+102554153	residual	전자기파 fixes the technical term. Standard spacing also joins 관측할 before 수.
+61649658	support	Gemeng is feminine and takes Eng in this position.
+61792691	support	vynuoges restores the accusative plural object of auginantiems.
+63550876	support	The first person plural of zināt here is zinām with long ā.
+104152625	support	ослободен restores the order of the consonant and vowel in the participle.
+105795098	support	Huwa calls for singular ġie rather than plural ġew. The noun also needs ħabib.
+16694393	support	begrunnet restores the doubled n of the participle.
+18725025	support	sollicitatie has one c before i in this position.
+19522501	defer	ei agrees with feminine vidde but the final relative construction still reads awkwardly.
+21484945	support	Przedterminowy agrees with singular masculine powrót.
+72381467	support	The accent in propósitos and missing x in aproxime both need restoring.
+23786835	support	The singular indefinite article for film is un.
+107636629	support	The prepositional adjective must be masculine to agree with синтезе.
+75603471	support	The binding agent noun is spojivo. The original omits p.
+77153447	support	The feminine past form of odnesti is odnesla.
+79123788	support	The Sunday form dielës has lost the medial l.
+80695925	support	The temporal phrase takes accusative to vreme here.
+24949883	support	The noun in med beaktande av requires the missing a.
+109797141	support	The genitive of krallık retains the two l letters in krallığın.
+26332889	support	Одночасно restores the missing а in the adverb.
+111484539	support	Việc restores the missing i in the nominalizer.
+112885677	support	具体 is the appropriate adjective for specific work. 句体 changes the sense.
+ca-11975	defect	The question has an English primary embedded in broken Catalan syntax.
+cs-3826	defect	The unit option mixes Cyrillic and Latin. The answer also misspells newtony.
+de-4441	plausible	Ermittlung des gesamten verfügbaren Nettoeinkommens is grammatical as a list item.
+el-7315	defer	The English gloss explains a pun. Check localization rather than treating the gloss alone as interference.
+es-2654	plausible	The formal salutation and usted register are consistent. Institutional claims require separate checks.
+et-12285	defect	lahuttamatu and lootete are malformed. Expected lahutamatu and loodate.
+fi-181	defect	The supplied answer shifts person to tyttärenne while the narrative refers to Marja and her daughter.
+fo-7946	defect	The masculine noun tekst takes ein here. The literal phrasing ger menning is also inappropriate for making sense.
+fr-5485	plausible	The short rating uses the correct plural étoiles.
+is-6959	defect	strætó is masculine but the comparative is neuter. The response also preserves double punctuation.
+it-6864	plausible	Sì is a correctly accented answer to the yes or no question.
+nb-5480	plausible	The explanation uses consistent Bokmål. The arithmetic result is 13.
+nl-2325	plausible	Loose beads are consistently called losse kralen and added to the rows.
+nn-3783	defer	The wording is readable. Ascending numerical age would put younger objects first, so check the column semantics.
+pl-2703	plausible	The explanation uses an idiomatic Polish expression for dissatisfaction. Check the requested answer format separately.
+pt_pt-2892	defer	English supplies both the prompt and answer options. Only the response framing is Portuguese.
+ro-2457	plausible	The formal polite imperative is consistent. No assessment of the underlying advice.
+sv-7497	plausible	The classification is quoted as a label. The following explanation reads naturally.
+uk-2094	plausible	The category construction належить до категорії is grammatical. The title translation needs separate verification.
+12500968	plausible	On ignore la retenue is idiomatic technical French for discarding a carry.

@@ -1,0 +1,16 @@
+da 30872 edit Smooth the description of finding the gate in the photograph and the question about the child's perception.
+da 30873 edit Clarify why the fox has to cross the barn and make the animals' arrival explicit.
+da 30874 pass The desert ship gives Mia a specific reason to delay and her decision remains open.
+da 30875 pass A checked replacement wheel precedes the ride and the grin turns the opening laugh around.
+da 30876 pass The letter about planting the crooked oak connects three generations and the story ends at the chest.
+da 30877 pass The sunflower's bias against roses gives the narrator character and the windless motion draws Alice over.
+da 30878 pass Softening the stone explains the stick and the farewell tremor fits the troll's voice.
+da 30879 pass The whale and distant fields in the drawings ground the boy's imaginary flight.
+en 30872 pass The knight models an immediate answer to hunger and the king adds cheese.
+en 30873 edit Clarify that even the easier climbing route needs a rope and distinguish the new walking trail.
+en 30874 pass The missing oars return in the teacher's mime and the answer identifies them.
+en 30875 pass The bigger crab and Mia mirror each other in making space.
+en 30876 edit The follow-up's last question could refer to the new street instead of the question on the puzzle.
+en 30877 pass The guardian asks about original intent and Jean admits it before sharing his wish.
+en 30878 pass The hidden knot opens yellow eyes as the earlier hints resolve.
+en 30879 pass Handwritten local accounts answer the father's repeated question quoted accurately.

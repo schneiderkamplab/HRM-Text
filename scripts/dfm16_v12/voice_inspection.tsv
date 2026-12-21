@@ -1,0 +1,33 @@
+id	model	task	naturalness	evidence
+en-120	gemma-4-26b-a4b	clear	clear	The aside about the constable and the thermos land like neighbourhood gossip.
+en-121	gemma-4-26b-a4b	clear	borderline	The trails curling up to sleep works, but the narrator explains the invitation and friendship twice.
+en-125	gemma-4-26b-a4b	clear	borderline	The pool exchange works. The lengthy account of both boys’ thoughts overwhelms the bus scene.
+en-126	gemma-4-26b-a4b	defective	borderline	The clue gives the exact answer before the reveal and the notes never supply the available shapes.
+en-130	gemma-4-26b-a4b	clear	clear	The sounds and falling heel establish scale and the diary ends with a personal admission.
+en-131	gemma-4-26b-a4b	borderline	borderline	The glowing stones retaining autumn warmth suggest magic despite the request for an ordinary solution.
+en-135	gemma-4-26b-a4b	clear	clear	The storyteller dates his sighting and the listener checks the moon, preserving uncertainty.
+en-136	gemma-4-26b-a4b	defective	borderline	The narrator explains the whole moral about keeping pain and warmth out.
+en-120	gemma-4-31b	clear	clear	The neighbour’s account of the embarrassed ghost gives the gossip a punchline.
+en-121	gemma-4-31b	clear	borderline	The repeated deciding and capitalised landmarks read like a list rather than a walk.
+en-125	gemma-4-31b	clear	clear	The pothole exposes the bravado and the hesitant weekend plan works as a closing beat.
+en-126	gemma-4-31b	clear	clear	The four animal clues yield 3241 before the solution is shown.
+en-130	gemma-4-31b	clear	clear	The mayor and the landslide in a tunic give the giant a comic voice.
+en-131	gemma-4-31b	clear	borderline	Repeated spent hours and rhythmic heap distract from a practical solution.
+en-135	gemma-4-31b	clear	clear	The missing feather and direct address to the listener leave room for doubt.
+en-136	gemma-4-31b	clear	clear	The bird’s arrival demonstrates the price of retreat without a separate lesson.
+da-120	gemma-4-26b-a4b	borderline	borderline	The dog supplies a reassuring twist but the long reveal sentence is difficult for a beginning reader.
+da-121	gemma-4-26b-a4b	clear	borderline	Arkitekter af det flygtige and the closing maxim feel like a manifesto in the club member’s account.
+da-125	gemma-4-26b-a4b	clear	borderline	The price of a wish works but et spøgelse af en gammel brobygger and kræver en balance sound translated.
+da-126	gemma-4-26b-a4b	defective	borderline	The dialogue-only request is violated repeatedly and træning sounds odd for singing practice.
+da-130	gemma-4-26b-a4b	clear	defective	Det er aerodynamisk overlegen and talt ned are ungrammatical.
+da-131	gemma-4-26b-a4b	defective	borderline	She closes her eyes to read from the paper and the ending relies on a string of abstract clichés.
+da-135	gemma-4-26b-a4b	clear	defective	Hang hun sine drømme uses the intransitive form for a transitive action.
+da-136	gemma-4-26b-a4b	borderline	defective	The player tries to look cool in front of his own avatar and følte mig så eksponeret reads like a calque.
+da-120	gemma-4-31b	clear	defective	Lå stivnede and en lille, mekaniskt ur are broken Danish.
+da-121	gemma-4-31b	clear	defective	Muskskalsstøv is a malformed compound for crushed shells.
+da-125	gemma-4-31b	clear	borderline	The closing warning about a price has no connection to the stated rule about selfless wishes.
+da-126	gemma-4-31b	defective	borderline	The prose breaks the dialogue-only constraint and quiet singing into headphones would not give the friend silence.
+da-136	gemma-4-31b	clear	defective	Glittede min karakter fuldstændig sidelæns is the wrong verb for sliding.
+da-135	gemma-4-31b	clear	defective	Forsigtigt hang hun sine drømme repeats the same transitive verb error as 26B.
+da-130	gemma-4-31b	clear	clear	The failed launch becomes an excuse to nap and the camp details suit the scout magazine.
+da-131	gemma-4-31b	defective	borderline	The novel describes a gate at the river but she emerges on a bridge through a hatch and calls it exactly what she wrote.

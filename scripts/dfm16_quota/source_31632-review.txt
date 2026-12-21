@@ -1,0 +1,16 @@
+da 31632 pass The unmailed invitations and the card explain both sides.
+da 31633 edit Kim cannot easily identify the missing spectator without turning and seeing the group.
+da 31634 pass Two skips against no throws capture the missed encounter.
+da 31635 edit The friends plan to sleep under stars without acknowledging their search for lodging.
+da 31636 pass The measuring tape suggests serious interest in a shared home.
+da 31637 edit The welcome is clear but Vera never indicates wanting to stay beyond dinner.
+da 31638 pass The repeated cue leads to a comic invitation.
+da 31639 edit The final answer joins two clauses awkwardly and needs clearer wording.
+en 31632 pass The gardener provides a bed for the spiral plan.
+en 31633 pass The winner line connects the wheelbarrow to the giant pumpkin.
+en 31634 edit The answer says she sees the break while the story only explicitly describes a sound and a falling branch.
+en 31635 pass The small sounds of snow motivate the quiet request.
+en 31636 edit The promised reports from downstream need a way to travel back to the pool.
+en 31637 pass The trailing ribbon prompts the kite tail.
+en 31638 pass The empty seed box becomes the boy's drum.
+en 31639 pass Sam's intended use of the knowledge meets the chest's condition.

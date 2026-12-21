@@ -1,0 +1,16 @@
+da 30928 pass The kitchen table grows with the community.
+da 30929 pass The owner stops him before he does lasting harm and lets him help.
+da 30930 pass An open transmitter explains how Leo learns of the plan.
+da 30931 pass The chains let Mia push the transparent girl and the ending stops on cue.
+da 30932 pass The stage audience and the badger have distinct roles.
+da 30933 pass The matching books reveal the mutual interest.
+da 30934 edit Make the change from mouse to keyboard explicit and fix the tense in the follow-up.
+da 30935 pass The packed bag fixes the day of the discovery.
+en 30928 pass The station sign makes the vision actionable.
+en 30929 pass Waving at the stars turns fear into a dance.
+en 30930 pass The hand in the reflection pays off the warning.
+en 30931 edit Clarify whether the friends existed outside the written tale.
+en 30932 edit Remove repetition of path in the final sentence.
+en 30933 edit Make the ear joke clearer from the younger sister's perspective.
+en 30934 pass Hoping for a forgotten scarf reveals the speaker's loneliness.
+en 30935 pass Three crooked steps recall the exact opening.

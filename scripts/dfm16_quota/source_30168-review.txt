@@ -1,0 +1,16 @@
+da 30168 pass Path returns to stone and branches help the traveler.
+da 30169 pass Frog interrupts the song before the waves rise.
+da 30170 pass Leo initiates the race and imitates the spinning boat.
+da 30171 pass The feather makes the gift work and relief is framed as inference.
+da 30172 pass Warm indoor rescue with plausible purring metaphor.
+da 30173 pass Finger paint transfers to nose and color mix checks out.
+da 30174 pass Sun warms one knee without promising recovery.
+da 30175 pass Exact question follows greeting and shapes become dinosaurs.
+en 30168 pass Breathing bubble and detour repay the rescue.
+en 30169 pass Returning despite fear earns the final drawing.
+en 30170 edit Alex needs a cue to identify the stranger as her mother.
+en 30171 pass Tapping leads into dancing and a quiet return.
+en 30172 pass The honk is unambiguous despite the dog distraction.
+en 30173 pass Closing the book brings immediate recognition.
+en 30174 edit Rephrase the slightly awkward question about paired figures.
+en 30175 pass Parking spot joke is quoted exactly.

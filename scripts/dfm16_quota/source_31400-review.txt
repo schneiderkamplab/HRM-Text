@@ -1,0 +1,16 @@
+da 31400 pass The approaching flash recalls the lost ships and the second bell is unsettling.
+da 31401 edit Lying on his back does not explain an inverted chart without a fixed orientation.
+da 31402 pass The robot's wish to keep playing turns the shutdown into an ethical question quoted exactly.
+da 31403 edit The story starts with touching a flower but skips the requested picking and the abrupt goodbye could use a cue.
+da 31404 pass Waiting for water below turns the leap into a cautious first attempt.
+da 31405 pass The countdown frames the weekend and the naming and launch roles are distinct.
+da 31406 edit Sharing gives Alex half without risk so the decision needs an actual cost to trusting the stranger.
+da 31407 pass The crab delivers the shell and the letter is reproduced in full.
+en 31400 pass The green accident becomes a monster face and the garden ending fits the read-aloud.
+en 31401 pass The flower calms the magical bear and stays on the mossy stump.
+en 31402 edit The answer says Kim takes it home but the scene stops at permission to keep it.
+en 31403 pass The wrapping string and previously made second kite make the new attempt possible.
+en 31404 edit Invisible cloak in the request could mean the cloak itself is invisible and the hikers sentence has ambiguous laughter.
+en 31405 edit The ferry engine is mentioned but the story never explicitly links the gold to repairs.
+en 31406 edit Jose reports a taste without any moment of trying the books.
+en 31407 edit The tree and mooring appear out of nowhere and the stone's that tree has no clear referent.

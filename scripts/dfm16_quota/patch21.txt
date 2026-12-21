@@ -1,0 +1,31 @@
+en 1644 pass Pocket purr extends transformation.
+en 1647 pass Idol bridges the opening at a cost.
+en 1648 pass Mouse between ears rewards shelter.
+en 1649 pass Sleeping ghost fits bedtime.
+en 1651 pass Paw print connects note and homesickness.
+en 1653 pass Oak links map and coins.
+en 1654 pass Repeated curb attempt shows recovery.
+en 1655 pass Sailor makes the wish visible.
+en 1658 pass Returning grin works with friends.
+en 1659 pass Batteries explain emergency lighting.
+en 1660 pass Octopus greeting supports open continuation.
+en 1662 pass Fragmented crew mirrors hull.
+en 1664 edit Echoed with echoes needs cleanup.
+en 1666 pass Bell bubbles explain music.
+en 1670 pass Lower board practice grounds dive.
+en 1671 pass Irrigation repair earns gardener title.
+en 1672 pass Classmate recognizes mittens.
+en 1673 edit Unseen chaos misplaces invisibility.
+en 1674 edit Collecting stories unrelated to strength.
+en 1676 edit Sudden time jump back leaves dance disconnected.
+en 1678 pass Reverse flight ends with childhood sketch.
+en 1679 pass Shared bread answers question.
+en 1682 pass Light reveals family history.
+en 1685 pass Deadline explains sunset tension.
+en 1686 pass Bridle conveys grief concretely.
+en 1688 pass Shadow proves time continues.
+en 1690 pass Wrapper trail leads to restitution.
+en 1691 pass Toast rescues soggy slice.
+en 1692 pass Petal gives shade at her height.
+en 1696 pass Costumes conceal witnesses until arrests.
+en 1697 pass Soup tip invites conversation.

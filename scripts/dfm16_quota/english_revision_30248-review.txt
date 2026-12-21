@@ -1,0 +1,2 @@
+en 30248 pass Direction of each twist now explicit and answer directly supported.
+en 30253 pass Family house and great-grandfather signature make the nickname a credible clue.

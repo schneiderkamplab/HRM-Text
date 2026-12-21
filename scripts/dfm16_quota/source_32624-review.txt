@@ -1,0 +1,16 @@
+da 32624 pass The beach warnings and Kim's stated purpose both support leaving the flower.
+da 32625 pass The bed doubles as a map and the blue flowers each mark a tree.
+da 32626 edit Make shared reading explicit before Samuel suggests continuing tomorrow and smooth Maria's reaction.
+da 32627 edit Simplify the skating memory into direct speech with natural word order.
+da 32628 pass The gate bell gives a recognizable cue and the mother explains why it rings.
+da 32629 pass The drop reaches the doll between chimes and the visible freckles signal success.
+da 32630 pass The magic bubble provides a dry space and the collection pays off the speaking shells.
+da 32631 pass Waves in the flowers echo the flight and the answer gives the requested sentence exactly.
+en 32624 pass The practice location is distinct from the final and the invitation resolves Kim's uncertainty.
+en 32625 pass Comparing drawings motivates the club and Kim sees the extra star.
+en 32626 pass The wave motivates the call for help and the captain admits his fear.
+en 32627 edit Have the reef fish turn away instead of closing their eyes and make the fourth guess a clear exception.
+en 32628 pass The remembered echo points to the hidden gate and guides the return.
+en 32629 edit Establish an earlier time in the field explicitly to deliver the requested time travel.
+en 32630 pass The fading tail and pillow pat ease Leo back to sleep and the answer is precise.
+en 32631 edit The follow-up answer sounds academic and the first comparison needs to distinguish fantasy from feeling.

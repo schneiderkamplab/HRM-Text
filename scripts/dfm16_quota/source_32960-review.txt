@@ -1,0 +1,16 @@
+da 32960 pass The sand in the shoes carries the imagined beach into the room.
+da 32961 pass The mill is a recognizable landmark immediately behind home.
+da 32962 pass The anniversary overturns the theft theory and the notebook rule uses vi.
+da 32963 pass The two sounds precede the remembered call and restore the name.
+da 32964 pass The imperative preserves the exact study tip Samuel practices.
+da 32965 pass Two sentences begin as requested and keep both dance movements.
+da 32966 pass The prank and the backfiring trap have distinct actors.
+da 32967 pass The impossible anchorage fits the drawing and hides the destination.
+en 32960 pass The notebook redirects the dinosaur's gaze and the head tilt suggests curiosity.
+en 32961 pass The answer distinguishes the pink flower's smell and flavor from the yellow ones.
+en 32962 pass The three sentences preserve the reply and the gesture from the girl's perspective.
+en 32963 edit The answer leaves the size comparison implicit and the tiny ripple crossing a lake strains the image.
+en 32964 pass The promise includes longer ears and every snowball without extra text.
+en 32965 pass The roles reverse naturally from tending the pot to receiving an invitation.
+en 32966 pass The museum plate explains why they use their own money.
+en 32967 pass The seat cushion joke is a concise complaint grounded in the landing.

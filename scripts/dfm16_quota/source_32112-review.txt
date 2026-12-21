@@ -1,0 +1,16 @@
+da 32112 pass The alternate heroine's secret boat is quoted from the first line.
+da 32113 pass The hare's futile digging redirects Rita's wish toward warmth and food.
+da 32114 pass Alex proposes sharing and each place setting receives a treasure.
+da 32115 pass Ten crabs retrieving one pearl inspire Leo's shared repair plan.
+da 32116 pass The mouth of stone and wave sounds lead to a shell for each friend.
+da 32117 pass Moving from bench to circle to host shows Samuel's confidence growing.
+da 32118 pass The exact objection precedes the pairing suggestion and unresolved choice.
+da 32119 pass A faulty bulb accounts for the light while the pictured bench opens another possibility.
+en 32112 pass Both runners reach the flower together in the bird's pose.
+en 32113 pass Jose proposes the hat contest and the wind resets the game.
+en 32114 pass The glowing stone marks the book's hiding place before the dragon interrupts.
+en 32115 pass The ankle explains the pause and the clipboard restores Jose's participation.
+en 32116 pass Seasons now run in order and the quoted last sentence lands the sock joke.
+en 32117 pass Breathing buys time to spot the bubbles and follow them up.
+en 32118 pass Six feet versus two motivates the hop and the group copies it.
+en 32119 pass The rabbit initiates play after Peter frees it and eventually sleeps on his back.

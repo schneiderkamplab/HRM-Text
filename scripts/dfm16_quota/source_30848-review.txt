@@ -1,0 +1,16 @@
+da 30848 pass The spectacular first hit answers the lonely robot's hesitation.
+da 30849 pass The shoelace joke fits the caterpillars and the sung invitation is exact.
+da 30850 pass The wobbling jump connects laughter to dancing.
+da 30851 pass The empty seat and unsent question capture missing companionship.
+da 30852 edit Name the robot explicitly since Hun could refer to the scientist and smooth the aside about days off.
+da 30853 pass The vanishing fisherman and fading song sustain the requested melancholy.
+da 30854 pass Paw support and catching the spool make two distinct saves.
+da 30855 pass The lifted foot holds the choice open and the book is clear.
+en 30848 edit Make the green waves plausible by giving them two paints to mix.
+en 30849 edit Correct agreement for the cape and wand and avoid repeated air.
+en 30850 pass The decoy run sets up the goal and the father's line rings true.
+en 30851 pass The wizard dates the change fifty baskets before Kim notices it.
+en 30852 pass The extra arms make the instruction impossible and the quote accurate.
+en 30853 pass The redesigned lot makes the petition outcome concrete.
+en 30854 pass Recognizing her own voices makes the library discovery lonely.
+en 30855 edit Explain why the boy climbs a wall when he can walk straight to the cushion.

@@ -1,0 +1,4 @@
+en 31186 pass A silent landing and gesture leave the splash as the first amplified sound.
+en 31191 pass Endless cloud chasing explains the village's safety and the final reply matches.
+en 31185 pass The stoppage and last kick explain the timing and the rides convey solidarity.
+en 31189 pass All three skills are used and the arrow now gives the exact direction.

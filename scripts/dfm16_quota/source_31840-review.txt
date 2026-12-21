@@ -1,0 +1,16 @@
+da 31840 edit A handful of flowers cannot readily make a wreath large enough to dance in together.
+da 31841 pass The branches inspire the woven net and the acorns give the jester extra juggling practice.
+da 31842 pass The price sounds small but the ending shows the actual loss of her ability to love.
+da 31843 pass The saved seeds set up the promised next visit and the full sentence matches.
+da 31844 pass The signals work in both directions and Liv sees the red dot.
+da 31845 pass The map supplies the destination and the quoted challenge leaves a genuine puzzle.
+da 31846 edit The bus destination gives a good ending but the fruit remains in hand during the change to wings.
+da 31847 pass The dance partner is a plausible trigger and the answer marks jealousy as inference.
+en 31840 edit The opening pronouns and the later switch between two male subjects obscure who feels betrayed.
+en 31841 pass The sand drawing changes from a plan for a boat to a plan for a destination.
+en 31842 edit Peter is tracing the symbols too and the copying plan needs a clear way to keep the path lit.
+en 31843 pass Five marks in the dust and the lingering prints give a friendly ghost a physical presence.
+en 31844 edit She picks up the phone to set an alarm that is already on and the morning routine needs introduction.
+en 31845 edit A captain taking a picture of the entire lineup may leave another gap and the emotional invitation deserves a more specific response.
+en 31846 pass The final hand makes the painted tower unsettling and the tap count matches.
+en 31847 edit Calling it the first whale before the initial test is clear makes the chronology of the design meeting awkward.

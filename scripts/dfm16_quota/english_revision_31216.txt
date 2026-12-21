@@ -1,0 +1,4 @@
+en-31220|was stuck in the snow.|was stuck in a maze of snowdrifts. Every path he tried led to a wall of snow.
+en-31223|Remember the day we spent an hour looking for your glasses in the water? You were wearing them the whole time!|Remember how we leaned over the side of the boat to look for your glasses in the water? I spotted them in your reflection. You were wearing them the whole time!
+en-31218|Now the field was empty,|When she arrived that afternoon, the field was empty,|A small red boot stopped the ball at the far end of the field.|A child in a yellow raincoat had just come through the gate. A small red boot stopped the ball.|The ball came rolling back.|The child kicked the ball back to her.
+en-31219|He crawled through a gap in the boards and rolled it back out.|While the others searched the yard, he squeezed through a narrow gap under the porch and rolled the ball back out onto the grass.

@@ -1,0 +1,3 @@
+da 31659 pass The map and chest now correspond and the diver explicitly chooses to leave the resident in peace.
+da 31661 pass The shell carries a concrete invitation and the turtle reveals the nursery.
+da 31663 pass The leap hits the switch and both the waking lamp and the answer follow clearly.

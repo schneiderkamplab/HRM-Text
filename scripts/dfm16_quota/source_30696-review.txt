@@ -1,0 +1,16 @@
+da 30696 pass The third marked spot and the gift are clear.
+da 30697 edit The elder says vi kom forbi despite only seeing the footage.
+da 30698 pass The magnet question is reproduced exactly and the joke works.
+da 30699 edit Et spor af støvler should describe footprints.
+da 30700 edit Explain what tying down the roof has to do with putting the flag back up.
+da 30701 pass Cinnamon as a former innovation gives the tentative reading strong support.
+da 30702 pass The nest and closing lullaby complete the slow growth story.
+da 30703 pass The change in scale and each child's button are explicit.
+en 30696 edit Opening at dawn conflicts with coming earlier tomorrow unless game time is distinguished.
+en 30697 pass The breach of confidence and the belated apology are concrete.
+en 30698 pass The single quoted line follows the greeting exactly.
+en 30699 pass Stage and curtain show the dream and fear as requested.
+en 30700 pass The screen supplies evidence for the concern without revealing his motives.
+en 30701 pass Lifting the loop resolves the tightening and the colors close the scene.
+en 30702 edit Pip passes the pine rather than specifying the time to reach it.
+en 30703 pass The robot-shaped breakfast returns the gesture and the roles match.

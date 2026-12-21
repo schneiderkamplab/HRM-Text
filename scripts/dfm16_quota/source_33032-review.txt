@@ -1,0 +1,16 @@
+da 33032 pass The invitation lists all three toys and asks for ideas for games.
+da 33033 pass special-style The tray rattling and warm sweet scent add sensory detail to the two sentences.
+da 33034 pass special-devices The ribbon comparison is quoted exactly and its visual effect explained.
+da 33035 edit special-content The group question and the boy's answer work but the story never explicitly calls the rocket itself candy.
+da 33036 pass The flower's own journey explains the farewell to the other seeds.
+da 33037 pass special-style The simpler ending removes color and temperature adjectives while retaining the search.
+da 33038 pass Leo emerges and Samuel keeps watching while the final sound remains ambiguous.
+da 33039 pass special-content All animal mentions in the new ending become mice and two still guard the goal.
+en 33032 pass special-content Three sentences change the protagonist and lighting while retaining the identity question.
+en 33033 pass special-devices Direct identification contrasts accurately with the explicit comparison of stars and eyes.
+en 33034 pass The keyboard and door keys explain the riddle's wordplay.
+en 33035 pass special-language Gaze and dream both shift to present with the remaining words intact.
+en 33036 pass special-style Three simple statements replace the comparisons and retain the glowing fish.
+en 33037 pass special-content The ghost now narrates, finds the ring and fades, all in present tense.
+en 33038 edit The stars offer a direction but the map does not actually show the arrow pointing toward home.
+en 33039 pass special-style The turtle's admission is followed by a gentle offer of company.

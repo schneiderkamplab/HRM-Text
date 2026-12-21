@@ -1,0 +1,16 @@
+da 32792 pass The broad foundation and taper explain why the rebuilt tower stays upright.
+da 32793 pass Alice recalls slipping and rolling back up before the music ends and names silver.
+da 32794 pass The new question replaces only the gate with a bridge.
+da 32795 pass Jean uses his fingers to imitate the aliens' ear movements.
+da 32796 pass The first-person retelling keeps the twig, question and passing group within scope.
+da 32797 pass The simpler riddle refers to today without stating tomorrow.
+da 32798 pass The morning sun accounts for the flash before the mirror becomes her audience.
+da 32799 pass His worries absorb his attention before the bird helps him hear the roots.
+en 32792 pass The girl gives the owl glasses and the fox a tiny hat.
+en 32793 pass The question sounds grumpy and names the burnt toast without a tag.
+en 32794 pass Flat painted shells explain the surprise without stranding the dolphin.
+en 32795 pass Rita narrates the thumbprints in two sentences preserving the smaller house.
+en 32796 pass Lena gives the order and the robot physically blocks the path.
+en 32797 pass The formal notice starts with the requested address and corrects hat to crown.
+en 32798 pass Lena invites friends to the backyard for ukulele music now that the sun is out.
+en 32799 pass One quotation asks the reason first and requests the color back second.

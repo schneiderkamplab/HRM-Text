@@ -1,0 +1,6 @@
+da 7324 pass The group gives the organizer a chance to play.
+da 7325 pass The toys and marbles turn the garden into a game.
+da 7326 pass The book predicts the tea and invites Elias to choose the next event.
+da 7327 pass The picture gives the quiet robot a way to invite conversation.
+da 7328 pass The telescope leads to a specific clue in the tower.
+da 7332 edit The unexpected landing is left unresolved despite the request to finish the story.

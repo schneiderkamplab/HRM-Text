@@ -1,0 +1,13 @@
+en 3764 pass Dream transformation and the dragon's growth make the ride plausible.
+en 3765 edit Gold appears without the chest ever opening or revealing its contents.
+en 3767 pass Sharing stories of clumsy starts meets Samuel's need for companionship.
+en 3768 pass The tiny dinosaur can travel with companions on a leaf.
+en 3769 pass Opening the shutters lets the village see what the glow contains.
+en 3770 pass A guided school trip allows the children to discover the tunnel and its marker.
+en 3771 pass The dragon releases enough stars to light the way home.
+en 3772 pass The creature falling asleep in Elara's palm reverses the rumors.
+en 3774 pass The lively breakfast escapes just as the fork appears.
+en 3775 pass Losing the savings gives the search a concrete purpose and fits the giant's condition.
+en 3776 pass The children measuring their height show the mural's effect.
+en 3777 edit On the grass repeats unnecessarily in adjacent sentences.
+en 3778 edit The fox's prank does not clearly establish who is trapped or why the turtle leaves a gift.

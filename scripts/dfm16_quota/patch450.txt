@@ -1,0 +1,4 @@
+da 5497 pass Noterne forbinder huletegninger og besøgende.
+da 5498 pass Nøglen åbner døren ved vandfaldet.
+da 5501 pass Vinden fører Alma både ud og hjem.
+da 5503 pass Redningen belønnes med vejen til bugten.

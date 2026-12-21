@@ -1,0 +1,16 @@
+da 31056 edit The fish jumping into his hand needs an explicit lift to complete the spell.
+da 31057 pass The recovered stone revives the song and annual celebration.
+da 31058 edit Two letters run together without a narrative transition.
+da 31059 pass Hunger turns the hunt into a shared meal under the tree.
+da 31060 pass Dancing behind the tree sets up the public invitation.
+da 31061 edit The question about the crossed twigs is unnecessarily formal.
+da 31062 pass Water in the red can keeps his hope open.
+da 31063 edit Pronouns leave the owner of the empty pot unclear.
+en 31056 pass Camera and crew see nothing while Rita sees her double.
+en 31057 pass Star shapes keep the boy company while help arrives.
+en 31058 pass Moving O to the front then swapping N and E spells ONE.
+en 31059 pass Cabbage phrase tests the echo and earns the last joke.
+en 31060 pass Preserved sign and the invitation ground the reunion.
+en 31061 pass Pea vine holds the wrist while watering reveals abundance.
+en 31062 pass Donkey name correction brings the ghost into the storytelling.
+en 31063 pass The silver teaspoon confirms the grandmother's prediction.

@@ -1,0 +1,16 @@
+da 30504 edit Use two points explicitly in the question and answer to avoid awkward dobbelt point.
+da 30505 pass The backward basket precedes the failed spinning attempt.
+da 30506 pass His funny memory makes the girl laugh and her color follows.
+da 30507 pass The first note leads to the missing melody in the shell.
+da 30508 pass The precise advice leads directly to noticing the ants.
+da 30509 edit The final den could refer to the open door or the rose.
+da 30510 pass Light left in each footprint supports the magical interpretation.
+da 30511 pass Freja's exact final line turns the overshoot into a consolation.
+en 30504 pass The three moons identify the home and the book enables her return.
+en 30505 pass The family tradition explains her improvised soup verse.
+en 30506 edit The traveler's identity on meeting again needs to be explicit for the follow-up.
+en 30507 pass The goose story is the one read twice and the ribbon secures his own letters.
+en 30508 pass The remembered sentence is exact and his sister reinforces it.
+en 30509 edit Explain why a pot from the garden was on a departing cart.
+en 30510 edit The answer's trailing phrase awkwardly attaches to the narrator.
+en 30511 pass The dented bottle links the first success to his own coaching.

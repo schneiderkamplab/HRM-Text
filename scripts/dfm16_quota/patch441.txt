@@ -1,0 +1,15 @@
+da 5386 pass Halen giver dansen en rytme.
+da 5387 pass Horn og varmt pust gør mødet sanseligt.
+da 5388 pass Tulipanens duft vækker mindet om mormor.
+da 5392 pass Bolsjerne bryder isen før dansen.
+da 5393 pass Turen mod lyset svarer på frygten.
+da 5396 pass Styrepinden løsner sig før kursændringen.
+da 5397 pass Såning følges af blomster og sommerfugle.
+da 5398 edit Ilden døde hen til gløder lyder stadig stift.
+da 5399 pass De to skaber hver sit portræt af hinanden.
+da 5400 pass Trillebøren viser viljen til at begynde.
+da 5402 pass Brevet giver mod til at tale med læreren.
+da 5405 pass Mågen henter blomsten og broren kalder.
+da 5407 pass Familien gør rejsen overflødig.
+da 5408 pass Fælles malerarbejde bryder prinsens ensomhed.
+da 5410 edit Øvede sig gentages nu i nabosætninger.

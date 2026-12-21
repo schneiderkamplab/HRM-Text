@@ -1,0 +1,16 @@
+da 31872 pass The shared cue coordinates the push and the crown gives the king a comic ending.
+da 31873 edit The rescuer returns with a box three weeks later without explicitly establishing the bird's recovery.
+da 31874 pass The boots and departing darkness suggest abduction without specifying a destination.
+da 31875 edit The narrator says only they know the heart is hidden but Lily is already searching for it and the reason for deception is thin.
+da 31876 pass The paper nose and letter give the grandson a distinctive role in continuing the story.
+da 31877 edit The real players' shadows blur the distinction between the book and the field and the song has no words for the friends to join in with.
+da 31878 edit The stiff shoes are still on when Alice tickles her foot and the question has a redundant med.
+da 31879 pass The shared sweets and shelter make the brief thank you intelligible.
+en 31872 edit The man adding the sail is inferred but stated as certain and the inside glass needs mist to draw on.
+en 31873 edit The catch never moves from the net to the box so cutting windows lacks a clear purpose.
+en 31874 pass The tree preserves the shared names and the empty return respects the ending.
+en 31875 pass The eleven assists exceed her personal best while the coach acknowledges the missed shot.
+en 31876 pass The slowing turn sets up the requested suspended ending.
+en 31877 pass The bee drawing links the note to her letters and the quoted words match.
+en 31878 edit The friends take turns with the book but it is unclear how the boy can finally share the star stories.
+en 31879 pass The second chair makes the growing friendship tangible and the sprout goes unnoticed.

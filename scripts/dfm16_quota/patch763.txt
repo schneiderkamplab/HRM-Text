@@ -1,0 +1,6 @@
+da 7286 edit Mads closes the box on the square without having taken it along.
+da 7288 pass Ida shows the giant how his hand protects the flower.
+da 7289 pass The map gives Ida the means to negotiate an equal share.
+da 7291 pass The rabbits become regular visitors to Ida's garden.
+da 7292 pass Emil receives credit and still asks to be consulted next time.
+da 7293 edit The wholesale change from a treasure quest to an organized race loses too much of the source.

@@ -1,0 +1,3 @@
+en-31265|“the girl closed the bakery early and took him out to dinner.”|“the girl closed the bakery early and asked him out to dinner.”|the girl takes the boy out to dinner.|the girl asks the boy out to dinner.
+en-31268|“I haven't even hidden yet!”|“Polo! I haven't even hidden yet!”
+en-31270|We had a race to see who could fill a bucket with a leaky spoon.|We had a race to see which team could fill a bucket first. All we could use were spoons with holes in them.|She had brought two spoons and a potato.|She had brought a potato. The captain handed them two spoons, each with a hole in the middle.

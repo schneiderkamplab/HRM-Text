@@ -1,0 +1,16 @@
+da 31216 pass The bus example grounds the question of duration and the ticking answers the silence.
+da 31217 edit The invitation asks him to stand at the other end of the seesaw instead of sitting on it.
+da 31218 pass The missing tune leaves room for doubt and the answer respects that limit.
+da 31219 edit The crown appears to sit on the horse and the hand being withdrawn needs clearer staging.
+da 31220 edit The captain sees the identifying lily and gives her sister the right name without recognizing her.
+da 31221 pass The yellow swing resolves the four roofs and the man's farewell preserves the joke.
+da 31222 pass The chimney accident establishes the game rule before the king's dance.
+da 31223 edit Stepping on paths makes notes but the creatures merely stand there during the concert.
+en 31216 pass The notebook handoff keeps the story going and the exact invitation matches.
+en 31217 pass The class story is specific and she rehearses it for a willing audience.
+en 31218 pass The returned pass supports hope without promising a friendship.
+en 31219 pass The porch rescue turns into a chance to enjoy being able to hide again.
+en 31220 edit Being stuck and immediately hopping away leaves the rabbit's predicament unclear.
+en 31221 pass The sailors stirring motivate the return and the rolling over makes a vivid ending.
+en 31222 pass The channel answers the return problem left open in the princess story.
+en 31223 edit An hour of searching while both look at the glasses on his face stretches the joke.

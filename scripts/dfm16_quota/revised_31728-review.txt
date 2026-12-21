@@ -1,0 +1,3 @@
+da 31730 pass The guard's question suggests complicity and leaves the boy at the gate as requested.
+da 31731 pass The landing and boarding connect radio contact to repairs and both ships can leave together.
+da 31732 edit Two adjacent separately quoted speeches by Kim suggest a change of speaker and make the attribution of the bite observation unclear.

@@ -1,0 +1,4 @@
+en 31088 pass Timer lets the photographer join the pose before the sneeze.
+en 31089 pass Tucked flower makes the explorers' imitation plausible.
+en 31094 pass Flashlight provides a way out after the lantern vision ends.
+en 31092 pass Neighbor receives the text and tries his footwork again at breakfast.

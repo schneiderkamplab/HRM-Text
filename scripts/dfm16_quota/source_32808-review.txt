@@ -1,0 +1,16 @@
+da 32808 pass The invitation switches games and explains Leo counting afterward.
+da 32809 pass Alex distinguishes Mia's window from the seats he installed.
+da 32810 pass The three bends are counted separately during the race.
+da 32811 pass Neighbor offers Rita cocoa in direct speech without attribution.
+da 32812 pass The lit container draws the scrap dealers away while the crew retrieves the satellite.
+da 32813 pass Alex connects the falling leaves to Rexy's roar and his missed catch.
+da 32814 pass The moon directs the girl to her luminous companion.
+da 32815 pass The replacement turns the tiny candy bear into an implausible raft in the dream.
+en 32808 pass Planting before the shower lets rain water the seeds and the first drop marks the deadline.
+en 32809 pass Kim narrates the push in two sentences ending at the rescue.
+en 32810 pass The stone frog's mouth is the exact location of the acorn.
+en 32811 pass The question names the reversed activities and drops the speech tag.
+en 32812 pass The rain itself explains why the creatures make small deliveries.
+en 32813 pass The one-sentence contrast between boots and footprints explains the rabbit's perception.
+en 32814 pass The new question turns the storm into a welcome opportunity for another rainbow.
+en 32815 pass The response preserves the capitalization and final punctuation of the screen message.

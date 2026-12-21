@@ -1,0 +1,16 @@
+da 32840 pass The owl teases Emmanuel about the book once he and Maria have found common ground.
+da 32841 pass The overturned water glass explains the colors bleeding together.
+da 32842 pass Two direct sentences invite her father to dance and tell stories.
+da 32843 pass The channel and the castle correspond to the edge and top of the sandbank.
+da 32844 pass The new question asks about the following night's destination.
+da 32845 pass Ada spots the yellow stone above the door.
+da 32846 pass Borrowed wings from a fly give Jose a different comic guess.
+da 32847 pass The rockfall explains why the marked route cannot be followed.
+en 32840 pass The captain gives the coach the exact wording of the midnight message.
+en 32841 pass The banner and date are reproduced above the band.
+en 32842 pass The baking joke refers to using the recipes without a speech tag.
+en 32843 pass Glitter was the accidental ingredient in the dough.
+en 32844 pass The knight mistakes the armor for a culprit when demanding an explanation.
+en 32845 pass A single gray doorknob is the object left in Luis's hand.
+en 32846 pass Rosa narrates the encounter and shared mangoes while identifying their common destination.
+en 32847 pass The slash separates the two lines and see rhymes with tree.

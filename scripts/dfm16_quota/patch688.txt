@@ -1,0 +1,8 @@
+en 6778 pass Sled travels to open meadow.
+en 6779 pass Key frees figures with spooky footprints.
+en 6780 pass Paw nominates dog for captain.
+en 6781 pass Creature reaches family at river.
+en 6784 pass Admission earns book.
+en 6785 pass Snack warning explains trap.
+en 6786 pass Checkerboard leads to quiet play.
+en 6787 pass Release clearly follows unhooking.

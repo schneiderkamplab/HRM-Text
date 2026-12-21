@@ -1,0 +1,16 @@
+da 31616 pass The exact wish leads to a shared map and blinking greeting.
+da 31617 pass The old partner gets a place in the couple's kitchen.
+da 31618 pass An interested listener helps Maria try sharing at school.
+da 31619 pass The poem's opening echoes Selma's difficulty answering in time.
+da 31620 pass The flap conceals the bus title for a child's unexpected guess.
+da 31621 pass The father's reply reverses who was lucky after the adoption.
+da 31622 pass Leaving before the song ends quietly signals disappointment.
+da 31623 edit The first rescue needs confirmation from the hero and the houses shrinking is distracting.
+en 31616 pass The rolling cheese prompts the exact chant and the cracker payoff.
+en 31617 edit Establish how Maria knows the second red button is a stop button.
+en 31618 edit A place to rest to a tired eagle is awkward.
+en 31619 edit Lose his way into the village suggests getting lost instead of losing access.
+en 31620 pass The handwritten note gives Max a role in the mystery.
+en 31621 pass The balloon connects the childhood memory with the rising orb.
+en 31622 pass Toss and second landing clearly distinguish the two friends.
+en 31623 edit The ending invokes rain in the bowl without showing how it was collected.

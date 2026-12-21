@@ -1,0 +1,16 @@
+da 31856 pass The construction time and first solo flight justify the reluctance and the last request suggests trying again.
+da 31857 edit After school help shifts to a morning release and lunch bell without explaining why the children are there.
+da 31858 edit The aliens' plan is conveniently labeled in a language Emmanuel can read and the group photo needs clearer cover.
+da 31859 edit The question asks what she shouts but the story does not explicitly say she shouts.
+da 31860 pass The necklace memory and decision to open the gate give the scene a quiet turn toward company.
+da 31861 edit The time machine needs a time shift in addition to the jungle and the parrot's first request lacks context.
+da 31862 pass The dawn disclosure and cinnamon farewell suit the bittersweet ending and the quote matches.
+da 31863 edit The connection between the sailor's letter and the ferry needs to be established for the revised opening to work.
+en 31856 pass Repeating the name turns a discovery into a song the children can remember.
+en 31857 edit The count of five is ambiguous because the first frog is climbing back aboard.
+en 31858 pass The empty seat and the word too support shared loss without forcing comfort.
+en 31859 pass The mint leads to tea and the growing number of cups shows the changing neighborhood.
+en 31860 pass The reflections answer Alice's question visually and the exact line matches.
+en 31861 pass The king's own question shows the change and the bush pinpoints the hidden door.
+en 31862 edit Jean opens in the dark and the scene jumps back to bedtime without marking the transition.
+en 31863 pass The smell rather than literacy explains the diversion and the sign pays off the joke.

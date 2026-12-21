@@ -1,0 +1,16 @@
+da 30256 pass Glitter on the ear leaves a trace of Emmyland outside the box.
+da 30257 pass Dream and surf support his choice to stay ashore.
+da 30258 pass The bicycle photograph evokes a specific family story.
+da 30259 edit The spinning portal description is awkward and the ride starts before the helmet.
+da 30260 pass Bedroom window links the hidden garden to the bedtime song.
+da 30261 pass The freed fairy grants the trip home and the tea party adds surprise.
+da 30262 pass Muddy footprints show rainfall without instantly restoring dead grain.
+da 30263 pass The tapping foot signals interest before Anne joins the musicians.
+en 30256 pass The search assigns distinct jobs to birds and rabbits.
+en 30257 pass The mother's song explains the value of the box after the theft.
+en 30258 pass The familiar face foreshadows Anne's discovery of her power.
+en 30259 pass Footprints frame the change from play to relief at being found.
+en 30260 pass The windowsill gives the saved crystal a place in the new home.
+en 30261 pass Letting her observe the game supports the tentative prediction.
+en 30262 pass Repeated dreams explain the warning and a puddle replaces the flood.
+en 30263 pass The glowing pocket threatens the pilot's secret and answers the question.

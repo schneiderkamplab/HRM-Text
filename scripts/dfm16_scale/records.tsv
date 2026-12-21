@@ -1,0 +1,20 @@
+da	Vi har bestilt 9 vegetarretter og 13 med fisk.	vegetar,fisk	9,13	To af dem, der valgte fisk, vil hellere have vegetarret.	11,11
+da	Der er 28 tilmeldte til turen. Vi kender ikke antallet af ledige pladser.	tilmeldte,ledige	28,?	Bussen har 35 pladser i alt, og der er ingen andre passagerer.	28,7
+da	På første sal står der seks flyttekasser. Der står også nogle i kælderen, men jeg har ikke talt dem.	første_sal,kælder	6,?	Der er 15 kasser i alt fordelt på de to steder.	6,9
+da	Vi har lige nu 22 hele og 3 defekte lamper på lager.	hele,defekte	22,3	Vi har repareret to af de defekte.	24,1
+da	På ventelisten står der 11 børn og 4 voksne.	børn,voksne	11,4	Alle de voksne og et af børnene har fået plads. Vis kun dem, der stadig venter.	10,0
+da	Klubben har 17 kajakker. Antallet af kanoer står ikke i referatet.	kajakker,kanoer	17,?	Jeg har nu talt 6 kanoer. Vi har desuden solgt en af kajakkerne.	16,6
+da	Der er 36 blå og 12 hvide fliser i kassen.	blå,hvide	36,12	Vi brugte en tredjedel af de blå og halvdelen af de hvide. Hvor mange er der tilbage?	24,6
+da	Jeg har 8 par handsker og 3 løse handsker.	par,løse	8,3	To af de løse viser sig at danne et par.	9,1
+da	Til loppemarkedet er der lejet 14 borde. Jeg mangler tallet for stole.	borde,stole	14,?	Der følger to stole med hvert bord, og det er alle de stole, vi får.	14,28
+da	I hundepensionen er der 5 store og 8 små hunde.	store,små	5,8	Tre af de små bliver hentet, og to store kommer til.	7,5
+en	Our workshop sold 16 adult tickets and 12 student tickets.	adult,student	16,12	Three adults switched to the student rate.	13,15
+en	The greenhouse has 32 tomato plants. I haven't counted the peppers yet.	tomatoes,peppers	32,?	I counted the peppers. There are half as many as there are tomato plants.	32,16
+en	I borrowed 7 paperbacks and 2 hardcovers.	paperbacks,hardcovers	7,2	I returned all the hardcovers and one paperback. What's still on loan?	6,0
+en	We have 54 mugs in stock. I don't have a figure for bowls.	mugs,bowls	54,?	The bowls arrived in four boxes of nine. There were no bowls before that.	54,36
+en	The laundry room has 8 working dryers and 3 broken ones.	working,broken	8,3	One more dryer broke down this morning.	7,4
+en	There are 11 red and 15 yellow flags in the supply bag.	red,yellow	11,15	I mixed up the colors. Swap the counts.	15,11
+en	Fourteen singers have confirmed. We haven't counted the people who declined.	confirmed,declined	14,?	We invited 20 people and everyone has answered yes or no.	14,6
+en	The shop took in 24 bikes for repairs and has finished 10 of them.	finished,unfinished	10,14	Another six are ready for pickup.	16,8
+en	There are 30 sheets in the top drawer and none in the bottom one.	top,bottom	30,0	I moved a fifth of the stack to the bottom drawer.	24,6
+en	We have reserved 18 indoor seats. The number of outdoor seats reserved isn't listed.	indoor,outdoor	18,?	We reserved 25 in total, split between those two areas.	18,7

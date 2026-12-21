@@ -1,0 +1,5 @@
+en 8218 pass A literal puff of ash gives way to an invitation.
+en 8219 pass The drooping branch brings the kite within umbrella reach.
+en 8220 pass The tiny passengers explain the urgent plea.
+en 8221 pass The second map closes the loop with Grandpa.
+en 8222 pass The dark transformation justifies Lily's retreat.

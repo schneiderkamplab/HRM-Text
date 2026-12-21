@@ -1,0 +1,10 @@
+en 2082 pass Small world and single string make switch work.
+en 2083 pass Folded paper evokes quiet presence.
+en 2084 pass Boot becomes flower planter.
+en 2085 pass Hole makes scarf unmistakable.
+en 2087 edit Which sister spotted whom is ambiguous.
+en 2088 pass School and homes show rebuilding.
+en 2089 pass Blank canvas becomes class presentation.
+en 2092 pass Star marks owl's cloud home.
+en 2093 pass Fairy becomes marble partner.
+en 2094 pass Knocking opens rotating entrance.

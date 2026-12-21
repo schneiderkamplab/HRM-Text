@@ -1,0 +1,16 @@
+da 32304 pass The shared book explains the invitation and the friends build a feast of their own.
+da 32305 edit The reading and watching roles need to explain how the pair actually solve a changing puzzle.
+da 32306 pass Light and whispering have physical sources and the quick walk suggests lingering nerves.
+da 32307 pass The star sandwiches give a visual answer before the requested puppy cliffhanger.
+da 32308 pass The door vanishes at a touch and the twin spruces fix its location.
+da 32309 edit The final pronouns in the reply make the two sisters' feelings hard to distinguish.
+da 32310 pass The friend's premature mention of the money exposes his knowledge and Leo's counterproposal fits.
+da 32311 edit The speakers asking to grow shift from letters to flowers without a clear relation.
+en 32304 pass The repeated gesture contrasts early support with the playful finish after months of practice.
+en 32305 pass Hand lifting is a comic precaution after chasing the fruit.
+en 32306 pass Anne sees the visible shoes and the answer identifies her discovery.
+en 32307 edit Specify the number of friends for the paw puzzle and clarify how they retrieve the box.
+en 32308 pass The familiar stone bridge connects the painted history to the library audience.
+en 32309 edit The dog brings back a shot rather than a ball grammatically and the field entrance could be smoother.
+en 32310 pass The broken lock ends the danger gently and the girl's role is explicit.
+en 32311 pass The advice fits the tiny clock tower reveal and is reproduced exactly.

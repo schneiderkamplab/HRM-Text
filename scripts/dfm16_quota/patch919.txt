@@ -1,0 +1,8 @@
+en 8355 pass Reciting the first scene earns Leo the substitution.
+en 8356 pass The tear reveals the nature of the festival.
+en 8357 pass The mug ring carries the memory into the illustration.
+en 8359 pass The last rose closes the rescue.
+en 8360 pass The spell lifts the dinosaur from the grass.
+en 8362 pass The chime proves the kingdom still lives.
+en 8363 pass The latch explains the strike and the pages restore her voice.
+en 8365 pass His half of the joke makes the grief specific.

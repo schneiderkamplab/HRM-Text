@@ -1,0 +1,3 @@
+en-31968|Mia recognized the hat. She'd lost it climbing over the fence ten minutes earlier.|Mia recognized the crooked purple feather she'd sewn to the brim herself. She'd lost that hat climbing over the fence ten minutes earlier.|She recognizes it as the hat she lost climbing over the fence a few minutes earlier.|She recognizes the crooked purple feather she sewed to the brim.
+en-31973|Beside a sketch of a fallen tree|Beside a sketch of an oak with a branch hanging low over the path
+en-31974|“And how many are up on the ceiling now?”|They watched every remaining balloon rise to the ceiling. “And how many are up on the ceiling now?”

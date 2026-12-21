@@ -1,0 +1,8 @@
+en 8257 pass Otto's straight line quip fits his predicament.
+en 8258 pass Torn sails justify the replacements and the harbor closes the trip.
+en 8260 pass Flower names connect the visitor and the gardener.
+en 8261 pass The cracked rock on the coins leads to the map.
+en 8262 edit A single handwritten word is followed by four words.
+en 8263 pass Kate overhearing his practice pays off the missed deadline.
+en 8264 pass The splash gives the turtle her own game.
+en 8265 pass A listener answers Leo's loneliness.

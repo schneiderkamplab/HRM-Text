@@ -1,0 +1,11 @@
+en 4808 pass Curtain connects her bedroom to the singing valley.
+en 4809 pass The valley confirms his grandfather's story.
+en 4810 pass Matching three stars gives the players a puzzle to solve.
+en 4811 pass The merchant supplies the promised snack.
+en 4812 edit Adjacent Peter openings and ambiguous placement of intent on revenge.
+en 4813 pass Bent spoon shape reveals the woman's identity.
+en 4814 pass The moving swing leads to a childhood version of Grandma.
+en 4815 pass Two photographs tell the story of a secret aviator.
+en 4816 pass Feather trail gives the king and princess a way to find the chicken.
+en 4817 pass The flooded road completes the pirate joke.
+en 4818 edit Her birthday precedes the only possible antecedent in a possessive phrase.

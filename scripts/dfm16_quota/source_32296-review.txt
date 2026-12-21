@@ -1,0 +1,16 @@
+da 32296 pass The quiet introduction contrasts with laughing while jumping and the response cites both.
+da 32297 edit The last two trees on one leg are hard to picture as a workable new clue.
+da 32298 pass The remembered wish spinner gives her a reason to remain despite her fear.
+da 32299 pass Counting the crew confirms what Kim values and the exact line is reproduced.
+da 32300 pass The puppy offers a shared laugh before introductions and the bus invitation shows acceptance.
+da 32301 pass The kitchen job connects rising dough to the game and the bag of buns.
+da 32302 edit The wish is specifically to have the flower on the nightstand so the answer needs qualification.
+da 32303 edit The workshop's location relative to the square needs to support the arrival claim.
+en 32296 edit Never receiving a reply clashes with the eventual letter and the father's fate needs to be distinguished from the concert's.
+en 32297 pass The mother's humming connects the whale song to bath time and the shell is explicit.
+en 32298 pass The matching name and house justify the inference without confirming authorship.
+en 32299 pass The organizer supplies the glow sticks and the runaway blanket leads to another view of lights.
+en 32300 pass The robots' complementary movements make a pair and the question is exact.
+en 32301 edit Jean picks up the guitar but never clearly plays alongside MusicBot.
+en 32302 pass The gradual ramp solves the original obstacle and the tracks confirm it.
+en 32303 pass The return of the low note and toes shows the change in response to thunder.

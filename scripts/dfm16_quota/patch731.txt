@@ -1,0 +1,6 @@
+en 6984 pass The hat earns a comic payoff without the title spoiling it.
+en 6985 pass Both clues fit the river and its sound closes the bedtime scene.
+en 6987 pass Rabbit tracks turn the child's worry into a gentle joke.
+en 6989 pass The guide stops the machinery and the rescued toys celebrate.
+en 6990 pass The daisies ask for help and the shield protects the seedlings.
+en 6991 edit Two successive When openings blunt the reunion.

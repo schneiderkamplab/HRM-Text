@@ -1,0 +1,16 @@
+da 30840 edit Explain why guests come to the house despite the unsent venue change.
+da 30841 pass The last flower anchors the magic and the plea is the requested ending.
+da 30842 pass The two sticky surfaces use up the wishes and the socks stay behind.
+da 30843 pass Three cookies and a pretend sand cake suit the short playground request.
+da 30844 edit Clarify that the money was already gone during the encounter and make the receipt riddle more natural.
+da 30845 pass The blue ceiling and bus reflections ground the idea in Lena's own room.
+da 30846 edit Replace the awkward personification about books whispering over each other.
+da 30847 pass The self-kneading dough frees the baker and the old woman's feet signal the threat.
+en 30840 pass The repeated white horse explains the switch to a finger-painted portrait.
+en 30841 edit Name the moon model and avoid the second question competing with the riddle.
+en 30842 pass Pencil taps recover the tune without leaving the tree.
+en 30843 edit Replace the abrupt missing mail joke with a specific reason to cry.
+en 30844 pass The shrinking memory makes the cost of the birthday hour clear.
+en 30845 pass The painted sail rewards the voyage and identifies both roles.
+en 30846 pass The two objects and the moving sound set up the mystery.
+en 30847 pass Wearing the answer would spoil the riddle and the quote matches.

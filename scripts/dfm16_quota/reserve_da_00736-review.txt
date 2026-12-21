@@ -1,0 +1,16 @@
+da 736 pass The warm hands give a quiet answer to the wish.
+da 737 pass The lighthouse gives Jakob shelter and quiet.
+da 738 pass Glowing numbers and sighs precede the clock restarting.
+da 740 pass The garden launch answers the request.
+da 741 pass The fairy dust becomes a bedside light.
+da 745 pass Poul leaves with a specific message for his brother.
+da 746 pass The bed rocks like the ship after returning from the museum.
+da 747 pass The three-day deadline drives the filming.
+da 750 pass The stones form the same constellation as the map.
+da 752 pass The mermaid reaches the cave and meets the octopus.
+da 754 pass The warning precedes shutdown and the crystal restores power.
+da 757 edit Inconsistent quotation marks and unexpected reference to packaging.
+da 759 edit Creature emerging from an apple and turning back into one leaves the first apple unresolved.
+da 761 pass The dance winds down in the pillow fort.
+da 762 pass The giant clears the clouds and gets his thanks.
+da 764 pass The moon in the glass marble closes the bedtime story.

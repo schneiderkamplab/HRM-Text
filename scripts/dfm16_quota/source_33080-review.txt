@@ -1,0 +1,16 @@
+da 33080 pass special-content Three sentences replace both trampoline references and keep the promise intact.
+da 33081 pass The bird head is placed at the bow as described.
+da 33082 pass special-style The fire and moss images carry both the light and the whisper.
+da 33083 pass The laughter gives Mikkel a specific experience of joy to write about.
+da 33084 pass special-content Mia narrates the truce and includes herself among the six in the picture.
+da 33085 pass special-devices The answer quotes the drum metaphor and links it to the sudden fright.
+da 33086 pass The shortcut explains how Noor got ahead of the thief.
+da 33087 pass special-language Both past verbs become present with the object unchanged.
+en 33080 pass special-content Samuel offers to retrieve the boots and brings his earlier whale boast into the joke.
+en 33081 pass special-language The reported speech assigns the roof to Alex and the ladder to Leo.
+en 33082 pass special-devices The cold hard sensation is contrasted with the earlier warmth.
+en 33083 pass The answer connects the tree to nesting and the feather clue.
+en 33084 pass special-content The elephant explains its path from the perspective of a heavy walker.
+en 33085 pass special-style Sunset and dwindling cookies indicate elapsed time without the excluded word.
+en 33086 pass special-style Two short sentences preserve happiness and anticipation in plain language.
+en 33087 pass The screen and replacement are correctly distinguished by playground equipment.

@@ -1,0 +1,9 @@
+en 6200 pass Echo of laughter returns in statue.
+en 6201 pass Smile restores sweater color.
+en 6202 pass Each chalk color has a purpose.
+en 6203 pass Bow links stone to dancer.
+en 6205 edit Dress repeated within sentence.
+en 6206 pass Balancing trick delights the crowd.
+en 6207 edit Cage introduced abruptly and realized implies certainty.
+en 6208 pass Temporary shrinking by choice.
+en 6209 pass Silver first line demonstrates imagination.

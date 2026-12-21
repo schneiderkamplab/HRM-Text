@@ -1,0 +1,10 @@
+en 8090 pass The search gives Maria her first journal entry.
+en 8091 pass The blue nose answers the real unicorn.
+en 8092 edit The contest stops before we see their winning story.
+en 8094 pass The shrinking correspondence grounds Rita's disappointment.
+en 8095 pass The sailor and porch combine into a lighthouse scene.
+en 8096 edit The bird offers a wish but grants a second without explanation.
+en 8097 pass The unusual complaint fits the flowers' established voices.
+en 8098 pass Sparky retrieves the star as a dog would a ball.
+en 8099 pass Taking a turn leading freeze dance shows the robot has learned.
+en 8100 pass The hidden sign explains the traveler's trouble.

@@ -1,0 +1,2 @@
+en 31443 pass The shorter joke works aloud and leaves the exact riddle intact.
+en 31445 pass The answer now compares taking too much in both situations.

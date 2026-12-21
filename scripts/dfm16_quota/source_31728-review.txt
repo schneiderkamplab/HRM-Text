@@ -1,0 +1,16 @@
+da 31728 pass The small dinosaur's focus on each stone transfers to individual grips under supervision.
+da 31729 pass The scene inside the ball changes from snowy forest to bed and the snowdrift links the worlds.
+da 31730 edit The royal greeting confuses the thief and the king without any clue to explain the twist.
+da 31731 pass The wrench begins the partnership and the toothbrush signals acceptance of Maria's invitation.
+da 31732 edit Kim points out the bite marks but never explicitly warns Luis against opening the book.
+da 31733 pass The paint bucket follows the trumpet call and the crowded crossing completes the reversal.
+da 31734 pass The precise line about yesterday follows the creak and the shared rehearsal explains both fears.
+da 31735 pass Releasing a single knot gives the mills wind after the carpet has landed.
+en 31728 pass The exact question sets up the obedient departure and the ghost's futile commands.
+en 31729 pass The child envies flight but enjoys the bird's freedom and gets to share a game.
+en 31730 edit The hands on the kitchen wall sound disembodied and two nearby stories use clock hands as clues.
+en 31731 pass The teams' distinct roles set up the complaint about wasted cheese.
+en 31732 edit The invitation has no time or reason for a nighttime assignment and the final time joke misses a setup.
+en 31733 edit Remove storm exposure from the contest and make the revelation mysterious without thunder.
+en 31734 pass The question about next year conveys renewed interest without a sweeping confidence claim.
+en 31735 pass The travel journal explains why the map becomes a place to continue their ritual.

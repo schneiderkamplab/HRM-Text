@@ -1,0 +1,3 @@
+da 7033 pass Telescope confirms light restored.
+da 7038 pass Corrected opening and two-word title.
+da 7039 pass Picture loops back to cellar.

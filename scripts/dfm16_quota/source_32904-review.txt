@@ -1,0 +1,16 @@
+da 32904 pass The caption turns the ducks' cream eyebrows into a birthday present.
+da 32905 pass The left duck squeaks and alerts the neighbor.
+da 32906 pass Both closing sentences remain past tense with the hand in first person.
+da 32907 pass Bo mistakes the raccoon searching the rubbish bag for a bear.
+da 32908 pass The duck suggests the barn while the hen operates the key.
+da 32909 pass The woman confirms that she means him when proposing coffee tomorrow.
+da 32910 pass The sister asks whether a second film exists without assuming she knows it does.
+da 32911 pass Mia proposes inventing an adventure with her doll after the door disappoints her.
+en 32904 pass The star is pressed on a blue book cover.
+en 32905 pass Seven words warn of the hat's floating effect.
+en 32906 pass Rita credits the duck within two notebook sentences about the turtle contests.
+en 32907 pass A shared shell party is the offer accepted by the clam.
+en 32908 pass The new single sentence keeps the swing empty and conveys loss.
+en 32909 pass Sand falls from the shoes on returning to the yard.
+en 32910 pass The boy catches the rope in first person and retains his exact question.
+en 32911 pass The play title explicitly names both stones and flood.

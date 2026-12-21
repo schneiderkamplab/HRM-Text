@@ -1,0 +1,12 @@
+en 3523 pass The fairy switching from wand to companionship answers the temporary friend's disappearance.
+en 3524 pass The pilot's question about engines fits the contrast with a simple kite.
+en 3525 pass Sword dims in a solo fight and ends in shared custody.
+en 3526 pass Fish for the baker hints at restitution for the stolen loaves.
+en 3527 pass Moonlit search and gate crossing fulfill the brief adventure.
+en 3528 pass Bedroom nightlight gives the dragon flight a child's perspective.
+en 3529 pass Mermaid recognizes the pearl and the girl keeps a distinct glowing gift.
+en 3530 pass Sword acts as a magical searchlight and the scale replaces it on the journey.
+en 3531 pass Counting coins and finding a jar give the siblings a reason to run home.
+en 3532 pass Bus stop dance makes shared magic visible the next morning.
+en 3533 pass Firefly on a fingertip resolves the spooky pulsing light.
+en 3534 pass Shared seating and a parallel sibling dispute make the reconciliation concrete.

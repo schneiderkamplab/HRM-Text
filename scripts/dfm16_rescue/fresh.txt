@@ -1,0 +1,10 @@
+1 l:mavepinen A l:stirrede-mur c:waking l:byliv A u:storm A A A A A l:som-om A c:gyder A A A l:regnens-tense A
+21 l:spøgefulde-ord A l:lyserød-støv A c:spredt-last e:fish PC:forkærlighed-savnet e:gold l:rygger A l:røvergængere s:kindness m:title A l:sine-tvivl c:porch-knock c:usynlighed e:plot A A
+41 A A lc:de-kæmpe A e:brev l:bush-fruit C:dam-mønt A c:slap A LC:løs-mur-kort A l:mavevarmen A l:løvspringende A u:jump m:career-bedtime A A
+61 A U:cliff A A A A A l:anger-looking c:deres A A A lu:kæmpe-smoke c:veil c:neighbor A lt:orange-red A A A
+81 A A l:saltede-rod A A c:no-question l:Fru A A A l:tense A A c:way A m:already-held u:paper-flame A A A
+101 l:øjne-der A A m:no-evacuation A A C:warmth-proof A ml:udenfor A C:reach-stove l:listening-pieces l:stoppede A A A l:brag-grin M:ear l:Store-Bjørn A
+121 U:jump A l:kæmpe A A A l:tangenter-pun c:mint A pm:fix-trapped c:breath A l:kold-kurv A c:water-bridge A l:det-vindstød A A A
+141 c:skældte c:shouted A A l:samlede-vejret A A A A l:instead-photo l:morgenfrue p:fix-up l:koste-noget-dyrt A l:som-om e:way-back A c:wings-tail A A
+161 L:gafler A p:båd-styret p:park-roots l:rystede A l:satte-hop c:who-asked m:purchase A l:fyldning A s:sammen A s:speciel A c:pulver-groft A p:bølgegang A
+181 A c:float-weeks A A l:lystrede A l:kæmpe A lc:forsvandt-smil c:flipped l:søde-duftende A l:rundt-grøften lm:outsized-moon c:boat-submerged A l:gennem-kant A L:væk-løbehund A

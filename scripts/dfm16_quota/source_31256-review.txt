@@ -1,0 +1,16 @@
+da 31256 pass The eyebrow plane prompts the first shooting star.
+da 31257 edit Clarify who carries the berries to the stone and streamline the answer.
+da 31258 pass The mouse's fall and the planned call let laughter coexist with missing a friend.
+da 31259 edit The reply includes attribution and does not match the exclamation in the story.
+da 31260 pass The run back and space on the rock imply he wants company.
+da 31261 pass The ruined routine and drooping plants make the reversal understandable.
+da 31262 pass The louder howl and dropped sandwich tie suspense to a concrete detail.
+da 31263 edit Identify the brother clearly and show his sister suggesting substitutes.
+en 31256 edit Explain the ropes and how freeing the cart allows the gate to shut.
+en 31257 edit Replace the awkward flying letters construction and ground the request for help.
+en 31258 pass The missing cape conveys lost hope without deciding delivery.
+en 31259 pass The small gap lets light through without lifting the rock.
+en 31260 pass The glove provides material and the shy mouse echoes Lena's childhood.
+en 31261 pass Asking for lessons turns an unfinished gift into a shared project.
+en 31262 pass The shell crown launches a game after disappointment.
+en 31263 edit Specify digits rather than slots and make the third sentence less generic.

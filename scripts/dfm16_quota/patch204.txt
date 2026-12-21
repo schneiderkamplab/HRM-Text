@@ -1,0 +1,6 @@
+en 3463 edit Answering chimes suggest a route but the stranded crew never actually returns for bedtime.
+en 3465 pass Fiddler playing prompts the painted dancers to enter the street.
+en 3466 pass Sketch helps the captain identify a bay and Mia locate the missing map.
+en 3469 pass Shared blanket ties the remembered companion to a new friendship.
+en 3470 pass Puppet at the window gives the writer a credible way to ask for company.
+en 3471 pass Note leads to oak and clearing loose dirt makes the reveal coherent.
