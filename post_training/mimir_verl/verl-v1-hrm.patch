@@ -1,0 +1,290 @@
+diff --git a/verl/trainer/ppo/v1/agent_loop_tq.py b/verl/trainer/ppo/v1/agent_loop_tq.py
+index c078e63..bf7fa8b 100644
+--- a/verl/trainer/ppo/v1/agent_loop_tq.py
++++ b/verl/trainer/ppo/v1/agent_loop_tq.py
+@@ -16,6 +16,7 @@
+ """TransferQueue adapter for AgentLoopManager and AgentLoopWorker"""
+ 
+ import asyncio
++import json
+ import logging
+ import os
+ from typing import Any
+@@ -51,6 +52,10 @@ async def _settle_session_tasks(tasks: list[asyncio.Task[Any]]) -> list[BaseExce
+     return [result for result in results if isinstance(result, BaseException)]
+ 
+ 
++class UnscorableDraw(Exception):
++    """Retry this rollout slot before writing any trajectory to TransferQueue."""
++
++
+ @ray.remote
+ class AgentLoopWorkerTQ(AgentLoopWorker):
+     def __init__(self, *args, **kwargs):
+@@ -127,7 +132,7 @@ class AgentLoopWorkerTQ(AgentLoopWorker):
+             tasks = []
+             for i in range(n):
+                 task = asyncio.create_task(
+-                    self._run_agent_loop(
++                    self._run_slot(
+                         run_sampling_params, trajectory=trajectory, trace=trace, session_id=i, **prompt
+                     )
+                 )
+@@ -152,6 +157,18 @@ class AgentLoopWorkerTQ(AgentLoopWorker):
+                 await _settle_session_tasks(tasks)
+             await tq.async_kv_put(key=uid, partition_id=partition_id, tag={"status": "failure"})
+ 
++    async def _run_slot(self, sampling_params, trajectory, **kwargs):
++        journal = os.environ.get("MIMIR_FO_REDRAW_DIR")
++        if not journal or trajectory["validate"]:
++            return await self._run_agent_loop(sampling_params, trajectory, **kwargs)
++        for attempt in range(5):
++            try:
++                return await self._run_agent_loop(
++                    sampling_params, trajectory, _fo_attempt=attempt, **kwargs
++                )
++            except UnscorableDraw:
++                continue
++
+     async def _agent_loop_postprocess(
+         self, output: AgentLoopOutput | list[AgentLoopOutput], validate, **kwargs
+     ) -> None:
+@@ -162,7 +179,24 @@ class AgentLoopWorkerTQ(AgentLoopWorker):
+             logger.warning(f"Empty output for prompt {uid}_{session_id}")
+             return
+ 
++        attempt = kwargs.pop("_fo_attempt", None)
+         await self._compute_score(outputs, kwargs=kwargs)
++        if attempt is not None:
++            last = outputs[-1]
++            evidence = last.extra_fields.get("reward_extra_info", {})
++            valid = evidence.get("reward_valid") is True
++            if attempt or not valid:
++                entry = dict(uid=uid, slot=session_id, step=int(kwargs["global_steps"]),
++                             attempt=attempt, valid=valid, reward=last.reward_score,
++                             response_ids=last.response_ids, evidence=evidence)
++                path = os.path.join(os.environ["MIMIR_FO_REDRAW_DIR"], f"{os.getpid()}.jsonl")
++                def append():
++                    with open(path, "a") as stream:
++                        stream.write(json.dumps(entry, default=str) + "\n")
++                await asyncio.to_thread(append)
++            if not valid and attempt < 4:
++                raise UnscorableDraw
++
+ 
+         final_output = outputs[-1]
+         # TODO: Support output:list[AgentLoopOutput]
+diff --git a/verl/trainer/ppo/v1/trainer_base.py b/verl/trainer/ppo/v1/trainer_base.py
+index 8418f9c..7f36c73 100644
+--- a/verl/trainer/ppo/v1/trainer_base.py
++++ b/verl/trainer/ppo/v1/trainer_base.py
+@@ -546,7 +546,10 @@ class PPOTrainer(ABC):
+             self._compute_metrics(batch, metrics, self.timing_raw, global_steps=self.global_steps, epoch=current_epoch)
+ 
+             # 6. dump rollout generations if enabled
+-            rollout_data_dir = self.config.trainer.get("rollout_data_dir", None)
++            rollout_data_dir = self.config.trainer.get("rollout_data_dir", None) or (
++                os.path.join(self.config.trainer.default_local_dir, "generations", "train")
++                if os.environ.get("MIMIR_FO_PILOT") else None
++            )
+             if rollout_data_dir:
+                 self._log_rollout_data(batch, self.timing_raw, rollout_data_dir)
+ 
+@@ -646,6 +649,32 @@ class PPOTrainer(ABC):
+             with marked_timer("reward", timing_raw, color="yellow"):
+                 batch = self._compute_reward_colocate(batch, metrics=metrics)
+ 
++        if os.environ.get("MIMIR_FO_PILOT"):
++            records = tq.kv_batch_get(
++                keys=batch.keys, partition_id=batch.partition_id,
++                select_fields=["uid", "extra_fields"],
++            )
++            uids = list(records["uid"])
++            evidence = list(records["extra_fields"])
++            invalid = {
++                uid for uid, extra in zip(uids, evidence, strict=True)
++                if extra.get("reward_extra_info", {}).get("reward_valid") is not True
++            }
++            metrics["faroese/invalid_groups"] = len(invalid)
++            if invalid:
++                keep = [i for i, uid in enumerate(uids) if uid not in invalid]
++                if not keep:
++                    from collections import Counter
++                    reasons = Counter(
++                        (tuple(extra.keys()), repr(extra.get("reward_extra_info", {}))[:180])
++                        for extra in evidence
++                    )
++                    raise RuntimeError(f"All Faroese reward groups unresolved; optimizer update withheld: {reasons}")
++                batch = KVBatchMeta(partition_id=batch.partition_id,
++                                    keys=[batch.keys[i] for i in keep],
++                                    tags=[batch.tags[i] for i in keep],
++                                    extra_info=dict(batch.extra_info))
++
+         # 3. balance batch across data parallel groups
+         batch = self._balance_batch(batch, metrics=metrics)
+ 
+@@ -1177,6 +1206,22 @@ class PPOTrainer(ABC):
+             tq.kv_batch_put(keys=list(batch["uid"]), partition_id="val", tags=tags)
+             self.agent_loop_manager.generate_sequences(batch)
+ 
++            if (os.environ.get("MIMIR_FO_REDRAW_DIR") and self.trainer_mode == "sync"
++                    and not self.config.trainer.get("val_only", False)
++                    and self.global_steps < self.total_training_steps
++                    and getattr(self, "_fo_prefetched_step", None) is None):
++                # We already synchronized these weights. Issue exactly the next update's
++                # prompts while the independent validation partition is being scored.
++                validation_step = self.global_steps
++                try:
++                    self.global_steps = validation_step + 1
++                    self._add_batch_to_generate()
++                    self._fo_prefetched_step = self.global_steps
++                    logger.info("Overlapping train step %d with validation at step %d",
++                                self.global_steps, validation_step)
++                finally:
++                    self.global_steps = validation_step
++
+             # 2. sample batch from replay buffer: one prompt (GRPO group) per submitted row.
+             batch, _ = self.replay_buffer.sample(
+                 global_steps=self.global_steps, partition_id="val", batch_size=len(batch)
+@@ -1267,7 +1312,10 @@ class PPOTrainer(ABC):
+         self._maybe_log_val_generations(inputs=sample_inputs, outputs=sample_outputs, scores=sample_scores)
+ 
+         # dump to local dir
+-        val_data_dir = self.config.trainer.get("validation_data_dir", None)
++        val_data_dir = self.config.trainer.get("validation_data_dir", None) or (
++                os.path.join(self.config.trainer.default_local_dir, "generations", "development")
++                if os.environ.get("MIMIR_FO_PILOT") else None
++            )
+         if val_data_dir:
+             # Sort according to uid (so that generations in the same rollout are together)
+             sort_keys = []
+@@ -1299,13 +1347,18 @@ class PPOTrainer(ABC):
+                 dump_path=val_data_dir,
+             )
+ 
+-        return self._val_metrics_update(
++        metrics = self._val_metrics_update(
+             data_sources,
+             sample_uids,
+             reward_extra_infos_dict,
+             sample_turns,
+             expected_acc_counts=expected_acc_counts,
+         )
++        if os.environ.get("MIMIR_FO_PILOT"):
++            from post_training.mimir_verl.faroese_evaluation import reference_scores
++            metrics.update(reference_scores(os.environ["MIMIR_FO_PILOT"], sample_gts, sample_outputs))
++        return metrics
++
+ 
+     def _maybe_log_val_generations(self, inputs, outputs, scores):
+         """Log a table of validation samples to the configured logger (wandb or swanlab)"""
+@@ -1668,7 +1721,10 @@ class PPOTrainer(ABC):
+         self._add_prompts_to_generate(self.config.data.train_batch_size)
+ 
+     def prepare_step(self) -> dict:
+-        self._add_batch_to_generate()
++        if getattr(self, "_fo_prefetched_step", None) == self.global_steps:
++            self._fo_prefetched_step = None
++        else:
++            self._add_batch_to_generate()
+         if self.config.data.get("custom_dataloader") is not None and self.trainer_mode != "sync":
+             # Ensure EOF/refill cannot interrupt a parameter-sync cycle after weights have changed.
+             _, metrics = self.replay_buffer.wait_for_sampleable(
+diff --git a/verl/workers/engine/fsdp/transformer_impl.py b/verl/workers/engine/fsdp/transformer_impl.py
+index fb7f132..332b7ae 100644
+--- a/verl/workers/engine/fsdp/transformer_impl.py
++++ b/verl/workers/engine/fsdp/transformer_impl.py
+@@ -1014,6 +1014,11 @@ class FSDPEngine(BaseEngine):
+                 for name, param in params.items()
+             )
+             per_tensor_param = unfuse_moe_params(per_tensor_param, self.model_config.hf_config.model_type)
++            if self.model_config.hf_config.model_type == "hrm_text":
++                from post_training.mimir_verl.weights import pack_weights
++
++                per_tensor_param = pack_weights(dict(per_tensor_param)).items()
++
+ 
+         peft_config_dict = peft_config.to_dict() if peft_config is not None else None
+         return per_tensor_param, peft_config_dict
+@@ -1308,6 +1313,17 @@ class FSDPEngineWithLMHead(FSDPEngine):
+                 if topk_labels_rmpad is not None:
+                     extra_args["topk_labels"] = topk_labels_rmpad
+ 
++        if getattr(self.model_config.hf_config, "prefix_lm", False):
++            from post_training.mimir_verl.prefixlm import token_type_ids
++
++            if use_remove_padding or use_fused_kernels:
++                raise ValueError("Mimir PrefixLM requires padded, unfused actor/reference scoring")
++            # V1 preserves the original, unpadded prompt tokens in TransferQueue.
++            # Offsets follow the selected/reordered microbatch on both actor and ref.
++            prompts = micro_batch["prompts"]
++            lengths = prompts.offsets().diff().to(model_inputs["attention_mask"].device)
++            model_inputs["token_type_ids"] = token_type_ids(model_inputs["attention_mask"], lengths)
++
+         model_inputs.update(multi_modal_inputs)
+         model_inputs.update(extra_args)
+ 
+diff --git a/verl/workers/rollout/vllm_rollout/utils.py b/verl/workers/rollout/vllm_rollout/utils.py
+index 60b52fb..4a6c35f 100644
+--- a/verl/workers/rollout/vllm_rollout/utils.py
++++ b/verl/workers/rollout/vllm_rollout/utils.py
+@@ -352,6 +352,13 @@ class vLLMColocateWorkerExtension:
+             # fall back to the worker's local rank on the current accelerator.
+             self.device = torch.device(f"{get_device_name()}:{self.local_rank}")
+ 
++        # Our HRM BF16 loader accepts the actor's prepacked projection tensors
++        # directly. No quantization or post-load layout transformation is used.
++        model_config = self.model_runner.vllm_config.model_config
++        direct_hrm = (model_config.hf_config.model_type == "hrm_text"
++                      and model_config.dtype == torch.bfloat16
++                      and model_config.quantization is None and not peft_config)
++
+         # =========================== step 1: prepare for weight loading ===========================
+         # The engine came up on dummy weights, whose init zeroes integer buffers on
+         # ROCm -- including the expert-parallel routing maps, which no weight stream
+@@ -364,7 +371,7 @@ class vLLMColocateWorkerExtension:
+             # Remove the old LoRA before the new one arrives (applied after is_last below).
+             self.remove_lora(VLLM_LORA_INT_ID)
+             logger.info("LoRA adapter sync: remove old lora and prepare new lora")
+-        elif not is_npu_available:
++        elif not is_npu_available and not direct_hrm:
+             # vLLM views the live tensors back to the checkpoint layout the loaders expect (direct reload)
+             from vllm.model_executor.model_loader.reload import start_reload
+ 
+@@ -429,6 +436,27 @@ class vLLMColocateWorkerExtension:
+             )
+ 
+         receiver.receive_weights(on_bucket_received=on_bucket_received)
++        parent = os.environ.get("MIMIR_FO_PACKED_PARENT")
++        if direct_hrm and parent and not getattr(self, "_fo_parent_checked", False):
++            from safetensors import safe_open
++            model = self.model_runner.model
++            params = dict(model.named_parameters(remove_duplicate=False))
++            mismatched = []
++            with safe_open(parent, framework="pt", device="cpu") as checkpoint:
++                for key in checkpoint.keys():
++                    target = params[key.replace(".attn.", ".self_attn.")]
++                    tensor = checkpoint.get_tensor(key).reshape(-1)
++                    if target.numel() != tensor.numel():
++                        raise ValueError(f"Mimir parameter size mismatch: {key}, {target.shape}, {tensor.shape}")
++                    ids = torch.arange(23, dtype=torch.int64) * (tensor.numel() - 1) // 22
++                    actual = target.detach().reshape(-1)[ids.to(target.device)].cpu()
++                    expected = tensor[ids].to(actual.dtype)
++                    if not torch.equal(actual, expected):
++                        mismatched.append((key, float((actual.float()-expected.float()).abs().max())))
++            if mismatched:
++                raise RuntimeError(f"Mimir initial rollout differs from parent: {mismatched[:12]}")
++            self._fo_parent_checked = True
++            print("Verified packed parent samples in all Mimir rollout parameters", flush=True)
+         if lora_weights is None:
+             self._sync_engram_weights_if_needed(received_engram_from_ipc=received_engram_from_ipc)
+ 
+@@ -441,7 +469,7 @@ class vLLMColocateWorkerExtension:
+ 
+             for model, model_config in self._iter_all_models_with_config():
+                 process_weights_after_loading(model, model_config, self.device)
+-        else:
++        elif not direct_hrm:
+             # vLLM reruns post-load processing once, after the last bucket
+             from vllm.model_executor.model_loader.reload import finish_reload
+ 

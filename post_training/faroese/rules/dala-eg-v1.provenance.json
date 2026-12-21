@@ -1,0 +1,112 @@
+{
+  "source": "/work/dfm/DaLA/la_output/six_language_candidates_recovery_v1/fo/rules.json",
+  "source_sha256": "803d283a4ce0383ecb34655e621d427879771cccef654ffd683cb88dd06568cf",
+  "selected": [
+    {
+      "subject": "eg",
+      "incorrect": "hevur",
+      "correction": "havi",
+      "evidence": [
+        {
+          "rule_id": "fo_verb_person_agreement_ud",
+          "pair": {
+            "replacement": "hevur",
+            "lemma": "hava",
+            "before": {
+              "Mood": "Ind",
+              "Number": "Sing",
+              "Person": "1",
+              "Tense": "Pres",
+              "VerbForm": "Fin"
+            },
+            "after": {
+              "Mood": "Ind",
+              "Number": "Sing",
+              "Person": "2",
+              "Tense": "Pres",
+              "VerbForm": "Fin"
+            }
+          }
+        },
+        {
+          "rule_id": "fo_verb_person_agreement_ud",
+          "pair": {
+            "replacement": "hevur",
+            "lemma": "hava",
+            "before": {
+              "Mood": "Ind",
+              "Number": "Sing",
+              "Person": "1",
+              "Tense": "Pres",
+              "VerbForm": "Fin"
+            },
+            "after": {
+              "Mood": "Ind",
+              "Number": "Sing",
+              "Person": "3",
+              "Tense": "Pres",
+              "VerbForm": "Fin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "subject": "eg",
+      "incorrect": "eru",
+      "correction": "eri",
+      "evidence": [
+        {
+          "rule_id": "fo_verb_number_agreement_ud",
+          "pair": {
+            "replacement": "eru",
+            "lemma": "vera",
+            "before": {
+              "Mood": "Ind",
+              "Number": "Sing",
+              "Person": "1",
+              "Tense": "Pres",
+              "VerbForm": "Fin"
+            },
+            "after": {
+              "Mood": "Ind",
+              "Number": "Plur",
+              "Person": "1",
+              "Tense": "Pres",
+              "VerbForm": "Fin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "subject": "eg",
+      "incorrect": "varst",
+      "correction": "var",
+      "evidence": [
+        {
+          "rule_id": "fo_verb_person_agreement_ud",
+          "pair": {
+            "replacement": "varst",
+            "lemma": "vera",
+            "before": {
+              "Mood": "Ind",
+              "Number": "Sing",
+              "Person": "1",
+              "Tense": "Past",
+              "VerbForm": "Fin"
+            },
+            "after": {
+              "Mood": "Ind",
+              "Number": "Sing",
+              "Person": "2",
+              "Tense": "Past",
+              "VerbForm": "Fin"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "status": "provisional_assistant_reviewed_not_native_certified"
+}

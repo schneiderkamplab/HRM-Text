@@ -1,0 +1,34 @@
+{
+  "status": "preparation_only_not_scheduled",
+  "baseline": "DFM-Mimir-v1.8 evaluated step_3800000 export",
+  "rl_parent": "winning SFT checkpoint selected by the post-training plan, not an active pretraining checkpoint",
+  "algorithm": "GRPO, critic-free, synchronous policy versions, fixed KL reference",
+  "backends": {
+    "actor_reference": "FSDP2 + custom HF HrmText; explicit PrefixLM prompt lengths",
+    "rollout": "our custom vLLM, full precision BF16 weights, TP1 initially",
+    "llama_cpp": "optional frozen GGUF regression/evaluation only; not initial on-policy rollouts"
+  },
+  "first_pilot": {"updates": 20, "prompts_per_update": 8, "rollouts_per_prompt": 4, "seeds": [0, 1], "context_tokens": 4096, "learning_rate": 0.000001},
+  "resource_policy": "No production interruption. Scheduler-managed dedicated GPU qualification only after preparation gates pass; no CUDA suspend fault tests with live trainers.",
+  "qualification_order": [
+    "Resolve isolated veRL/our Transformers/our vLLM dependency versions; pin commits, patches and wheel hashes",
+    "Carry unambiguous prompt lengths through V1 TransferQueue and every actor/reference microbatch, including synthetic padding rows",
+    "Match native, HF actor, HF reference and custom-vLLM generated token IDs/log probabilities with identical tokenization and PrefixLM boundaries",
+    "Check response-only action masks including EOS; distinguish generated non-loss tokens from prompt tokens",
+    "Verify shared H/L gradient accumulation and full backpropagation, optimizer precision and all-reduce behavior",
+    "Verify split HF actor -> packed vLLM live weight update, acknowledged policy version and stale-KV-cache invalidation",
+    "Run two disposable updates and exact optimizer/scheduler/RNG/data-position save/restart comparison",
+    "Qualify dedicated scheduler release/restart and all evaluation dependencies without gating GPUs on CPU publication",
+    "Run bounded 20-update development pilot; inspect independent quality, constraint success, repetition, termination, KL, entropy and all-zero/all-equal GRPO groups"
+  ],
+  "data_requirements": [
+    "Independent EN/DA training, development and fresh confirmation populations",
+    "No evaluated prompts, responses, references or close derivatives in training",
+    "Source-policy and license review, DFM15-helpful exclusion-policy receipt",
+    "Resolved/quarantined scorer discrepancies; human-reviewed deterministic reward contracts",
+    "Freeze prompt/template/tokenizer/example hashes and explicit 4096-token budget"
+  ],
+  "initial_reward_scope": ["reviewed exact-answer instruction tasks", "reviewed full-object JSON extraction/format tasks"],
+  "not_yet_qualified": ["open-ended semantic judge rewards", "tool trajectory execution", "code execution rewards", "Danish grammatical acceptability rewards", "multi-turn RL"],
+  "promotion": "None automatic. Match no-tuning and DPO controls after SFT selection; hold-out confirmation and regression gates from the wiki remain mandatory."
+}

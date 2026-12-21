@@ -1,0 +1,30 @@
+# ID	pattern (bad marks the replacement span)	replacement	observed example or excerpt
+wrote-sentence	(?P<bad>skrev) setningin	skreiv	Emily skrev setningin.
+sentence-object	(?:skreiv|skrivaði) (?P<bad>setningen)	setningin	Emily skreiv setningen.
+understand-eg	eg (?P<bad>forstår)	skilji	Ja, eg forstår.
+nurse-subject	(?:hon|hún) er (?P<bad>sygeplejerska)	sjúkrarøktarfrøðingur	Hon er sygeplejerska.
+nurse-pronoun	(?P<bad>hún) er (?:sygeplejerska|sjúkrarøktarfrøðingur)	hon	Hún er sygeplejerska.
+buy-past	vit (?P<bad>køpte|køptu|köptu|kjøptu)	keyptu	Vit køpte den billigaste te.
+price-question	(?P<bad>hvad|hvað) kostar tað	hvat	Hvað kostar tað?
+letter-question	(?P<bad>har) tú (?:brævið|brevið)	hevur	Har tú brævið hjá tær?
+dative-hja	hjá (?P<bad>teg)	tær	Hevur tú brevið hjá teg?
+horse-article	(?:hetta|hatta|her) er (?P<bad>en|eitt) hestur	ein	Hetta er eitt hestur.
+hospital-subject	(?P<bad>han) er á sjúkrahús(?:inum|i)	hann	Han er á sjúkrahúsinum.
+modal-reading	tú (?P<bad>må|maa|má) lesa (?:hesa bók|bókina)	mást	Tú må lesa hesa bók.
+wife-possessive	(?P<bad>min) kona (?:doyði|døyddi|døydi)	mín	Min kona doyði ikki.
+wife-negation	kona doyði (?P<bad>ikkja)	ikki	Min kona doyði ikkja.
+city-locative	er í (?P<bad>byen|býin)(?=[.!?]|$)	býnum	Tom er í byen.
+police-call	(?P<bad>ring (?:til )?politiet)(?=[.!?]|$)	ring til løgregluna	Ring politiet!
+red-car	(?:bilurin|bilen) er (?P<bad>rød|rødur)(?=[.!?]|$)	reyður	Bilurin er rød.
+black-car	(?:bilurin|bilen) er (?P<bad>sort)(?=[.!?]|$)	svartur	Bilen er sort.
+brown-car	(?:bilurin|bilen) er (?P<bad>brunur|brun)(?=[.!?]|$)	brúnur	Bilurin er brunur.
+good-car	(?:bilurin|bilen) er (?P<bad>god)(?=[.!?]|$)	góður	Bilen er god.
+yellow-car	(?:bilurin|bilen) er (?P<bad>gule|gult|gular)(?=[.!?]|$)	gulur	Bilurin er gular.
+summer-day	(?:gráur|gråur) (?P<bad>sommerdagur|somardagur)	summardagur	Tað var ein fuktig, gráur sommerdagur í endan av juni.
+grey-day	(?P<bad>gråur) (?:somardagur|summardagur|sommardag)	gráur	Tað var ein fuktig, gråur somardagur síðst í juni.
+june-preposition	(?P<bad>i) (?:endan|slutin) av juni	í	Tað var ein fuktig, gráur somardagur i endan av juni.
+book-outside	bókina (?P<bad>uttanfor)(?=[.!?]|$)	uttanfyri	Hann hevur læst bókina uttanfor.
+en-purpose	(?P<bad>in order to)	fyri at	in order to
+en-additive	(?P<bad>as well as)	umframt	as well as
+en-examples	(?P<bad>such as)	til dømis	such as
+en-attribution	(?P<bad>according to)	sambært	according to

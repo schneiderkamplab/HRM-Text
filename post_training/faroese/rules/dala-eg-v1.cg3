@@ -1,0 +1,10 @@
+# Reviewed local pilot derived from pinned DaLA mappings.
+# Only immediately following nominative eg; never infer subjects.
+DELIMITERS = "<.>" "<!>" "<?>" ;
+SECTION
+ADD (&local-dala-eg-hevur) TARGET ("<hevur>" V Ind) IF (-1 ("eg" Pron Pers Sg Nom)) ;
+COPY ("havi"S SUGGESTWF) TARGET (&local-dala-eg-hevur) ;
+ADD (&local-dala-eg-eru) TARGET ("<eru>" V Ind) IF (-1 ("eg" Pron Pers Sg Nom)) ;
+COPY ("eri"S SUGGESTWF) TARGET (&local-dala-eg-eru) ;
+ADD (&local-dala-eg-varst) TARGET ("<varst>" V Ind) IF (-1 ("eg" Pron Pers Sg Nom)) ;
+COPY ("var"S SUGGESTWF) TARGET (&local-dala-eg-varst) ;

@@ -1,0 +1,6 @@
+# The tokenizer supplies a percent-only subtoken surface on TTS readings.
+# After blank tagging, the numeric subreading is missing. Keep the original
+# numeric percentage cohort intact when the next stage splits multiword tokens.
+DELIMITERS = "<.>" "<!>" "<?>" ;
+SECTION
+SUBSTITUTE ("<%[[:punct:]]*>"r) (*) (Use/TTS) IF (0 ("<.*[0-9]%[[:punct:]]*>"r)) ;
