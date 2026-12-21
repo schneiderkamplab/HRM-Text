@@ -4,7 +4,7 @@ title: DFM Mimir v1.5 GGUF exports
 description: Source revision, conversion, validation and publication of the official v1.5 GGUFs.
 tags: [mimir, gguf, quantization, tokenizer, publication]
 status: draft
-last_updated: 2026-10-03
+last_updated: 2026-11-23
 confidence: high
 ---
 # DFM Mimir v1.5 GGUFs
@@ -666,3 +666,48 @@ This does not establish a French supply/import declaration exemption for Mimir.
 ANSSI's current procedures and decree 2007-663 do not provide a blanket
 open-source supply/import exemption in the provisions reviewed. Keep US export,
 French declaration and Apple's upload-document requirements distinct.
+
+
+## v1.8 and v1.8-Mini GGUF releases (2026-11-23)
+
+The same BF16/Q8_0/Q4_K_M process was applied to the public v1.8 sources.
+Source revisions: v1.8 `30485dbad6f3ce50d09eaa963b8a8fce53a4290c`;
+Mini `bb9e93c076a2db1e14f63c3c93447dbb8abf4119`.
+Converter and CPU runtime: patched llama.cpp
+`1c979346d78804cf1635a509b3b689a58e5a2546`.
+Each source file was checked against the pinned Hub release. BF16 exports were
+independently mapped back to source tensors and compared exactly:259 full-model
+tensors and99 Mini tensors. Q8_0/Q4_K_M both originate directly from BF16.
+
+Every artifact passed724 tokenizer/decoder/template cases,19 independent
+training-tokenizer cases, and two short CPU generation cases (Danish capital and
+2+2). Exact source templates, PrefixLM metadata and256 byte fallback tokens were
+verified. This is Linux CPU artifact qualification; no new Metal/CUDA/mobile or
+full quantized benchmark qualification is claimed. Training was not interrupted.
+
+Approximate decimal download sizes:
+
+| Model | BF16 | Q8_0 | Q4_K_M |
+|---|---:|---:|---:|
+| v1.8 | 3.59 GB | 1.91 GB | 1.17 GB |
+| v1.8-Mini | 1.42 GB | 0.76 GB | 0.49 GB |
+
+Release cards and validation/provenance:
+[v1.8](../../../native/mimir/hf-gguf-v1.8/README.md) and
+[Mini](../../../native/mimir/hf-gguf-v1.8-mini/README.md).
+Execution scripts, artifacts and complete logs are in
+`logs/releases/mimir-gguf-v1.8-20261123/`; the tracked `release-tools` directory
+retains copies of those campaign scripts (their relative paths refer to the
+original campaign directory, not their archival location).
+Native code was extracted from Git into `/var/tmp/mimir-gguf-v18-work` and
+`/var/tmp/mimir-gguf-v18-20261123`, then built CPU-only with8 build threads.
+This avoided slow cold-file reads and did not alter the production environment.
+The export wrapper's Git-revision lookup was pointed at the original pinned
+submodule; converter contents were unchanged. The quantizer was added to the
+scratch native build with its existing CMake target.
+
+Publication completed; anonymous Hub size/SHA checks and GGUF-header downloads
+passed for all six files. Both repositories are public:
+
+- [DFM-Mimir-v1.8-GGUF](https://huggingface.co/danish-foundation-models/DFM-Mimir-v1.8-GGUF), revision `b0b0d7715c685411e4e31673189e85caacc6cf65`.
+- [DFM-Mimir-v1.8-Mini-GGUF](https://huggingface.co/danish-foundation-models/DFM-Mimir-v1.8-Mini-GGUF), revision `5ae6f421a2c808f1e48795a788adf5f69f9c49c3`.

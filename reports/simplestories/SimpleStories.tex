@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,top=17mm,bottom=15mm]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{teal}{HTML}{007568}
+\definecolor{pale}{HTML}{E8F4F1}
+\definecolor{grey}{HTML}{DFE7EB}
+\definecolor{blue}{HTML}{356A96}
+\definecolor{muted}{HTML}{455F70}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}\setlength\parindent{0pt}
+\raggedright
+\pdfinfo{/Title (SimpleStories | Building bilingual story dialogues for DFM16)}
+\newcommand{\start}[2]{{\small\bfseries\color{teal} DFM16 \quad / \quad SIMPLESTORIES \hfill 21 DEC 2026 \quad / \quad #1}\par
+\vspace{2mm}\rule{\linewidth}{.8pt}\par\vspace{5mm}
+{\fontsize{25}{29}\selectfont\bfseries #2\par}\vspace{3mm}}
+\newcommand{\sect}[1]{\par\vspace{6mm}{\large\bfseries #1\par}\vspace{2mm}}
+\newcommand{\note}[1]{\par\vspace{1.6mm}{\small\color{muted}#1\par}}
+\newcommand{\panel}[1]{\par\begingroup\setlength\fboxsep{3.5mm}\colorbox{pale}{\parbox{\dimexpr\linewidth-7mm}{\raggedright #1}}\par\endgroup}
+\newcommand{\step}[3]{\begin{minipage}[t]{.218\linewidth}\raggedright{\bfseries\color{teal}#1\quad #2}\par\vspace{2mm}\small #3\end{minipage}}
+\newcommand{\arr}{\hfill\raisebox{-2mm}{\color{teal}$\rightarrow$}\hfill}
+\newcommand{\foot}[1]{\vfill{\color{grey}\rule{\linewidth}{1pt}}\par{\footnotesize\color{muted}#1\par}}
+\newcommand{\barrow}[5]{\makebox[23mm][l]{\bfseries #1}{\color{teal}\rule{#2mm}{3.5mm}}{\color{grey}\rule{#3mm}{3.5mm}}\hfill\textbf{#4}\quad #5\par}
+\newcommand{\yieldrow}[5]{\makebox[23mm][l]{\bfseries #1}{\color{blue}\rule{#2mm}{4mm}}{\color{teal}\rule{#3mm}{4mm}}{\color{grey}\rule{#4mm}{4mm}}\hfill\textbf{#5}\par}
+\begin{document}\color{ink}
+\start{01}{Building bilingual story dialogues}
+{\large We have accepted \textbf{14,169} of 20,000 planned dialogues for supervised fine-tuning. Danish accounts for 83\% of the remaining work.\par}
+\sect{Progress toward 10,000 accepted dialogues per language}
+\barrow{Danish}{51.62}{48.38}{5,162}{51.6\%}
+\vspace{2mm}
+\barrow{English}{90.07}{9.93}{9,007}{90.1\%}
+\note{Each bar represents 10,000 dialogues. The remaining gaps are 4,838 Danish and 993 English. Counts include earlier accepted work and verified local additions. The sealed DFM16 v2 mix is unchanged.}
+\sect{What one example teaches}
+Each example has four turns. The model must follow a creative request, then answer a question about its own story. A fluent story can still fail if the answer invents a detail.
+\vspace{3mm}
+\panel{\small
+\textbf{Reader}\quad En historie for sm\aa{} b\o rn om en hundehvalp, der farer vild og f\aa r et godt r\aa d af en skildpadde.\par\smallskip
+\textbf{Story excerpt}\quad Hvalpen lukkede \o jnene. Han t\ae nkte p\aa{} den lille klokke p\aa{} havel\aa gen. Dingeling! Der var den jo!\par\smallskip
+\textbf{Follow-up}\quad Hvor h\ae nger den lille klokke?\quad \textbf{Answer}\quad P\aa{} havel\aa gen.}
+\note{Danish source 32628. The puppy recognizes the bell on the garden gate. Across 5,152 new drafts, no single follow-up category accounts for more than 29\%.}
+\vspace{2mm}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Follow-up labels}&Detail&Cause&Perspective&Quotation&Actor\\\midrule
+Share of drafts&28.3\%&24.0\%&16.8\%&15.5\%&15.4\%\\\bottomrule
+\end{tabular*}\par}
+\sect{How a dialogue earns a place}
+\step{1}{Adapt}{Keep the source plot and characters. Write a natural request, story and follow-up.}\arr
+\step{2}{Screen}{Check language, safety, repeated prompts, source families and shared nine-word spans.}\arr
+\step{3}{Review}{Two models vote on language and logic. The assistant editor reads all four turns separately.}\arr
+\step{4}{Verify}{Require agreement, check uniqueness and record the selected version in a verifiable ledger.}
+\vspace{3mm}
+\panel{\small\textbf{Repair loop}\quad If a draft fails review, preserve what works, edit the specific problem and repeat both model checks and the editorial read. Missing votes prevent acceptance.}
+\sect{Why we changed course}
+In one English pilot, 222 of 449 drafts opened with \lq\lq The smell of\rq\rq. We varied the requests and follow-ups, then shifted toward editing existing stories. Gemma 4 31B and 26B-A4B contributed drafts and reviews via the arbiter. For the latest cohort, the assistant edited English stories and adapted a separate set of English sources into Danish.
+\foot{Snapshot 01808 \quad / \quad DFM16 local research data \quad / \quad 21 December 2026 \hfill 1 of 2}
+\newpage
+\renewcommand{\arraystretch}{1.25}
+\start{02}{What survives review?}
+{\large Repairs recovered \textbf{1,244 dialogues} in the latest source cohort. Even when both models agreed to accept, the editor flagged about one draft in four.\par}
+\sect{The initial audit exposed a language gap}
+We quarantined the original 20,000 drafts. An assistant editor reviewed 500 per language without seeing authors or votes. Danish needed more language edits. English problems centered on continuity and endings.
+\vspace{2mm}
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Blind sample}&\textbf{Keep intact}&\textbf{Edit or borderline}&\textbf{Hold}&\textbf{Intact rate}\\\midrule
+Danish&168&284&48&33.6\%\\
+English&333&141&26&66.6\%\\\bottomrule
+\end{tabular*}\par
+\note{A second blind sample added 100 per language. In this second sample the continuity check missed 9 of 10 serious holds. We reserved 600 of the 1,200 reviewed dialogues for evaluation.}
+\sect{What one round of editing recovered}
+For each language we tracked 2,576 new adaptations from first review through the first repair attempt. Each bar shows the share of the entire language cohort.
+\vspace{3mm}\par
+\yieldrow{Danish}{53.15}{28.23}{38.62}{67.8\%}
+\vspace{2mm}
+\yieldrow{English}{78.17}{29.72}{12.11}{89.9\%}
+\vspace{2mm}
+{\small\color{blue}\rule{4mm}{2.5mm} First pass\hspace{7mm}\color{teal}\rule{4mm}{2.5mm} Accepted after repair\hspace{7mm}\color{muted}{\color{grey}\rule{4mm}{2.5mm}} Unselected\par}
+\vspace{2mm}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Language}&\textbf{First pass}&\textbf{Accepted / attempted repairs}&\textbf{Total accepted}&\textbf{Unselected}\\\midrule
+Danish&1,141&606 / 1,434&1,747&829\\
+English&1,678&638 / 898&2,316&260\\\bottomrule
+\end{tabular*}\par
+\note{First repairs succeeded for 42.3\% of Danish attempts and 71.0\% of English attempts. One Danish draft was held out of repair. The new cohort differs from the blind sample, so the two tables cannot establish improvement on a fixed test.}
+\sect{Why unanimous votes still need review}
+Of the first drafts with four positive votes, the editor flagged \textbf{340 of 1,481 Danish} (23.0\%) and \textbf{579 of 2,257 English} (25.7\%). For example, a wagon full of flowers does not establish that they grew there. Changing \lq\lq What was growing in the red wagon?\rq\rq{} to \lq\lq What was in the red wagon?\rq\rq{} kept the story intact.
+\vspace{3mm}
+\panel{\small\textbf{Assessment}\quad Keep the separate editorial check and prioritize Danish repairs. These judgments include minor edits and come from an AI assistant involved in drafting. Native-speaker review of a random accepted sample is still needed to estimate residual errors. Training impact remains unmeasured.}
+\foot{Evidence \quad / \quad DFM16 story growth and cross-language checks, 17 Dec \quad / \quad quota-01 verified ledgers, source IDs 30064--32639 and first revisions through receipt 01808. Later repair rounds excluded from the chart. \hfill 2 of 2}
+\end{document}

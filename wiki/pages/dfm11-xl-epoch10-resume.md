@@ -417,3 +417,13 @@ plus `evaluation_results.json`; v1's comparison plot was replaced with a new
 epoch-10 figure. The card includes the corresponding task tables, use/runtime
 requirements, tokenizer caveat, historical report/audit distinction, limitations,
 license, funding/partners and citation. Weights and tokenizer remain unchanged.
+
+## XL checkpoint series publication, 2026-12-07
+
+The XL inventory covers all 287 multiples of 10,000 through step 2,870,000 and all ten exact epoch boundaries. The v1 DFM8 lineage ends at epoch 7 (1,768,071). The v1.5 DFM11 lineage continues through epoch 10 (2,877,261). Both repos use `step-NNNNNNN` for EMA weights and `resume-step-NNNNNNN` for native training state. Native revisions include any per-rank carry sidecars present for that checkpoint. Early XL checkpoints have carry files even when their state JSON predates the carry-policy field.
+
+The v1 model card's 1,750,000 training-step count is superseded **for release-weight identification** by a byte match between Hub revision `396df886074e3e43f30792fbf393b9a019fe28f7` and the archived step-1,650,000 EMA export (SHA-256 `8a83c8a0e6ad25b73c089c9c6f8b01969f1c6bd7db76a71ff85de861a95311a0`). The archived step-1,750,000 export has a different SHA-256. The v1.5 release uses epoch 10 as previously documented. Inventory, publication receipts, progress logs and the eventual remote tag audit are under [the XL release directory](../../logs/releases/mimir-xl-series/). The four workers share the DFM upload limiter.
+
+On 2026-12-08 the full-size Hub backfill was narrowed to 50K multiples and exact epochs. Removed nine intermediate inference tags from DFM-Mimir and three inference plus four native tags from DFM-Mimir-v1.5. DFM-Mimir-v1.8 had no checkpoint tags. All other tag targets were verified after deletion. The prior 10K publisher would recreate the removed tags if relaunched unmodified. Deleted tag names and commit IDs are recorded in `logs/releases/mimir-xl-series/*-removed-10k-refs.json`. Checkpoint branch history still references these objects, so the tag cleanup alone does not establish a storage saving.
+
+Later on December 8 the authorized branch rewrites superseded the tag-only state above. All branches and tags were checked on the Hub. None of the 16 removed commits remained reachable. Full-size v1 retained 16 tags and v1.5 retained 21. The rewritten v1 50K and 100K inference tags and v1.5 50K native tag have identical filename-to-Git-blob mappings to their predecessors. Both main branches were untouched. After the rewrite the Hub still rejected the Micro final EMA and epoch-3 native uploads with the organization public-storage 403.

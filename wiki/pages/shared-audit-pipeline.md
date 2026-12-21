@@ -217,3 +217,14 @@ Follow-up candidate: remove string-length constraints only from the decoder
 schema, retaining object shape and all original post-generation CPU validation.
 Measure accepted rows/sec and length/empty-field failures before deployment;
 keeping validation does not guarantee unchanged generation quality or yield.
+
+### Large Odin request-ledger index (2026-11-27)
+
+The DFM15-helpful source screen encountered `sqlite3.OperationalError: database
+is locked` in `Budget.reserve` against the shared 268,870-row DFM16 Odin ledger.
+The rate-window query lacked an index and repeatedly scanned historical sends.
+`CREATE INDEX IF NOT EXISTS sends_sent_idx ON sends(sent)` changes its query
+plan to a covering-index range search without changing the 100/60-second
+budget. Preserve the ledger and unfinished stage receipts; do not reset send
+history or bypass the shared budget to recover. The resumed screen retains
+concurrency 64. See [DFM15-helpful](dfm15-helpful.md#full-inventory-audit-expansion-2026-11-27).

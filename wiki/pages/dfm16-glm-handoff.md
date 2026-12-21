@@ -220,3 +220,7 @@ with 4,096-token microbatches fit in ~22.6 GiB device delta, while a
 16,384-token microbatch (`GAS 1`) OOMs. Co-resident training must budget
 against ~22.7 GiB until the replicas are drained or relaunched with a lower
 utilization.
+
+## Recovery inspection, 2026-11-30
+
+The user authorized resuming remaining work. The old pause marker is preserved, with new authorization recorded separately. All 859 completed story chunk receipts verified; two chunks are partial and 3,061 unstarted. Resume is held by a frozen GLM adapter hash mismatch, not the superseded Odin SQLite error. Odin finished all its assigned chunks. See [open-work execution](dfm16-open-work-20261130.md) for evidence and the remaining 4/4 GPU handoff requirement.

@@ -96,3 +96,18 @@ not sustained epoch or quality results. Receipts and all timings:
 rank receipts. Original trials remain preserved. The second temporary pause
 at326900 ended with the original trainer restored from memory, generation9.
 Queue activation receipt: `logs/diagnostics/embla/round2-qualification/queue-activation.json`.
+
+## BP18 recovery candidate (2026-11-25)
+
+The DFM15-daen H3/L5 cross-attention configuration inherited the default
+`target_head_only=false`; it did not activate the previously qualified shared
+head optimization. Its BP18 transition OOM occurred while allocating full
+BF16 logits `(32768,65536)` (4GiB), with 3.92GiB free. First recovery candidate:
+`arch.target_head_only=true`, keeping all context tokens in the recurrent core
+and skipping only ignored vocabulary projections. The sampled mixture has
+about 34.65% response tokens, suggesting ~1.39GiB instead of 4GiB logits on an
+average rank, but per-rank/batch supervision fraction varies. The old BP8
+8.31GiB saving was measured with a different vocabulary/workload; it is not a
+measured BP18 saving. Qualify on the actual saved continuation at full BP18,
+including dense-target batches and optimizer/EMA/restart behavior, before
+claiming fit. No production configuration was changed during this inspection.

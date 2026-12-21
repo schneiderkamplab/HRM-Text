@@ -868,3 +868,12 @@ The realistic architecture-preserving objective remains approximately
 1.8--2.5 seconds per optimizer step. Going materially below this range is
 unlikely to come from more isolated pointwise kernels; it likely requires FP8,
 larger fusion boundaries, or fewer tokens to the target quality.
+
+## FP8 timing interpretation clarification, 2026-11-20
+
+The earlier23–27% end-to-end wording is superseded as a strict performance bound:
+it applied Amdahl's law to summed kernel-time fractions, which can overlap across
+streams. It remains an illustrative scenario only if eligible non-overlapped
+wall-clock work has a similar fraction. The36.9–42.6% measured GEMM share itself
+remains valid for the documented historical traces; it is not a measurement of
+today's Ouro/Transformer48 jobs. See [FP8 feasibility](fp8-training-feasibility.md).

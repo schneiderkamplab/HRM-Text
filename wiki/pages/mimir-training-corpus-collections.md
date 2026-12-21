@@ -49,3 +49,17 @@ python scripts/publish_mimir_corpus_collections.py \
 The publisher requires the cached HF credential with organization write
 access, verifies exact remote membership, and never removes existing items.
 HF collection descriptions have a 150-character limit.
+
+OpenEuroLLM catalogue comparison (2026-12-05): the published criteria are
+general accessibility, clear terms, and no explicit restriction on modification
+or LLM training. Catalogue inclusion is not project approval for a particular
+release. DFM15 epoch 0 includes No Robots (CC BY-NC), ScienceQA through
+Platypus (CC BY-NC-SA), Tulu 3 SFT (component-specific terms), and the DFM12
+EuroBlocks derivative (no blanket license). Assess the intended use and
+component-level redistribution terms separately from training access.
+[Catalogue criteria](https://github.com/OpenEuroLLM/training-data-catalogue#licensing-information).
+The full epoch-zero screen covers all 38,877 ranges and 134,516,630,734
+sampled input tokens. Results, pinned card evidence and the range-by-range
+inventory are in `logs/analysis/dfm15-openeurollm-20261205/`.
+Lærebogen is manually gated, Persian TLPC derivatives retain NC-SA terms and
+source passages, and SkoleGPT has inconsistent license metadata and prose.

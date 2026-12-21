@@ -1,5 +1,56 @@
 # Operational Knowledge and Plans
 
+* [Prelude first 50K schedule](prelude-mimir-sft-50k-schedule.md) - Qualification, Micro handoff, checkpoint evaluations and continuation.
+* [Prelude16-GPU16K qualification](prelude-mimir2-16k-qualification.md) - Verified memory and throughput without transformer checkpointing or forward resharding.
+* [Prelude DFM15 SFT](prelude-dfm15-sft.md) - Unlooped one-epoch preparation, LR proposal and deferred four-pass middle-layer experiment.
+* [Prelude evaluation analyses](prelude-dfm15-sft/) - Paired checkpoint comparisons.
+
+* [Training continuity recovery journal](training-continuity-recovery-nov2026.md) - November checkpoint replays, node recovery and CPU verification fixes.
+
+* [Faroese dataset inventory](faroese-datasets.md) - Translation pools, training mixture, generation collections and held-out evaluations.
+
+* [Benchmaxxing done right](mimir-benchmax-c-hybrid.md) - Clean-parent hybrid GRPO and zero-reward SFT on C with A and B held out.
+* [Mimir BenchMax C](mimir-benchmax-c.md) - Disjoint production-task training data and quality checks.
+* [Mimir BenchMax C follow-up audits](mimir-benchmax-c-audits.md) - Source repairs and semantic checks.
+* [Mimir BenchMax C generative tasks](mimir-benchmax-c-generative.md) - Danish idiom and summary verification.
+* [Mimir BenchMax C reasoning audits](mimir-benchmax-c-reasoning.md) - Science, logic and math verification.
+* [Mimir BenchMax C reading comprehension](mimir-benchmax-c-reading.md) - Multilingual source excerpts and quality review.
+* [Mimir BenchMax C verification](mimir-benchmax-c-verification.md) - Projection and manifest integrity.
+* [Mimir BenchMax C repairs](mimir-benchmax-c-repairs.md) - Source checks and manual repairs.
+* [Mimir BenchMax C localization](mimir-benchmax-c-localization.md) - Nordic math and remaining quality checks.
+* [Mimir BenchMax C rechecks](mimir-benchmax-c-rechecks.md) - Revised candidates and production task coverage from round 41.
+* [Mimir BenchMax C candidate review](mimir-benchmax-c-candidate-review.md) - Danish citizenship evidence and generation checks from round 55.
+* [Mimir BenchMax C generation yield](mimir-benchmax-c-yield.md) - Paired trials and Danish passage coverage.
+* [Mimir BenchMax C instruction coverage](mimir-benchmax-c-instructions.md) - Round 67 verification and Icelandic instruction review.
+* [Mimir BenchMax C multilingual review](mimir-benchmax-c-multilingual.md) - Round 74 and multilingual rewrites.
+* [Mimir BenchMax C placement review](mimir-benchmax-c-placement.md) - Coverage after round 80.
+* [Mimir BenchMax C source recovery](mimir-benchmax-c-recovery.md) - Source and instruction recovery after round 85.
+* [Mimir BenchMax C round 103 review](mimir-benchmax-c-round103.md) - New questions and overlap screening.
+* [Mimir BenchMax C round 110 review](mimir-benchmax-c-round110.md) - Candidate review and protection of verified assignments.
+* [Mimir BenchMax C round 120 review](mimir-benchmax-c-round120.md) - Semantic refresh throughput and registration checks.
+* [Mimir BenchMax C round 133 review](mimir-benchmax-c-round133.md) - Nordic translations and MMLU-Pro publication checks.
+* [Mimir BenchMax C round 140 review](mimir-benchmax-c-round140.md) - MMLU-Pro review trials and publication rates from round 140.
+* [Mimir BenchMax C round 155 review](mimir-benchmax-c-round155.md) - Parallel semantic matching and publication proof comparisons.
+* [Mimir BenchMax C round 180 review](mimir-benchmax-c-round180.md) - Combined science publication and English logic trials.
+* [Mimir BenchMax C round 201 review](mimir-benchmax-c-round201.md) - BoolQ reserve and publication receipts.
+* [Mimir BenchMax C round 218 review](mimir-benchmax-c-round218.md) - Nordic math verification, BBH prompt assembly and screening performance.
+* [Mimir BenchMax C round 228 review](mimir-benchmax-c-round228.md) - Translation coverage, recovery after restart and independent pronoun reviews.
+* [Mimir BenchMax C round 240 review](mimir-benchmax-c-round240.md) - Danish citizenship, Nordic math and parallel review throughput.
+* [Mimir BenchMax C round 248 review](mimir-benchmax-c-round248.md) - SAT math, parallel screening and publication staging.
+* [Mimir BenchMax C round 209 review](mimir-benchmax-c-round209.md) - BBH translation checks and consolidated publication.
+* [Mimir BenchMax C round 116 review](mimir-benchmax-c-round116.md) - MMLU registration and English logical reasoning reviews.
+* [Mimir BenchMax C round 95 review](mimir-benchmax-c-round95.md) - Quantitative item verification and production coverage.
+* [Mimir BenchMax C round 90 review](mimir-benchmax-c-round90.md) - Multilingual instruction repairs and subsequent coverage.
+* [Mimir BenchMax C generation trials](mimir-benchmax-c-generation-trials.md) - Generation quality experiments, candidate screening and coverage from round 48.
+* [Mimir BenchMax campaign](mimir-benchmax.md) - Benchmark-exposed GRPO, split decisions, survey and Run A evidence.
+* [Mimir veRL preparation](mimir-verl-preparation.md) - Pinned RL preparation, actor weights, PrefixLM/reward tests and integration gates.
+
+* [Mimir v1.8 Post-Training Plan](mimir-v1.8-post-training-plan.md) - Evidence-led EN/DA SFT, preference/RL pilots, promotion gates, and later multilingual expansion.
+
+* [Weekend readiness, November 21](weekend-readiness-20261121.md) - Two-node continuity checks and verified Mimir recovery fix.
+
+* [Checkpoint evaluation windows](checkpoint-evaluation-windows.md) - Per-checkpoint deadlines, explicit boundary repairs and restarting Rich monitor.
+
 * [GLM GPU Handoff](dfm16-glm-handoff.md) - Automatic eight-GPU GLM deployment alongside Odin when GPUs are free.
 * [Full-scale English SimpleStories](dfm16-english-fullscale.md) - Running 502K-source campaign; approximate 300K accepted aim and combined GPU audit.
 * [English SimpleStories Production](dfm16-english-production.md) - Authorized English rollout, running batch and outstanding audit configuration.
@@ -30,6 +81,7 @@
 
 * [DFM14 BAAI Access](dfm14-baai-access.md) - Verified gated-source access, candidate counts and source-selection boundaries.
 
+* [European multilingual knowledge evaluations](european-knowledge-evaluations.md) - All-locale EU-MMLU and 50 First Facts.
 * [DFM13 Multilingual Evaluation Preparation](dfm13-multilingual-evaluation.md) - Verified heldout tasks, EuroEval availability and new34-language averages.
 
 * [DFM13 Evaluation Expansion](dfm13-evaluation-expansion.md) - Talemaader rejudging, new-language baseline scheduling, and held-out DaLA coverage audit.
@@ -168,7 +220,8 @@
 
 * [Mimir v1.5 Model Card](mimir-v1-5-model-card.md) - Published comparison and training-data provenance with checkpoint identities.
 
-* [Benchmark Charts](benchmark-charts.md) - Tracked chart builders, score snapshot, and historical chart definitions.
+* [Mimir checkpoint evaluation archive](mimir-checkpoint-evaluation-archive.md) - Release coverage and recovery sources.
+* [Benchmark Charts](benchmark-charts.md) - Tracked chart builders, score snapshot, and historical chart definitions. [Sections](benchmark-charts/)
 
 * [Current State](current-state.md) - Local repository state, active operations, and verified commands.
 * [Open Issues](open-issues.md) - Known blockers, risks, and future improvements.
@@ -303,3 +356,56 @@
 * [DFM13–15 HF-only rebuild recipes](dfm13-15-hf-rebuild-recipes.md) - Pinned additions and native-reasoning reconstruction, serial exact gates and run evidence.
 
 * [Danish semantic reasoning evaluation](danish-semantic-reasoning-evaluation.md) - Pinned seven-family local adapter, source audit, deterministic scoring and separate DanWiC control.
+
+* [MTC Benchmark Overlap](mtc-benchmark-overlap.md) - Verified QA reuse and treebank overlap across MTC v1/v1.5/v1.8, with retained-source lower bounds.
+
+* [Other MTC Evaluation Overlap](mtc-other-benchmark-overlap.md) - Retained MMLU, HellaSwag, DANSK and Nordjylland overlap and scoped negative checks.
+
+- [Weekend watchdog](weekend-watchdog.md) — two-node automatic recovery, persistent evaluation deadlines, safety ownership and repair procedures.
+
+* [DFM11–DFM15 Danish/English changes](dfm11-to-dfm15-en-da-delta.md) - Additions, replacements, removals and repeat changes, excluding third-language translation.
+* [DFM15-daen](dfm15-daen.md) - DA/EN source selection, mixture-aware 65,536-token reduction and isolated 64-worker retokenization.
+* [DFM15-helpful](dfm15-helpful.md) - Refusal/safety-training source exclusions and remaining mixed-source review.
+
+* [DFM16 quality revision](dfm16-quality-revision.md) - Full-parent comparison, reversible quarantine and DaLA census.
+* [DFM16 paired DaLA and multilingual review](dfm16-pairs.md) - Reversible v4 sampling, calibration and verification.
+* [DFM16 independent linguistic validation](dfm16-linguistic-validation.md) - Third-model calibration, contextual evidence and unresolved cases.
+* [DFM16 review v5](dfm16-v5.md) - Calibrated primary screening and verified language and formatting edits.
+* [DFM16 v5 qualification](dfm16-qualification.md) - Residual decisions, overlap exclusions and packing receipts.
+* [Gemma 4 tool-call integrity](dfm16-gemma4-tool-calling.md) - DFM16 v6 source repairs and native rendering checks.
+* [DFM16 v7 Gemma tool supervision](dfm16-v7.md) - Source repairs, conversation holds and frozen sample checks.
+* [DFM16 v8 tool recovery](dfm16-v8.md) - Verified prefixes, single-call associations and revised sampling.
+* [DFM16 v9 parallel result review](dfm16-v9.md) - Dual Gemma calibration, inferred result links and admission checks.
+* [DFM16 v10 converter reconciliation and Icelandic recovery](dfm16-v10.md) - Source replay, stricter exclusions and paired result checks.
+* [DFM16 v11 multi-round Dolci recovery and reasoning boundaries](dfm16-v11.md) - Complete history checks, ID-blinded controls and source provenance.
+* [DFM16 v12 quality consolidation](dfm16-v12.md) - Inherited supervision audits and fresh bilingual story trials.
+* [DFM16 v12 integration trials](dfm16-v12-integration.md) - Finnish output contracts and residual diagnostics.
+* [DFM16 v12 editorial checks](dfm16-v12-editorial.md) - Later blind inspections and trial verification.
+* [DFM16 v13 SimpleStories experiment](dfm16-v13.md) - Paired bilingual writing comparison.
+* [DFM16 v13 expansion](dfm16-v13-expansion.md) - Writing, math and tool recovery trials.
+* [DFM16 story growth and cross-language checks](dfm16-ten.md) - Larger bilingual dialogues, language probes and inherited-source review.
+* [DFM16 bilingual dialogue quota](dfm16-quota.md) - Editorial calibration and verified repairs.
+* [DFM16 dialogue review from receipt 00287](dfm16-dialogue-review.md) - Continued bilingual repairs and title checks.
+* [DFM16 dialogue review from receipt 00844](dfm16-dialogue-continuation.md) - Continued quota verification and Danish language checks.
+* [DFM16 dialogue review from receipt 01153](dfm16-dialogue-sources.md) - Source adaptations and admission counts.
+* [DFM16 dialogue review from receipt 01366](dfm16-dialogue-adaptations.md) - Source adaptations and editorial review.
+* [DFM16 dialogue review from receipt 01533](dfm16-dialogue-review-01533.md) - Continued SimpleStories review.
+* [DFM16 dialogue review from receipt 01762](dfm16-dialogue-review-01762.md) - Continued SimpleStories review.
+* [DFM16 local research edition of December 17](dfm16-final.md) - Final data selection, qualification and verification.
+* [DFM16 bilingual scale and inherited audit](dfm16-scale.md) - Source coverage, exclusions and candidate replay.
+- [Qwen3.5 adaptive continuations through 50K](qwen35-adaptive-50k.md) covers scheduling and checkpoint checks.
+* [Qwen3.5 DFM16 experiments](qwen35-dfm16-arms.md) - Prelude loop controls and the ten Qwen arms.
+* [DFM16 v6 recovery](dfm16-v6.md) - Decontamination floor, rotation and verified replacements.
+* [DFM16 current inventory](dfm16-current-inventory.md) - Verified sampled additions and Dyna refresh status.
+
+- [DFM16 native-source parallel generation](dfm16-parallel-generation.md) — Translation workflow and low-resource language expansion priorities.
+
+- [DFM17 deferred language additions](dfm17-plan.md) — Eleven languages pending high-quality native sources.
+
+* [DFM16 release preparation](dfm16-release-preparation.md) - Source selection, review provenance and package verification.
+* [DFM16 open-work execution](dfm16-open-work-20261130.md) - Full-scale source preparation, overlap results, recovery and GPU handoffs.
+
+- [Prelude first50K on Mimir2](prelude-mimir2-sft-50k.md) —16-rank HSDP, CUDA trial, baseline/final evals and queued XXL-wide continuation.
+* [OpenDFM16 rights audit evidence](opendfm16-release-plan/) - Source findings, document scope and publication decisions.
+* [OpenDFM16 release plan and rights inventory](opendfm16-release-plan.md) - Physical backing coverage, use profiles and release criteria.
+- [Qwen3.5 frozen first-exit probes](qwen35-frozen-probes.md)

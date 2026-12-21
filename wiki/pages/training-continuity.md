@@ -4,7 +4,7 @@ title: Training Continuity Across Evaluations
 description: Evaluation and administrative failures must not strand the next training segment.
 status: stable
 confidence: high
-last_updated: 2026-11-18
+last_updated: 2026-12-20
 tags: [training, scheduler, operations, recovery]
 ---
 # Training Continuity Across Evaluations
@@ -547,3 +547,217 @@ preserved. W&B generated entries required age>24h and absent recorded PIDs;
 generic temporary/torchelastic entries required age>7days and no newer contents.
 Cleanup was sequential and its full manifest is `tmp-cleanup.json` in the
 recovery receipt directory. Do not indiscriminately remove `/tmp` or live locks.
+
+### Sandwich350K publication watcher (2026-11-18)
+
+At user request, `scripts/watch_sandwich_350k_publication.py` reads the source
+SQLite scheduler every600seconds. It records per-action counts, completed-job
+deltas, running/failed IDs, and intervals with no completions. It does not
+modify jobs or training. An exclusive lock prevents duplicate watchers; it
+exits when all matching exports, merges, averages and report jobs are done.
+Status/history are in the architecture plan's
+`sandwich-350k-publication-watch/{status.json,history.jsonl,watcher.log}`.
+This is a local persistent watcher, not an automatic chat-notification service.
+
+### 2026-11-19: publication admission also blocks nonwriters
+
+Read-only diagnosis of Sandwich final-evaluation idling found a scope error
+in `DatabaseRunner._dispatch_batch`: `publication_key` classifies every CPU
+row carrying `log_wandb` and `wandb_run_id` as a publisher. Inherited metadata
+therefore serializes EEE exports (which do not write W&B) and terminal barriers
+behind actual merges. Epoch-end judged inference already finished, and its
+judge-first barrier is ready, but cannot dispatch while350K publication owns
+the same run key. Most final inference depends on that barrier. Persistent
+servers consequently retain GPU memory while doing no inference. Corrective
+work should restrict admission serialization to actual W&B-writing actions;
+keep protection for real writers. No scheduler change made in this diagnosis.
+
+### 2026-11-19 correction: serialize actual writers only
+
+The preceding admission bug is fixed: same-run publication admission applies
+only to merges, averages and relogging actions. EEE exports, terminal barriers
+and reports remain independent even if their inherited metadata says
+`log_wandb=true`. Real writer defaults match runtime (`log_wandb` defaults true).
+All55 database-runner/postprocessing tests pass, including three new regression cases proving
+exports/barriers/reports release dependent GPU inference while a same-run writer is active, plus retained
+same-run writer serialization and GPU-client availability coverage.
+
+Source runner1776891 stopped gracefully, finishing its claim and draining all
+servers; no claims were reset and no trainer was killed. Replacement runner
+3716977 uses `runner-writer-scope-recovery-20261119.log` and the isolated
+`/var/tmp/hrm-eval-recovery-20261118` temporary roots. Mimir's inspected runner
+source did not contain the faulty publisher admission patch, so this incident
+and reload concern the original node only.
+
+Per-GPU server logs show13.6217 GPU-hours of no-request/zero-throughput idle
+reservation before shutdown: seven GPUs from~02:12CET and GPU5 from02:15CET,
+until03:54:44–46CET. This is an incident-specific estimate; it excludes reload
+cost and does not claim to quantify all earlier delays. Raw timing receipt:
+`logs/diagnostics/sandwich-publication-recovery-20261119/idle-gpu-hours.json`.
+
+### GPU completion versus CPU publication (2026-11-19)
+
+Supersedes earlier claims that training must wait for terminal aggregates.
+GPU sequencing must not depend on result merging, averages, reports or W&B
+publication. `eval_scheduler.progress_policy` expands those ordering edges to
+underlying inference dependencies, preserving checkpoint waits, HF exports,
+actual judge-input exports, pure inference barriers, statuses and user pauses.
+Plan creation, TSV writes and store imports/edits normalize pending rows;
+graph validation rejects unnormalized publication gates from custom builders.
+
+Live repair changed 10 pending training rows on the source node and 23 on
+Mimir. Only pending definitions/dependency edges changed, in one SQLite write
+transaction per node; no claimed job, token, status or pause was changed.
+Reversible receipts: `logs/diagnostics/gpu-progress-policy-20261119/` on each
+node. Source Ouro 50K training launched immediately while Sandwich final
+publication continued. This was a plan-construction regression: the runner
+already permits CPU publication alongside training, but could not dispatch a
+training row whose dependency graph still demanded publication completion.
+
+The runner's exclusive-action admission is also broadened so HF export and
+other exclusive GPU work need not drain unrelated CPU jobs. CPU dispatch may
+continue while such GPU work is active. This runtime change takes effect on
+runner reload; live dependency repairs take effect immediately without a
+trainer restart. Targeted store/runner/postprocessing/policy suites: 98 passed.
+
+Verification: both post-repair dry runs report zero remaining gate edits.
+Mimir passed all three policy tests; source targeted suites now pass 99 tests,
+including export admission while a CPU publisher is already active. Automatic
+runner reloads are armed at source Ouro 50K and Mimir Transformer causal/TO
+100K. `scripts/reload_scheduler_after_boundary.py` waits for the boundary row
+to terminalize, requests graceful stop, lets active claims finish, and starts
+the same runner command/environment with the new code. It never signals a
+trainer. A changed/existing stop request cancels automatic relaunch, preserving
+user intent. Per-node state: `<plan>/gpu-progress-runtime-reload/status.json`.
+The current database gate repairs are already active and do not wait for reload.
+
+### 2026-11-19: both-node temporary cleanup
+
+User requested cleanup after the Mimir recurrence of the November18 scratch
+stall. Sequential cleanup removed5655 generated temporary entries here
+(892618 bytes counted) and2462 on Mimir (empty directories/socket entries,
+zero file-content bytes counted). Selected user-owned generated tmp/pip/W&B
+names older than24h, excluded live FD/cwd/TMPDIR references, excluded W&B PIDs
+still present, and skipped any directory with newer descendants. Did not follow
+symlinks or remove named outputs, caches, locks, scheduler databases or training
+controls. This pass used24h rather than the earlier7-day generic-temp threshold.
+Receipts and exact script: `logs/diagnostics/tmp-cleanup-20261119/`.
+Ouro continued training; Mimir GPUs sampled100% during cleanup. The improvement
+is reduced metadata clutter, not substantial disk reclamation.
+
+### B PrefixLM epoch2 visibility and IFEval repair (2026-11-23)
+
+Epoch2 continues in the original W&B run
+B-dfm11-prefixlm-lrauto-bpwarmup-targetonly-epoch1; there is no separate epoch2
+run. API readback verified running state and train/step473090 while local
+training was473105. The retained epoch1 display name obscures this continuation.
+At400K/450K, all other merge families completed but Danish IFEval merges failed
+because their32 inference directories retained a nested step_50000 suffix,
+while merge expected the actual checkpoint tag. Audited288 shard mappings over
+all scheduled epoch2 checkpoints, verified completed archives, added canonical
+checkpoint-tag directory aliases, and reset only the2 failed merge_ifeval rows.
+Receipt:logs/analysis/epoch2-ifeval-repair-20261123/receipt.json. No training or
+inference restart; averages/reports can now proceed. Before repair, API summary
+still showed evaluation step393997; do not mistake it for missing epoch2 training.
+
+
+### Artifact directory contract enforcement (2026-11-23)
+
+Repeated directory repairs were symptoms of independently constructed producer,
+export, merge and average paths. The epoch2 cloning script also replaced
+`/step_N/` but missed trailing `step_N` in `log_dir`; its directory rewrite now
+uses the same complete tag replacement as cloned metadata.
+
+`eval_scheduler.artifact_flow` now checks new/changed checkpoint-identified
+contracts and affected publication descendants before SQLite import, transactional
+job edits, and TSV writes. It checks producer/export agreement, shard completeness,
+checkpoint identity, metric-output collisions, and average contributor roots.
+Existing files at a wrong destination do not make a contract valid. Future output
+files need not exist. Invalid edits roll back; status-only updates avoid the full
+plan scan. Unchanged legacy defects remain audit findings rather than preventing
+training continuity. These checks supplement artifact isolation and preflight.
+
+Installed targeted guards on DFM and Mimir without restarting either trainer.
+DFM targeted tests:89 passed; Mimir:68 passed. Remote originals and deployment
+receipt are under `/var/tmp/artifact-flow-prevention-20261123/`.
+Read-only full audits are available at
+`logs/analysis/artifact-flow-prevention-20261123/dfm-audit.json` on DFM and
+`/var/tmp/artifact-flow-prevention-20261123/full-audit.json` on Mimir.
+They include historical rows AND queued defects: stale nested DFM checkpoint
+suffixes and incomplete inherited average roots remain in existing plans.
+These reports count messages, not failed jobs; do not mass-reset historical rows
+or edit claimed jobs. The guards prevent new inconsistent contracts; they do not
+retroactively repair all existing plans. Existing runner processes are not
+hot-reloaded; fresh management processes use the installed validation.
+
+Read-only audit command (from repository root):
+`PYTHONPATH=eval_scheduler python -m eval_scheduler.artifact_flow --database DB --root REPO --output audit.json`.
+
+### Follow-up progress verification (2026-11-23)
+
+SQLite readback confirms all epoch2 B PrefixLM400K/450K rows now done,
+including nine averages and the report at each boundary. At500K, GPU inference
+and exports are done; CPU merges and eight averages remain queued/running while
+DFM training has advanced past502K. Mimir cross-attention has passed154K; all
+150K GPU inference and exports are done, with CPU aggregation still in progress.
+Both nodes sampled99–100% utilization on all eight GPUs. These are point-in-time
+observations, not a guarantee that every legacy artifact contract is repaired.
+
+### Epoch2 headline coverage correction (2026-11-23)
+
+Supersedes interpreting completed average jobs as proof of complete headline
+coverage:400K/450K/500K atomic averages used the expected checkpoint-tag
+EuroEval subdirectory, but producers retain step_50000/step_100000/step_150000
+respectively beneath the correct outer checkpoint directory. Recomputed scores
+using the actual angry-tweets merge job's parent directory, restoring18 EuroEval
+metrics and17 Danish/15 English/4 math-code contributions, matching epoch1.
+Evidence:`logs/analysis/bprefix-epoch2-progress-20261123/corrected-scores.json`.
+Overall:epoch1 40.06,400K39.91,450K40.39,500K41.22. At500K standard51.18,
+DFM47.68,EuroEval47.60; GSM8K57.01,MATH19.98,MMLU42.04.
+These are read-only recomputations; stored published averages and plan roots
+have not yet been repaired by this inspection. Do not quote the incomplete
+500K42.19 overall or63.15 Danish as comparable to epoch1.
+
+### DFM700K evaluation failures observed (2026-11-24 10:09UTC)
+
+[Read the recovery journal](training-continuity-recovery-nov2026.md).
+
+### DFM700K confirmed snapshot regression and fix (2026-11-24)
+
+[Read the recovery journal](training-continuity-recovery-nov2026.md).
+
+### Explicit700K replay at750K preparation (2026-11-24)
+
+[Read the recovery journal](training-continuity-recovery-nov2026.md).
+
+## Reset and stale-boundary recovery — 2026-11-29
+
+[Read the recovery journal](training-continuity-recovery-nov2026.md).
+
+## Mini-Helpful400K/450K replay — 2026-11-29
+
+[Read the recovery journal](training-continuity-recovery-nov2026.md).
+
+### Micro W&B epoch-axis verification (2026-11-29)
+
+[Read the recovery journal](training-continuity-recovery-nov2026.md).
+
+### DFM scheduler locking failure observed (2026-11-29 11:38 CET)
+
+[Read the recovery journal](training-continuity-recovery-nov2026.md).
+
+### Micro400K MBPP+ retry (2026-11-29)
+
+[Read the recovery journal](training-continuity-recovery-nov2026.md).
+
+## Offline evaluation clients (2026-12-20)
+
+The campaign-specific November EuroEval worker workaround is superseded for new evaluation clients. Stage datasets and model files before dispatch. The [scheduler runtime](../../eval_scheduler/eval_scheduler/runtime.py) sets HF_HUB_OFFLINE, HF_DATASETS_OFFLINE and HF_HUB_DISABLE_TELEMETRY to 1 before loading client libraries. This leaves inference endpoints usable. Staging, explicit online access probes and publication are separate. Existing runner processes retain their imported environment helper until replaced. Direct standard, DFM, batched IFEval and guarded EuroEval commands also enable offline mode.
+
+A new EuroEval working cache can be empty even when Hub snapshots are staged. The [guard](../../scripts/euroeval_api_no_flash_attn_guard.py) uses a [local snapshot fallback](../../scripts/euroeval_offline.py) on offline lookup failure. Keep the dataset card and split mapping. Missing snapshots or configs require staging. On this host all 20 test tables from the June 17 dfm5 L 550K production run matched the fresh-cache offline loads in order and content with no socket attempts. See [the Qwen incident](qwen35-adaptive-50k.md#offline-client-incident-2026-12-20).
+
+## Standard prompt preparation during startup (2026-12-20)
+
+New shared-pool runners launch the CPU-only [standard client](../../eval_scheduler/eval_scheduler/runtime.py) under the existing job CPU allocation before waiting for replica admission. The [OpenAI engine](../../evaluation/engines.py) prepares the shard, prompts and token budgets first. A per-process stdin pipe supplies the assigned endpoint and served model only after admission. Failed admission closes the pipe and cleans up the child. No preparation cache crosses jobs. Standalone, DFM and EuroEval clients keep their existing launch order.
+
+A local HTTP comparison on a two-example BoolQ shard confirmed zero requests before admission and identical request payloads on both paths. Actual startup savings depend on CPU contention. The running A3–D3 schedulers predate this change. In those runs, separate mid-generation pauses of approximately 40 seconds on GPUs 5–7 coincided with Triton convolution and packed decode JIT warnings despite hundreds of active requests. All three recovered without intervention. Startup overlap does not address these pauses.

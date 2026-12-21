@@ -8,13 +8,27 @@ tags:
 - evaluation
 - runtime
 status: stable
-last_updated: '2026-08-29'
+last_updated: '2026-12-08'
 confidence: high
 collection_type: Operational Journal
 ---
 # Current State
 
 The detailed sections of this collection are maintained as separate OKF concepts.
+
+## Current Mimir SSH ports
+
+Checked from DFM (`j-12490146-job-0`) on 2026-12-08 at 09:58 CET. Connect with `ssh -p PORT ucloud@ssh.cloud.sdu.dk`. Both GPU instances mount `/work/mimir/HRM-Text`.
+
+| Instance | Port | Job hostname | Status and role |
+|---|---:|---|---|
+| Mimir | 2649 | `j-12496864-job-0` | Direct login verified. Eight B200s for unlooped Prelude-SFT. |
+| Mimir′ | 2653 | `j-12496880-job-0` | Direct login verified. Eight B200s for the 72-layer Prelude experiments. |
+| MimirCPU | 2898 | `j-12496861-job-0` | Shared-filesystem relay used earlier on December 8. The 09:58 connection check timed out. |
+
+On December 9, CPU instance `j-12499194-job-0` on port **2920** superseded the December 8 CPU endpoint. Direct login from DFM and reads of `/work/mimir/HRM-Text` were verified during [checkpoint and evaluation recovery](benchmark-charts.md#public-checkpoint-evaluation-archives-december-9-2026).
+
+These entries supersede the earlier port assignments for current connections. Port 2808 presented a different SSH host key from job `j-12496642-job-0`; the earlier verified route to that job used 2898 as a jump host and `10.36.19.224:22` internally. [Prelude migration runbook](model-architecture/prelude-single-node-migration.md) · [Loop experiment](prelude-dfm15-sft.md)
 
 ## 2026-11-04 Epoch-2 WSD Extension For B-dfm15-gemma4
 

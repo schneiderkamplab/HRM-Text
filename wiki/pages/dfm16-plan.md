@@ -5,11 +5,11 @@ description: Approved additions and follow-up synthesis for the next training co
 tags: [dfm16, datasets, knowledge, instruction]
 status: draft
 confidence: high
-last_updated: 2026-10-29
+last_updated: 2026-12-15
 ---
 # DFM16
 
-[English-only validation; other languages held](dfm16-staged-stories.md).
+[Inventory](dfm16-current-inventory.md) · [v12 story quality](dfm16-v12.md)
 
 ## Staged generation implementation (2026-10-29)
 

@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{graphicx,booktabs,tabularx,fancyhdr,microtype}
+\usepackage[table]{xcolor}
+\definecolor{ink}{HTML}{16324A}
+\definecolor{sea}{HTML}{007D75}
+\definecolor{muted}{HTML}{496175}
+\definecolor{wash}{HTML}{E7F4F1}
+\definecolor{line}{HTML}{B5CBCD}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}DFM\quad /\quad QWEN3.5\quad /\quad ADAPTIVE DEPTH}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}EXPERIMENT REPORT\quad 21 DEC 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Qwen3.5--0.8B\quad /\quad 50K checkpoint comparison}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage\quad /\quad 5}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.13}
+\arrayrulecolor{line}
+\newcommand{\titleline}[2]{{\sffamily\color{sea}\bfseries\small #1\par}\vspace{2pt}{\sffamily\fontsize{20.74}{24}\selectfont\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\note}[1]{\par{\sffamily\small\color{muted}#1\par}}
+\newcommand{\source}[1]{\vfill{\color{line}\hrule}\vspace{3pt}{\sffamily\footnotesize\color{muted}#1\par}}
+\newcommand{\lead}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\sffamily\large #1}}\par\endgroup}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\tb}{\sffamily\small}
+\begin{document}
+\titleline{01\quad EXPERIMENT DESIGN}{When does another pass help?}
+\lead{\textbf{C3 leads generation at 29.89 on ULT20.} D2 gives the clearest routing gain at a matched budget. The current server executes all four passes, so actual speedups remain unmeasured.}
+
+\sub{What changes inside the model}
+Plain runs the original 24 layers once. Combined reuses the middle eight layers four times, injecting the input block's state and learning a residual gate on each extra pass. The adaptive variants learn where to stop. Each prompt keeps its selected depth throughout generation.
+\fig{model}
+\note{The last prompt position summarizes the preceding context. A--C stop when the predicted stop probability reaches a threshold. D stops when predicted benefit falls below its threshold. Pass four is the final exit.}
+
+\sub{The seven model variants}
+The pretrained controls saw the same 30.05 million training draws through 50,000 updates. The adaptive runs share Combined's 10K checkpoint and continue on the same stream at a learning rate of $2\times10^{-5}$. D reads B's detached features and shares its backbone.
+
+\par{\tb\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+\hd{Policy}&\hd{Training signal}&\hd{Question}\\\midrule
+Plain & Single pass & How far does the native model get?\\
+Combined & Fixed four passes & Does repeating the middle block help?\\
+A & Linear cost $0.02e$ & How strongly does cost favor early exits?\\
+B & Quadratic cost $0.0005e^2$ & Can a gentler penalty preserve depth?\\
+C & No depth cost & Which depth minimizes prediction loss?\\
+D & Predicted rescue minus harm & Can B predict when exactness will flip?\\
+E & Jointly learned gain & Can the backbone learn to expose useful gains?\\
+\bottomrule\end{tabularx}}
+\note{$e$ counts passes beyond the first. A--C combine full-depth loss, intermediate supervision, expected penalized loss and an oracle exit label. E combines exactness, capped loss and B's cost. E resumed at 27,940 and has no 50K result yet.}
+
+\sub{How to read the comparisons}
+Teacher forcing supplies the correct prefix for every target token. Exact match requires every token prediction to be correct. ULT20 instead grades generated responses. Labels such as C2 and C3 denote calibrated token-weighted depth targets on validation data. Combined 2 and 3 force the four-pass control to stop early.
+
+\textbf{The key comparison.} C3 beats Combined 3 by 11.77 ULT20 points, but the two models were trained differently. To isolate the routing decision, page 3 compares each router with a fixed exit on its own backbone.
+
+\source{Scope\quad Qwen3.5--0.8B on the DFM16 training stream. Twelve completed generation policies. Adaptive E remains in training. Pages 2--3 cover held-out predictions and pages 4--5 cover free generation.}
+\newpage
+\titleline{02\quad DEPTH AND TRAINING}{The loop specializes at its trained depth}
+\lead{At 50K, four-pass Combined gains \textbf{0.42 percentage points} of exact match over Plain. Cutting Combined to two passes loses \textbf{17.33 points} relative to its trained depth.}
+
+\sub{Fixed-depth controls}
+Both controls improve at their trained depth. At three forced passes, Combined's loss moves in the opposite direction. Longer training alone looks unlikely to make this checkpoint robust to early exit.
+\fig{depth}
+\note{Target-token cross-entropy (CE), lower is better. Both panels use the same 250,000 examples. Vertical scales differ. The horizontal axis counts optimizer updates.}
+
+\par{\tb\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\hd{50K control}&\hd{Passes}&\hd{CE}&\hd{Token accuracy}&\hd{Sequence exact}\\\midrule
+Plain & 1 & 0.8938 &79.04\% &29.83\%\\
+Combined & 2 &2.8171 &50.53\% &12.91\%\\
+Combined & 3 &1.0625 &75.93\% &27.04\%\\
+Combined & 4 &0.8689 &79.56\% &30.24\%\\\bottomrule
+\end{tabular*}}
+
+\sub{How cost changes the stopping decision}
+With a common stop threshold of 0.50, A exits immediately on 61\% of prompts. B spends about twice as many passes per example. C uses the fourth pass on 91\% of prompts. The same threshold produces very different exit distributions.
+\fig{exits}
+\note{Share of prompts exiting at passes 1 through 4, light to dark. Small segments are unlabeled. Right-hand means weight each prompt equally. All three use the 50K sweep.}
+
+\sub{Is there still room to train?}
+Yes for prediction quality. From 35K to 50K, C at fixed depth four improved from 0.8772 to 0.8700 CE and from 29.61\% to 30.20\% exact. Whether more updates also improve stopping and answer format requires generation tests across checkpoints.
+
+\source{Evidence\quad Paired depth matrix at 10K intervals, paireddepth50 and A/B/C threshold sweeps. The 250K population here includes the calibration rows excluded on page 3.}
+\newpage
+\titleline{03\quad ROUTING QUALITY}{How close do learned exits get to the oracle?}
+\sub{The ceiling depends on what the oracle optimizes}
+An oracle sees the answer. The minimum-CE oracle selects the exit with the lowest average target loss. The exact oracle succeeds whenever any of the four exits predicts the entire answer correctly. These are retrospective diagnostics.
+\par{\tb\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\hd{Backbone}&\hd{Fixed 4}&\hd{Min-CE oracle}&\hd{Exact oracle}&\hd{Headroom over fixed 4}\\\midrule
+A&30.00\%&31.14\%&31.39\%&+1.39 pp\\
+B&30.15\%&31.46\%&31.75\%&+1.60 pp\\
+C&30.17\%&31.47\%&31.73\%&+1.56 pp\\\bottomrule
+\end{tabular*}}
+\note{All columns measure sequence exactness. Taking the earliest exact exit and exiting immediately on unsolvable rows costs at most 1.03 token-weighted passes on average. This answer-aware ceiling fits either budget.}
+
+\sub{What the router adds at matched depth}
+We calibrated thresholds on 25K examples and tested on the other 225K. Each point compares a router with a fixed exit on the same backbone. D uses B's weights. Budget weights count prompt and teacher-forced response tokens. Achieved token-weighted means are within 0.015 passes of target.
+\fig{effects}
+\note{Routed minus fixed sequence exact, percentage points. Bars show approximate 95\% paired intervals across rows, conditional on the fitted threshold and checkpoint. They exclude training-seed variation.}
+
+\textbf{D2 gains 0.231 points} over fixed B2, about 14\% of the 1.89-point gap to the exact oracle at depth two. Its CE worsens from 0.907 to 0.928. C2 improves CE by 0.018 but loses 0.90 points of exact match. The choice of metric changes which router looks best.
+
+\sub{Does the routing signal get better?}
+D2's advantage over fixed B2 grew from 0.167 points at 30K to 0.231 at 50K. At depth three its 50K advantage is only 0.006 points. Most of the gain in absolute D2 exactness over time also appears in the fixed backbone.
+
+\textbf{Pooling helps only slightly.} On frozen B, adding prompt mean and pass change to the last token gained 0.035 points at depth two. From pass three to four, 1,031 answers improved and 926 regressed. The best fresh probe ranked rescues above regressions only 53.9\% of the time.
+
+\source{Evidence\quad Matched 30K and 50K comparisons, per-exit token hits, and frozen B probes. The exact oracle and paired row differences are recomputed in analysis.py. One pp is one percentage point.}
+\newpage
+\titleline{04\quad GENERATED ANSWERS}{C leads ULT20 by a narrow margin}
+\lead{\textbf{C3 scores 29.89}, 1.39 points above Plain and 0.30 above C2. C2 and C3 make different trade-offs across subjects. Treat their ordering as provisional.}
+
+\sub{All completed 50K evaluations}
+Overall averages 20 equally weighted tasks across 57,228 examples. The suite includes seven English, three math and coding, and ten Danish tasks.
+\par{\tb\renewcommand{\arraystretch}{1.04}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\hd{Policy}&\hd{Overall}&\hd{English}&\hd{Math / code}&\hd{Danish}\\\midrule
+\input{scores.tex}
+\end{tabular*}}
+\note{Bold marks column leaders. Each adaptive pair uses one checkpoint at two thresholds.}
+
+\textbf{D's teacher-forced gain does not carry over.} At the two-pass target, D trails B by 0.79 overall. At three, it trails by 1.07. Their shared backbone makes this a direct comparison of routing rules.
+
+\sub{What the larger budget buys}
+C3 gains 12.99 points over C2 in math/code. It leads on GSM8K and HumanEval here, while Combined 4 leads C3 by 5.10 points on MATH.
+\fig{math}
+\note{Task scores in percent. HumanEval has 164 examples. The 3.66-point difference between C3 and Combined 4 corresponds to six problems.}
+
+\sub{How robust is C2's Danish lead?}
+C2 leads Plain by 1.27 points in Danish. Excluding the 108-example PIQA task reverses their order, with Plain at 31.74 and C2 at 29.65.
+
+\source{Evidence\quad compare50/ult20.csv. Official ULT20 scores include invalid outputs. Single training run per backbone.}
+\newpage
+\titleline{05\quad FAILURE ANALYSIS}{What limits the generation scores?}
+\sub{Answer format dominates several tasks}
+The multiple-choice prompts ask for one letter and allow eight generated tokens. Scoring accepts a valid option after stripping whitespace and normalizing case. Some ARC responses start with an explanation. Only 5 of 1,172 answers fit the format.
+\fig{format}
+\note{Valid responses in percent, selected policies. Darker cells indicate more valid answers. C3 reaches 78.2\% validity on BoolQ and just 0.4\% on ARC under the same token cap.}
+
+\sub{Repetition survives the stop-token correction}
+The corrected server recognizes the model's turn delimiter. Even so, greedy Danish IFEval responses often fill the available context. Repetition appears in Plain too, so adaptive routing cannot be its sole cause.
+
+\par{\tb\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\hd{Danish IFEval}&\hd{Plain}&\hd{Combined 4}&\hd{C2}&\hd{C3}\\\midrule
+Reached token limit &450&488&433&474\\
+Repeated final passage &403&452&394&434\\
+Repeated share &74.5\%&83.5\%&72.8\%&80.2\%\\\bottomrule
+\end{tabular*}}
+\note{Each policy generated 541 answers. A repeat requires an earlier, non-overlapping verbatim copy of the final 2,000 characters. Shorter loops can escape this test.}
+
+\sub{Which experiments would change the conclusion?}
+\textbf{1. Separate format from knowledge.} Compare free generation with option log-likelihood on the same questions. Preserve the official scores and report validity and conditional accuracy separately.
+
+\textbf{2. Test training duration directly.} Reuse a fixed, disjoint generation panel at 35K, 40K, 45K and 50K. Track loops, valid letters and exact match. Before extending training, refresh the split. The next six million draws after C's 50K checkpoint reuse 371 response offsets in the training validation split.
+
+\textbf{3. Measure realized compute.} The current adaptive server runs all four middle passes and selects a state. Benchmark an implementation that skips unused passes before claiming speedups. Include E at the same two calibrated budgets once it reaches 50K.
+
+\source{Evidence\quad Archived ULT20 generations and Inspect logs, compare50/format\_audit.jsonl, and the serving adapter. Report and analysis files are under reports/qwen35-adaptive.}
+\end{document}

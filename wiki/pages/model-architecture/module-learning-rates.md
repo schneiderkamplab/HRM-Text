@@ -4,7 +4,7 @@ title: H and L Learning Rates
 description: Optional per-module AdamATan2 rates with unchanged checkpoint parameter groups.
 tags: [training, optimizer, stability, learning-rate]
 status: stable
-last_updated: 2026-10-03
+last_updated: 2026-11-26
 confidence: high
 ---
 # H and L Learning Rates
@@ -780,3 +780,30 @@ New training log:
 Coordinator and worker were restarted on the same plan; training launch PID
 1317520 has the verified reduced-rate arguments. Early stability assessment
 must wait for new updates; process launch alone does not demonstrate recovery.
+
+
+## H3/L5 BP18 scaling review (2026-11-26)
+
+User questioned whether inverse invocation-count scaling is too conservative.
+Verified `models/module_learning_rates.py`: counts are differentiable invocations,
+not physical layers. Full BP18 H3/L5 gives H=3, L=15. With base LR3e-4, current
+rates are H1e-4/L2e-5; embeddings/head remain3e-4. Cross-injection parameters
+inherit their containing H/L stack rate. During BP warmup these rates change
+with the active backward counts. Both current cross and matched residual arms
+use this same policy; no live LR changes were authorized/applied by this review.
+
+Proposed comparison (not scheduled): inverse square root gives H1.73205e-4 and
+L7.74597e-5, i.e.1.73x/3.87x current rates; no scaling gives3e-4 to both,3x/15x.
+AdamATan2 normalizes constant gradient rescaling, so summing more shared-weight
+gradient contributions alone does not establish a need to divide LR by count.
+Repeated application of changed weights can still amplify function changes;
+neither square-root nor no scaling is established optimal for this model.
+Prefer matched checkpoint/optimizer/EMA/batch replays with fixed validation and
+per-module update/weight ratios, using square-root as the first higher-LR arm.
+Optimizer implementation also multiplies decoupled weight decay by the scaled
+LR, so a pure-update-size comparison must account for changed decay strength.
+Primary background: [Adam-atan2 paper](https://arxiv.org/abs/2407.05872).
+
+The proposal above is superseded by the user-authorized 2026-11-26
+[two-node sqrt ablations](h3l5-sqrt-lr-ablation.md): the mode is implemented,
+Mimir uses BP warmup, and DFM starts at full BP18. Existing default remains inverse.

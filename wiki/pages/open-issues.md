@@ -4,10 +4,14 @@ title: Open Issues
 description: Known blockers, technical risks, and future improvements.
 tags: [issues, risks, backlog]
 status: stable
-last_updated: 2026-09-17
+last_updated: 2026-11-29
 confidence: medium
 ---
 # Open Issues
+
+## Training Recovery Follow-ups — 2026-11-29
+
+The user-requested [reliability TODOs](../../TODO.md) track external node/progress/recovery-exhaustion alerts, persistent scheduler backups, a tested restart procedure, and faster equivalent sampler resume. These remain pending; see the [recovery incident](training-continuity.md#reset-and-stale-boundary-recovery--2026-11-29) for evidence and fixes already completed.
 
 ## Resumable Training Checkpoints
 

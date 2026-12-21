@@ -9,6 +9,8 @@ confidence: high
 ---
 # Full-scale English production
 
+**2026-11-30: Deferred to [DFM17](dfm17-plan.md) by explicit user decision.** The historical campaign is preserved; further generation/audit and admission are outside DFM16. This supersedes the active/resume descriptions below.
+
 **2026-10-30 GPU update:** the user requested GLM 5.3 Flash on all eight GPUs when free, alongside Odin. The [automatic GLM handoff](dfm16-glm-handoff.md) is armed; this supersedes the previously planned Flash/Qwen server allocation. New model-pair accuracy is not inherited from prior experiments.
 
 **Supersedes the startup-only scope in [English production](dfm16-english-production.md).**

@@ -1,5 +1,296 @@
 # Knowledge Bundle Update Log
 
+- 2026-12-21 — Continued [Set C round 248 review](pages/mimir-benchmax-c-round248.md) with parallel screening and publication staging.
+- 2026-12-21 — Continued [DFM16 source dialogue review](pages/dfm16-dialogue-review-01762.md) after receipt 01761.
+- 2026-12-20 — Added [ULT 150K continuations](pages/model-architecture/ult-150k-continuations.md) and their data and scheduler checks.
+- 2026-12-20 — Continued [DFM16 source dialogue review](pages/dfm16-dialogue-review-01533.md) after receipt 01532.
+- 2026-12-20 — Added [Benchmaxxing done right](pages/mimir-benchmax-c-hybrid.md) with the verified hybrid update rule and the clean Set C launch checklist.
+- 2026-12-19 — Continued [Set C round 120 review](pages/mimir-benchmax-c-round120.md) with the semantic refresh and next intake.
+- 2026-12-19 — Continued [Set C round 110 review](pages/mimir-benchmax-c-round110.md) with MMLU Pro screening.
+- 2026-12-19 — Continued [Set C round 95 review](pages/mimir-benchmax-c-round95.md) with quantitative verification.
+- 2026-12-19 — Continued [Set C round 90 review](pages/mimir-benchmax-c-round90.md) after source recovery.
+- 2026-12-19 — Continued [Set C placement review](pages/mimir-benchmax-c-placement.md) after round 80.
+- 2026-12-19 — Continued [DFM16 source dialogue review](pages/dfm16-dialogue-adaptations.md) after receipt 01365.
+- 2026-12-18 — Recorded [Set C multilingual review](pages/mimir-benchmax-c-multilingual.md) and round 74 coverage.
+- 2026-12-18 — Continued [Set C instruction coverage](pages/mimir-benchmax-c-instructions.md) after round 67.
+- 2026-12-18: Continued [DFM16 source dialogue review](pages/dfm16-dialogue-sources.md) after receipt 01152.
+- 2026-12-18: Continued [DFM16 dialogue review](pages/dfm16-dialogue-continuation.md) after receipt 00843 with Danish verb checks.
+- 2026-12-18: Continued Set C verification in [production task repairs](pages/mimir-benchmax-c-repairs.md).
+- 2026-12-18: Continued [DFM16 dialogue review](pages/dfm16-dialogue-review.md) with Danish title checks after receipt 00286.
+- 2026-12-17: Split [quota receipts and repair coverage](pages/dfm16-quota.md) from the story growth runbook.
+- 2026-12-17: Recorded the [accepted dialogue quota](pages/dfm16-ten.md#accepted-dialogue-quota-on-december-17), Danish sentence deletions and separate bilingual screening decks.
+- 2026-12-17: Recorded the [Danish editorial supplement](pages/dfm16-ten.md#danish-editorial-supplement-on-december-17) with 22 local dialogues and model disagreements.
+- 2026-12-17: Qualified the [DFM16 v2 local mix](pages/dfm16-final.md#december-17-local-research-edition-v2) with 301 additional reviewed dialogues and preserved v1 draws.
+- 2026-12-17: Recorded [follow-up story adjudication](pages/dfm16-ten.md#december-17-follow-up-adjudication) and the complete Japanese pilot reread.
+- 2026-12-17: Added [BenchMax C](pages/mimir-benchmax-c.md) scope, candidate provenance, held-out policy and release checks.
+- 2026-12-17: Recorded the [blind review of 1,000 quarantined stories](pages/dfm16-ten.md#blind-review-of-1000-quarantined-dialogues-on-december-17), held-out audit results and repair queue.
+- 2026-12-17: Recorded the [DFM16 local research edition](pages/dfm16-final.md), source substitutions, three-epoch qualification and checksum replay.
+- 2026-12-17: Recorded [Faroese row review and repairs](pages/dfm16-ten.md#faroese-row-review-on-december-17) across the complete replacement preview.
+- 2026-12-17: Recorded [Faroese replacements and Danish/Japanese calibration](pages/dfm16-ten.md#faroese-recovery-and-story-calibration-on-december-17).
+- 2026-12-17: Added [DFM16 story growth and cross-language checks](pages/dfm16-ten.md) and the separate Japanese and Hindi probe.
+- 2026-12-17: Recorded [DFM16 bilingual scaling and inherited coverage](pages/dfm16-scale.md), including exact blank targets, OPUS damage, numerical defects and severe repetition.
+- 2026-12-17: Added [growth batch 01](pages/dfm16-v13-expansion.md#growth-batch-01-on-december-17) with matched story controls and verified direct math repairs.
+- 2026-12-17: Recorded [DFM16 v13 writing and inherited-data trials](pages/dfm16-v13-expansion.md) and their verification commands.
+- 2026-12-17: Added the [bilingual editorial campaign and DFM16 audit priorities](pages/dfm16-v13.md#december-17-editorial-campaign), including one verified retained Finnish arithmetic defect.
+- 2026-12-16: Recorded the [v13 paired story experiment](pages/dfm16-v13.md) and its offline replay.
+- 2026-12-16: Recorded the [DFM16 v12 CPU qualification](pages/dfm16-v12-editorial.md#local-cpu-qualification-on-december-16), independent draw comparison and checksums.
+- 2026-12-16: Completed [750 blind tool inspections](pages/dfm16-v12-editorial.md#december-16-complete-blind-inspection-and-recovery-decision) and limited v12 recovery trials to 171 individually cleared targets.
+- 2026-12-16: Added [DFM16 v12 editorial checks](pages/dfm16-v12-editorial.md) for subsequent inspection snapshots.
+- 2026-12-16: Opened the [BenchMax campaign log](pages/mimir-benchmax.md) for GPU qualification, sampling decisions and Run A results.
+
+- 2026-12-16: Recorded [BenchMax Run A](pages/mimir-verl-preparation.md) split coverage, reward verification and held scheduler plans.
+
+- 2026-12-16: Recorded [v12 integration trials](pages/dfm16-v12-integration.md) and prompt leakage holds.
+- 2026-12-15: Recorded [DFM16 v12](pages/dfm16-v12.md) audit inputs and initial bilingual story findings.
+- 2026-12-15: Started [original-order quality review](pages/dfm16-v11.md#original-order-supervision-review-on-december-15) and recorded numeric screening limits.
+- 2026-12-15: Recorded [binding campaign completion](pages/dfm16-v11.md#december-15-binding-campaign-completion) and 35,934 provisional candidates.
+- 2026-12-15: Recorded the [portable DFM15-decontaminated recipe](pages/dfm15-plan/dfm15-decontaminated.md#portable-reconstruction-2026-12-15) and its full training mixture.
+- 2026-12-15: Checked [two additional Icelandic swap proposals](pages/dfm16-v11.md#manual-reassignment-review-on-december-15) against calls and tool descriptions.
+- 2026-12-15: Recorded [two false positive reassignments](pages/dfm16-v11.md#manual-reassignment-review-on-december-15) and held swaps for manual verification.
+- 2026-12-15: Documented [synthetic binding review](pages/dfm16-v11.md#conditional-result-binding-on-december-15), permutation coverage and arithmetic control failures.
+- 2026-12-15: Recorded [DFM16 turn matching and repair pilot](pages/dfm16-v11.md#december-15-follow-up-audit) against the frozen v11 sample.
+- 2026-12-14: Split four oversized concepts into indexed sections while preserving the original page paths and headings. Normalized the European knowledge evaluation runbook to draft status.
+- 2026-12-14: Verified [three v11 epochs](pages/dfm16-v11.md#cpu-qualification-on-december-14), including paired reviews, history exclusions, decontamination, packing and loader checks.
+- 2026-12-14: Recorded [DFM16 v11](pages/dfm16-v11.md) multi-round review, resolution of 23 source matches and the reasoning delimiter scan.
+- 2026-12-14: Documented [DFM16 v10](pages/dfm16-v10.md) converter reconciliation, the v9 hold inventory and Icelandic result checks.
+- 2026-12-14: Completed [DFM16 v9](pages/dfm16-v9.md) with 354 restored targets per epoch and verified all three samples on CPU.
+- 2026-12-14: [Moved Prelude v3 evaluation into the arm 5 CUDA suspension window](pages/qwen35-dfm16-arms.md) at step 5,050.
+- 2026-12-14: [Qualified and queued the Prelude v3 merge](pages/qwen35-dfm16-arms.md) between Qwen pilots 5 and 6.
+- 2026-12-14: [Published Prelude 250K](pages/prelude-dfm15-sft.md) with 439 evaluation scores and verified anonymous access.
+- 2026-12-14: Recorded [DFM16 v9 parallel result review](pages/dfm16-v9.md), blinded controls and resumable arbiter decisions.
+- 2026-12-14: Verified [private Prelude 250K upload](pages/prelude-dfm15-sft.md) and [Qwen recovery and branch probes](pages/qwen35-dfm16-arms.md).
+- 2026-12-14: Recorded [arbiter pairing controls](pages/dfm16-v8.md#arbiter-feasibility-probe-december-14) for ambiguous parallel tool results.
+- 2026-12-14: Superseded the earlier launch order. [Select after five pilots and run the 50K pair after all ten](pages/qwen35-dfm16-arms.md).
+- 2026-12-14: Armed the [50K pretrained comparison](pages/qwen35-dfm16-arms.md) after the fifth pilot and before the random arms.
+- 2026-12-14: [Random arms 6–10](pages/qwen35-dfm16-arms.md) hold 2e-4 after warmup. Pretrained configuration hashes remained unchanged.
+- 2026-12-14: [Random Qwen arms](pages/qwen35-dfm16-arms.md) now peak at 2e-4. Verified the production LR function and pending scheduler config paths.
+- 2026-12-14: Documented [DFM16 v8 recovery](pages/dfm16-v8.md) from v7 conversation holds and explained retained bundle exclusions.
+- 2026-12-14: Recorded the [first completed Qwen arm and production checks](pages/qwen35-dfm16-arms.md).
+- 2026-12-13: Documented [nested tool arguments](pages/dfm16-gemma4-tool-calling.md) and switched Qwen epoch replay and resampling to repair revision 8.
+- 2026-12-13: Recorded [DFM16 v7 Gemma tool supervision](pages/dfm16-v7.md) with source replay, Icelandic repairs and sampling checks.
+- 2026-12-13: Added [Qwen epoch replay](pages/qwen35-dfm16-arms.md) to the pre-handoff checks.
+- 2026-12-13: Linked [Gemma tool-call exposure](pages/dfm16-gemma4-tool-calling.md) to the sampled v6 epochs and narrowed the readiness recommendation.
+- 2026-12-13: Added [Gemma 4 tool-call integrity](pages/dfm16-gemma4-tool-calling.md) and separated [Qwen arms and Prelude controls](pages/qwen35-dfm16-arms.md) from the Prelude runbook.
+- 2026-12-13: Documented [DFM16 v6 recovery](pages/dfm16-v6.md) and the DFM15-decontaminated minimum exclusion policy.
+- 2026-12-13: Recorded [DFM16 v5 qualification](pages/dfm16-qualification.md) with residual holds, export verification and the CPU packing census.
+- 2026-12-13: Documented [DFM16 review v5](pages/dfm16-v5.md), language calibration, split token storage and outstanding linguistic risks.
+- 2026-12-13: Added [DFM16 linguistic validation](pages/dfm16-linguistic-validation.md) with evidence on retained examples and proposed repairs.
+- 2026-12-13: Recorded the [DFM16 paired review mixture](pages/dfm16-pairs.md) and its verification against v3.
+- 2026-12-12: Added the [DFM16 quality revision](pages/dfm16-quality-revision.md), comparing the full DFM15 parent with the five DFM16 addition stages.
+- 2026-12-11: Integrated the [European multilingual knowledge evaluations](pages/european-knowledge-evaluations.md) and verified the pinned test populations.
+- 2026-12-09: Added the [pinned Danish DaLA and GEC refresh](pages/dfm13-dala-eval-coverage.md#december-9-danish-benchmark-refresh) as a separate evaluation suite with GEC cohort metrics and a DFM16 overlap screen.
+- 2026-12-09: Recovered Mimir CPU checkpoint evaluations and documented [public archive coverage](pages/mimir-checkpoint-evaluation-archive.md).
+- 2026-12-06: Published and verified [DFM15-decontaminated](pages/dfm15-plan/dfm15-decontaminated.md) with all DFM15 agreement sources physically excluded and zero sampled in all three epochs.
+- 2026-12-06: Completed the [DFM15 evaluation overlap report](pages/dfm15-plan/contaminated-evaluation-datasets-2026-12-06.md) covering 31 evaluation editions with verified selected answers. The report supersedes the preliminary six-edition list.
+- 2026-12-06: Recorded [six evaluation editions with verified DFM15 training overlap](pages/dfm15-plan/contaminated-evaluation-datasets-2026-12-06.md).
+- 2026-12-06: Recorded the [DFM15 benchmark overlap audit](pages/dfm15-plan/benchmark-overlap.md) and its two distinct Danish MultiWikiQA editions.
+
+- 2026-12-06: Clarified physical coverage, source-license filters and candidate release decisions in the [OpenDFM16 audit summary](pages/opendfm16-release-plan.md#rights-audit-status-december-6).
+
+- 2026-12-05: Split the [OpenDFM16 rights audit](pages/opendfm16-release-plan.md) into source-focused records and preserved the release-plan path and headings.
+
+- 2026-12-05: Recorded the stopped joint GRPO run and the [step-600 broad retention comparison](pages/mimir-verl-preparation.md).
+
+- 2026-12-05: Recorded the full DFM16 backing fingerprint, physical payload comparison and action-specific review ledger in the [OpenDFM16 release plan](pages/opendfm16-release-plan.md).
+
+- 2026-12-05: Collected the Dyna source decisions, audit lineage and HF package verification in [DFM16 release preparation](pages/dfm16-release-preparation.md).
+
+- 2026-12-05: Added the [Faroese dataset inventory](pages/faroese-datasets.md) with local pool counts, training subsets and evaluation splits.
+
+- 2026-12-04: Implemented conservative Faroese surface rules and native DaLA-derived adjective/agreement/case rules; recorded diagnostic recall, zero flags on 32 DaLA originals, limits on the duck translations and the semantic/reverse-translation reward boundary in the [Mimir plan](pages/mimir-v1.8-post-training-plan.md).
+
+- 2026-12-04: Installed local Divvun/Faroese and completed 54 checker invocations; documented spelling coverage, name false positives, grammar/semantic blind spots and proposed combined backtranslation/LLM reward in the [Mimir post-training plan](pages/mimir-v1.8-post-training-plan.md). Verified the existing pinned local veRL checkout; no RL launch.
+
+- 2026-12-04: Rearmed the DFM16 GPU campaign chain on idle hardware, launched bounded 500K MultiSynt preparation, and armed a separate Qwen independent-audit wave. Recorded all remaining stages and explicit lineage/reference/schema blockers in [the execution journal](pages/dfm16-open-work-20261130.md).
+
+- 2026-12-03: Prepared [Prelude 16↔8 migration](pages/model-architecture/prelude-single-node-migration.md), preserving virtual packs and AdamW state; CPU round-trip/full-checkpoint integrity passed,54 tests passed, and continuation through epoch end queued behind Mini epoch3 GPU evals with a mandatory GPU gate.
+
+- 2026-12-03: Audited [remaining training ablations across nodes](pages/model-architecture/training-ablation-inventory-20261203.md); distinguished queued controls, failed Embla entry, deferred Prelude looping and completed pilots. No queue changes.
+
+- 2026-12-03: Recovered Mini-Helpful on replacement Mimir port2322 from1,441,000 after shared-writer and W&B crash checks; verified optimizer progress and live logging. See [training recovery](pages/training-continuity-recovery-nov2026.md).
+
+- 2026-12-02: Added bounded Prelude multi-node evaluation liveness, terminal timeout failures and idle-worker reconciliation; see [multi-node evaluation runbook](pages/model-architecture/sqlite-multinode-evaluations.md).
+
+- 2026-12-01: Sampled and provisionally reviewed [ten Mimir v1.8 Faroese translations](../docs/reports/mimir_v18_fo_duck_10_rollouts_20261201.md) of the same duck story. All ten finished normally but had language/meaning defects; selected overt Scandinavian markers in 5/10, Hver/Hvert morgun in 7/10. No general-language certification or causal attribution to Danish training data. Full unedited outputs and seeds retained.
+
+- 2026-12-01: Saved a [Faroese duck-story translation comparison](../docs/reports/mimir_v18_fo_duck_translation_20261201.md): assistant translation and verbatim Mimir v1.8 CPU inference, greedy with thinking disabled; prompt/token IDs and run script retained under `logs/analysis/mimir-v18-fo-duck-20261201/`. This is a qualitative example, not language certification.
+
+- 2026-12-01: Redistributed the remaining Prelude baseline HellaSwag/MMLU-Pro/PIQA work into16/16/4 disjoint scheduler units, preserving validated answers and exact benchmark coverage. Rewired GPU training gates and separate CPU exports; superseded rows remain as history. See [runbook](pages/prelude-mimir2-sft-50k.md). Micro completed all550K inference and resumed on DFM; Mini-Helpful continues independently on Mimir.
+
+- 2026-12-01: Repaired Prelude baseline shard coverage: upstream HellaSwag/BoolQ/ARC-Easy ignored shard arguments, while MMLU-Pro shuffled before splitting. Preserved10270 unique validated answers, published disjoint retry selections and fixed future50K task wrappers. All ten live selections pass coverage checks;18 focused tests pass. See [runbook](pages/prelude-mimir2-sft-50k.md). Correction to the earlier timeout-recovery entry:36104 was archived records, including31178 reusable successes and4926 interrupted/error records, not36104 completed samples.
+
+- 2026-12-01: Diagnosed hidden600s inference-client timeout retries despite healthy scheduler job counts; archived36104 completed samples from46 interrupted Inspect logs and added transport-safe partial retry. Restarted Prelude baseline with32 scheduler clients and3600s timeout, preserving667 completed jobs. See [runbook](pages/prelude-mimir2-sft-50k.md).
+
+- 2026-12-01: Full Prelude16-GPU CUDA offload/restore preserved model/AdamW state exactly; complete dataset checksums passed. Repaired multi-node eval connection-reset cascades and fresh-worker admission, reconciled lost results, and requeued failed baseline rows. See [Mimir2 runbook](pages/prelude-mimir2-sft-50k.md).
+
+- 2026-11-30: Published the replacement Prelude16-GPU16K0–50K plan on Mimir2 with explicit CUDA trial authorization, baseline/final evaluations only, and XXL-wide1170000 continuation afterward. Retired the pending DFM duplicate; exact epoch clock534406 updates. See [runbook](pages/prelude-mimir2-sft-50k.md).
+
+- 2026-11-30: Prelude HSDP4K sample-cap/16K microbatch test passed30 updates, including real target-only packs:1.212s/update versus1.226s at16K cap; memory unchanged at119.0GiB allocated/139.9GiB reserved. XXL-wide pause preserved. See [qualification](pages/prelude-mimir2-16k-qualification.md).
+
+- 2026-11-30: Prelude2×8 hybrid sharding passed30 updates at16K/GPU without forward resharding or transformer checkpointing:1.226s real-pack updates (20.1% faster than full-world FSDP),119.0GiB allocated/139.9GiB reserved. Both nodes drained and XXL-wide pause preserved. See [qualification](pages/prelude-mimir2-16k-qualification.md).
+
+- 2026-11-30: Prelude16-GPU16K passed30 disposable updates with no transformer checkpointing or forward resharding:112.7GiB allocated,131.6GiB reserved,1.472s real-pack updates. Verified transfers and preserved XXL-wide’s1170000 pause. See [qualification](pages/prelude-mimir2-16k-qualification.md).
+
+- 2026-11-30: Verified CUDA13.2 nvcc visibility and B200 compilation for Prelude serving, reused the completed201-update native pilot, and published the replacement crossover after Micro550K with Micro600K continuation. See [the Prelude handoff](pages/prelude-mimir-sft-50k-schedule.md).
+
+- 2026-11-30: Published and verified Prelude–Mimir SFT0→50K after Micro500K, with native qualification, five checkpoint evaluation blocks, explicit50K stop, persistent backups and Micro continuation. See [the handoff runbook](pages/prelude-mimir-sft-50k-schedule.md).
+
+- 2026-11-30: Measured Prelude32K with full FSDP forward resharding:6 checkpointed blocks passed,3 failed on the single32K sequence,0 failed on the first real pack. Micro resumed from memory; see [Prelude preparation](pages/prelude-dfm15-sft.md).
+
+- 2026-11-30: Qualified Prelude32K fit with18/36 blocks checkpointed on eight B200 GPUs, fixed explicit checkpointing and exact AdamW mean-gradient scaling, and recorded the bounded pilot window plus completed408.4M-row shard conversion in [Prelude SFT preparation](pages/prelude-dfm15-sft.md).
+
+- 2026-11-30: Replaced generic Dyna caps with a conditional 157K source-specific proposal; corrected Atlas Aya preparation to queued Icelandic/Norwegian partitions; revised remaining DFM16 inference forecast to roughly 185–620 B200 GPU-hours (400 reserved). See [execution journal](pages/dfm16-open-work-20261130.md).
+
+- 2026-11-30: Deferred SimpleStories to DFM17; paused unbounded Dyna raw conversion; documented historical transformation ceilings, proposed 500K raw-refresh cap, and the 20–60 GPU-hour MultiSynt estimate.
+
+- 2026-11-30: Queued overlap/provenance checks, completed offline GLM recovery replay, and superseded full MultiSynt processing with a 500K-candidate selection policy after the user requested serious subsampling.
+
+- 2026-11-30: Recorded full-scale DFM16 open-work execution, exact-overlap materialization, Cipher/ARC recovery, GPU-safe handoffs and SimpleStories frozen-code mismatch in [the execution journal](pages/dfm16-open-work-20261130.md).
+
+- 2026-11-30: Armed the complete FO/IS/MT source-audit→translation campaign (201,854 unique spans) behind Dolci and matching endpoints. Recorded eleven additional languages under DFM17 pending high-quality native text sources; no automatic admission or GPU takeover. Four focused tests pass.
+
+- 2026-11-30: Armed full Dolci generation behind matching endpoints/existing campaigns; repaired runtime manifest status compatibility without changing frozen inputs. Documented native-source parallel workflow, remaining independent-audit/alignment work and evidence-based language discovery priorities.
+
+- 2026-11-30: Prepared 201,855 FO/IS/MT native-source translation candidates and 6,937 TrustLLM prompts with source/prompt audit manifests; groomed Dolci into 159,268 distinct verified-answer generation prompts. Prepared one ATOMIC residual (72 full-Mimir tokens), excluding the corrected second accept as inherited overlap. Preserved Dyna/MultiSynt and other remaining work explicitly.
+
+- 2026-11-30: Finished SynLogic grooming: 45,602 runnable prompts, 1,534 Cipher verifier holds and 581 ARC provenance holds; 33 positive family smoke checks passed. Preserved original inputs and failed probes, and recorded generation/audit queues and remaining grooming in the DFM16 inventory.
+
+- 2026-11-30: Repaired structured-output reference preflight, with 45 tests passing. Validated 9,292 prepared schemas (12 repairs, 8 holds), reconciled complete/partial historical journals read-only, and staged 76 clearly unattempted rows without resetting unknown or exhausted budgets.
+
+- 2026-11-30: Prepared three audited NVIDIA agentic sources: 169,895 targets / 511,039,784 tokens. Recorded SWE Pivot, calendar, workplace-generation and structured-schema recovery as explicit follow-ups; preserved all prior preparation overlap tasks and historical failures.
+
+- 2026-11-30: Prepared OpenThoughts3 accepted outputs: 24,487 targets / 65,359,848 tokens, full native reasoning and context verified. Preserved low-coverage conversion holds and added inherited OT2/code overlap to the existing follow-up ledger; no sampling.
+
+- 2026-11-30: Verified and prepared SWE-smith: 18,737 selected assistant targets from 8,750 trajectory IDs, 39,501,845 tokens; native contracts and complete context checked. Added overlap/evaluation follow-up alongside UltraData and ToolMind; no sampling.
+
+- 2026-11-30: Started ToolMind accepted-only preparation with exhaustive native tool-contract checks and deferred tokenization behind UltraData. Added an explicit follow-up ledger for both sources so UltraData final verification remains outstanding until checked.
+
+- 2026-11-30: Started receipt-verified UltraData accepted-only preparation with 128 workers; queued native-source parallel-data generation for Faroese, Icelandic, Maltese and other smaller languages, translating toward established target languages.
+
+- 2026-11-30: Triaged TrustLLM Atlas into 24 source-family audit/reconciliation tasks and one contribution-release discovery task. Verified prompt-only reformulation schema, recorded unavailable Dolci revision, and retained unvalidated-label limitations; no direct admissions.
+
+- 2026-11-30: Routed all four MultiSynt/MT repositories to the DFM16 audit queue: complete reasoning SFT first, then prompt-only and translated-document conversion routes. Preserved pinned source evidence; no direct admission.
+
+- 2026-11-30: [Prepared the Dyna refresh](pages/dfm16-current-inventory.md#dyna-cpu-preparation-and-audit-handoff-2026-11-30): 817,960 conversations staged for semantic audit after 39,865 inherited source-pool checks; all 17,532 previously accepted targets survive exact overlap. Full tokenizer retained, no epoch changes; raw conversions remain outstanding.
+
+- 2026-11-30: Completed the [all-owner/all-language Dyna refresh scan](pages/dfm16-current-inventory.md#all-owner-dyna-refresh-scan-2026-11-30): 43 repositories, 945 source cards, 1,001 component inspections and 9,692 preview rows. Distinguished repackaged inherited data, new SFT candidates, benchmark leakage, convertible prose and Polish withdrawals. Added MultiSynt/MT as consideration-only; no training admissions.
+
+- 2026-11-30: User confirmed full DFM15 baseline for DFM16 (no helpful exclusions). [Dyna review](pages/dfm16-current-inventory.md#baseline-decision-and-dyna-review-2026-11-30) reconciled all 95 audit chunks: 17,532 accepted examples / 24,479,634 tokens prepared but not sampled; inherited overlap and Danish Laya remain open.
+
+- 2026-11-30: Reconciled the [DFM16 inventory](pages/dfm16-current-inventory.md#receipt-verified-inventory-2026-11-30) against sampled receipts: 15 additions, 3.567B added tokens per epoch; the historical build still inherits full DFM15 rather than DFM15-helpful. Distinguished later preparation/audit work and unadmitted SimpleStories from sampled additions.
+
+- 2026-11-29: Split recent training recovery incidents into a dedicated journal; document Micro400K MBPP+ bounded-verification repair and replay preparation.
+
+- 2026-11-27: Prepared [Mimir veRL instruction-following RL](pages/mimir-verl-preparation.md): pinned V1 source and evaluated baseline, lossless split actor weights,13 CPU tests, strict content-gated rewards and candidate GRPO schema. Custom vLLM is the rollout target; dependency, PrefixLM transport, distributed update/restart and reviewed-data/SFT gates remain open. Live training unchanged.
+
+- 2026-11-27: Added the [Mimir v1.8 post-training plan](pages/mimir-v1.8-post-training-plan.md), grounded in the completed KineticEval campaign: measurement repairs, held-out data policy, prioritized EN/DA pilots, verifier-qualified preference/RL stages, confirmation gates, and later multilingual extension. No training launched. `python scripts/validate_okf.py wiki` reports no diagnostics for the new page; the full bundle retains two unrelated oversized concepts and 14 unresolved-link warnings.
+
+- 2026-11-27: Built and exhaustively verified [DFM15-helpful](pages/dfm15-helpful.md#known-evidence-build-2026-11-27): 77 whole-source exclusions plus known mixed-source conversations; 900,905 sampled targets removed per epoch, approximately 134.297B tokens retained per epoch. Original 262,144-token Mimir v1.8 tokenizer and immutable DFM15 backing preserved; five targeted tests pass.
+
+- 2026-11-27: Completed the [full multilingual DFM15-helpful source audit](pages/dfm15-helpful.md#completed-findings-and-verification): all 1,460 admitted inventory families across three epochs, 4,544 sampled examples and 158 full-context manual assessments. Found hidden Model Charter sources, 39 moderation components and 110,308 exact safety-content matches in Dolci no-tools. Preserved judge misses, false positives and all failures; verified the 100/minute Odin cap. No sources or training rows removed.
+
+- 2026-11-27: Screened 370 actual DFM15 targets from 99 source families across 50 nominal language scopes for [DFM15-helpful](pages/dfm15-helpful.md#multilingual-source-sampling-2026-11-27). Confirmed additional Nemotron safety classification, German TrustLLM refusal and Chinese brand refusal; documented excerpt-screen limitations, disclaimers and inaccurate package language labels.
+
+- 2026-11-27: Prepared [DFM15-helpful](pages/dfm15-helpful.md) provenance exclusions: dedicated Danish refusals and safety/noncompliance components embedded in Tulu 3 and Dolci. Full multilingual base; raw conversation lineage mapping and mixed-source review remain pending.
+
+- 2026-11-27: Prepared and queued [H3L5 concatenated-state attention](pages/model-architecture/h3l5-concat-attention.md), matched to sqrt/BP-warmup; old DFM full-BP continuation paused after100K, Cross-Sandwich follows the new arm. CPU checks passed; actual GPU qualification is mandatory at first launch.
+
+- 2026-11-27: User-directed [early H3/L5 evaluation handoffs](pages/model-architecture/h3l5-sqrt-lr-ablation.md#user-directed-early-handoff-at-the-next-1k-boundary-2026-11-27): DFM88K/Mimir102K successfully offloaded, replay inference progressing, original continuation boundaries preserved.
+
+- 2026-11-27: Extended [H3/L5 evaluation allowances](pages/model-architecture/h3l5-sqrt-lr-ablation.md#evaluation-deadline-extension-and-missing-job-replay-2026-11-27) to three hours per checkpoint and prepared prioritized missing-job replays with explicit window identities and independent CPU publication.
+
+- 2026-11-24: Verified [DFM15-daen source-pool completion](pages/dfm15-daen.md#sharded-completion-correction-2026-11-24): all 15,513 source receipts and final ready manifest exist, with 393,154,086 retained examples and 157,445,367,224 tokens. Epoch sampling remains separate.
+
+- 2026-11-24: Fixed the [DFM15-daen](pages/dfm15-daen.md#sharded-completion-correction-2026-11-24) whole-source tokenization tail with 8,192-row shards across 128 workers, checkpoint-prefix recovery and ordered ordinary per-source merges. No epoch cache; 27 targeted tests pass.
+
+- 2026-11-24: Corrected [DFM15-daen](pages/dfm15-daen.md#current-work-reusable-source-pool-not-sampled-epochs) to a reusable per-source pool. Stopped redundant epoch tokenization, preserved completed work for exact-boundary cache reuse, restored full enabled reservoirs and separate sampling caps/repeats, and launched the authorized 128-worker pipeline with a 2-TB memory guard and measured slow-cache bypass.
+
+- 2026-11-24: Started the authorized [DFM15-daen derivative](pages/dfm15-daen.md), verified final inherited source boundaries and retained reasoning/math-formatting repairs. Records source/row language decisions, template-preserving tokenizer reduction and resumable 64-worker CPU execution.
+
+- 2026-11-24: Reconciled [DFM11–DFM15 Danish/English changes](pages/dfm11-to-dfm15-en-da-delta.md) from composition, registries and repair receipts. Separates new sources from inherited DFM11 tool repairs, DFM15 native-reasoning replacements/quarantines, multilingual packages needing row filtering and profile-specific identity weights.
+
+- 2026-11-24: Built separate [EN/DA-only Mimir Mini](pages/model-architecture/vocab-pruning-en-da-zh.md#danishenglish-only-65536-token-variant-2026-11-24) at 65,536 tokens. Heldout token overhead is EN +3.31%, DA +0.26%, versus trilingual +9.11%/+0.64%; Chinese diagnostic grows to 2.76× full-vocabulary tokens. Frozen samples/provenance and Rust round-trip smoke preserved; existing tokenizers unchanged.
+
+- 2026-11-23: Published [v1.8 and Mini GGUF releases](pages/model-architecture/mimir-v1.5-ggufs.md#v18-and-v18-mini-gguf-releases-2026-11-23): BF16/Q8_0/Q4_K_M, exact source-tensor checks, six tokenizer/CPU generation qualifications and anonymous public hash verification.
+
+- 2026-11-23: Added [artifact directory contract enforcement](pages/training-continuity.md#artifact-directory-contract-enforcement-2026-11-23) on DFM/Mimir, tested transactional rejection, fixed trailing checkpoint-tag cloning, and recorded remaining legacy audit findings.
+
+- 2026-11-22: Qualified and queued [cross-state HF/vLLM](pages/model-architecture/cross-state-injection.md) after the current complete B run; recorded both-node GPU parity and corrected [MFU opportunity](pages/model-architecture/xxl-wide-fast.md) estimates from actual collective counts.
+
+- 2026-11-21: Recorded [weekend readiness](pages/weekend-readiness-20261121.md): fixed persistent-buffer checkpoint verification on Mimir, passed34 recovery tests on both nodes, verified live watchdog ownership and queue preflights; fast implementation paused at user request.
+
+- 2026-11-21: Created [XXL-wide fast implementation](pages/model-architecture/xxl-wide-fast.md), isolated branch and exact CPU recurrence/checkpoint parity tests; GPU/graph qualification remains in progress.
+
+- 2026-11-21: Added [Nsight overlap measurements](pages/model-architecture/mxfp8-optimization.md#nsight-follow-up-completed-2026-11-21) for optimized XXL-wide MXFP8: most collective time overlaps compute; documented capture-startup/overhead limits, current-trainer preflight guard, and verified T24 restoration after65000.
+
+- 2026-11-21: Completed the [MXFP8 optimization campaign](pages/model-architecture/mxfp8-optimization.md#final-findings-and-restoration--2026-11-21): XXS20/B100/wide20 qualified comparisons, documented wide OOM/stall outcomes, rejected slow GAS2 recomputation, verified original production advancement after372000 suspension, and published timing/memory/numerical/dispatch artifacts. Projection caching is the strongest candidate; no production promotion or long-run quality claim.
+
+- 2026-11-20: Completed the [matched Mini precision experiment](pages/model-architecture/mini-precision-experiment.md#completed-matched-comparison-2026-11-20): four validated100-update arms, MXFP4 unsupported, full diagnostic artifacts, and original production trainer restored at336005 after85minutes while preserving the original24-hour deadline. Recorded modest FP8/MXFP8 speedups with higher allocated memory, NVFP4 degradation, repeatability limits, and both recovered failed attempts.
+
+- 2026-11-20: Mini precision qualification now includes eight-rank compiled restart, native projection dimensions, paired numerical and operator/memory replay, and CPU recovery fault tests. Documented bounded campaign handoff and remaining real-run qualification in [the experiment record](pages/model-architecture/mini-precision-experiment.md).
+
+- 2026-11-20: Extended [Mini precision qualification](pages/model-architecture/mini-precision-experiment.md#compiled-telemetry-and-isolated-evaluation-2026-11-20): compiled BF16 telemetry now passes exact checkpoint/RNG restart after moving CUDA events outside compiled code; added read-only fixed-pack validation and overlap-aware trace summaries. Main Mini campaign remains unlaunched.
+
+- 2026-11-20: Advanced [Mini precision preparation](pages/model-architecture/mini-precision-experiment.md): full native tensor/EMA equality audit passed, frozen 64-sequence experiment-held-out evaluation passed independent hash/overlap verification, and one-/two-rank FSDP XXS restart checks passed all four supported formats. Added isolated trainer precision/RNG sidecars and tested durable campaign deadline primitives; production campaign remains unlaunched.
+
+- 2026-11-20: Completed [isolated XXS precision qualification](pages/model-architecture/mini-precision-experiment.md#completed-xxs-qualification-2026-11-20): BF16/FP8/MXFP8/NVFP4 passed exact disk restart and shared recurrence checks; native MXFP4 unsupported. Pinned compatible TE2.18, recorded same-state numerical comparisons, and verified production trainer identities remained intact. Mini campaign remains unlaunched.
+
+- 2026-11-20: Sampled a [fourth Mini experiment epoch](pages/model-architecture/mini-precision-experiment.md#fourth-epoch-preparation-2026-11-20) at the user's request: PCG64 seed15003, 408,412,532 finalized occurrences sampled without replacement, complete row/multiplicity preservation and an isolated dataset view. Three CPU tests passed; original data and production untouched.
+
+- 2026-11-20: Recorded the [Mini precision experiment provenance gate](pages/model-architecture/mini-precision-experiment.md): identified native epoch-3 step1538766, hashed eight native shards, matched export/tokenizer receipts, and found no pinned fourth-epoch indices or original wraparound policy. All arms deferred; production untouched.
+
+- 2026-11-20: Added [NVFP4 feasibility](pages/model-architecture/fp8-training-feasibility.md): Blackwell training support, scaled activation-storage accounting, additional quantization overhead and unvalidated recurrent-model convergence; no production precision change.
+
+- 2026-11-20: Clarified [FP8 timing and activation memory](pages/model-architecture/fp8-training-feasibility.md): historical XXL GEMMs occupy36.9–42.6% of summed kernel time, not a measured current wall-time fraction; FP8 saved activations can help but duplicate layouts/high-precision copies limit savings. Recorded the existing multistep profiler-handle lifecycle issue without modifying live training.
+
+- 2026-11-20: Assessed [FP8 training feasibility](pages/model-architecture/fp8-training-feasibility.md): B200 supports native FP8/MXFP8, but custom functional Linear layers require integration. Preserve FP32 optimizer/master/EMA state and initially BF16 recurrence/attention; no production switch or GPU benchmark performed.
+
+- 2026-11-20: Reproduced [BFCL handoff overgeneration](pages/current-state/2026-11-20-bfcl-handoff.md) in isolated CPU checkpoint replays: missing tool-response stop allows spurious later calls. Exact parser/scorer confirms corrected boundary can restore correct answers. Proposed proxy patch tested but not deployed; historical scores preserved.
+
+- 2026-11-20: Decomposed [Sandwich/B suite reversal](pages/current-state/2026-11-14-dfm11-objective-ablation.md): BFCL70.88 versus1.40 more than accounts for the EuroEval deficit; Sandwich leads the remaining17-task diagnostic mean. Recorded persistent checkpoint pattern, instruction-following losses and unresolved parser-versus-capability diagnosis.
+
+- 2026-11-20: Refreshed [objective-ablation findings](pages/current-state/2026-11-14-dfm11-objective-ablation.md): causal/target-only Transformer reaches36.36 at300K; Ouro reaches35.99 at250K with complete v3 headline counts, while expanded multilingual repair remains pending. Recorded matched-checkpoint contrasts and task-profile tradeoffs.
+
+- 2026-11-20: Enabled [per-checkpoint evaluation windows](pages/checkpoint-evaluation-windows.md) on both nodes: 60 minutes per checkpoint, two-checkpoint/120-minute ceiling, unchanged stall budgets; 135 tests passed on each node. Queued15 explicit Ouro250K repairs at300K, preserving7,170 cached answers and the original advancing trainer. Added and restart-tested the Rich monitor in `hrm-142:9`.
+
+- 2026-11-20: Verified [Ouro's automatic 250K deadline recovery](pages/current-state/2026-11-20-weekend-deadline-verification.md): original trainer resumed with useful progress after48m54s. Sixteen late-starting multilingual IFEval tasks remained at cleanup; one finished and15 were deferred. Mimir's300K evaluations also showed useful progress.
+
+- 2026-11-20: Enabled [automatic weekend recovery on both nodes](pages/weekend-watchdog.md#automatic-deployment-2026-11-20) after v2 controller adoption, isolated service/deadline campaigns,105 remote recovery tests and fresh clean queue/authentication preflights. Original trainers retained; immutable60-minute evaluation clocks and per-root verified recovery policies active. Historical CUDA incident remains documented.
+
+- 2026-11-20: Added [deadline-bound restoration and exact verified fallback](pages/weekend-watchdog.md#deadline-restoration-and-isolated-campaign-2026-11-20). The real-process CPU campaign passed cancellation-crash recovery, immutable deadline, controller handshake, useful training progress, publication independence and later-block continuation; CUDA backend was explicitly simulated. Cleanup reserve is now15minutes within the unchanged60-minute maximum.
+
+- 2026-11-19: Added [checkpoint/inference progress and durable publication backoff](pages/weekend-watchdog.md#checkpoint-inference-and-publication-progress-2026-11-19), plus detection of runnable idle schedulers. Local combined suite passed152 tests; changes are staged without enabling automatic production recovery.
+
+- 2026-11-19: Implemented and CPU-fault-tested [supervisor replacement by a surviving resource launcher](pages/weekend-watchdog.md#surviving-launcher-supervisor-recovery-2026-11-19): original trainer/Redis and locks preserved, durable authority/budgets enforced, post-adoption progress required. Automatic production recovery remains disabled pending remaining acceptance gates.
+
+- 2026-11-19: Added an opt-in [failed-boundary retention guard](pages/weekend-watchdog.md#automatic-action-implementation-under-test), verified with the real SQLite runner and a disposable failed controller; the next training row remains pending until checkpoint completion. Remote runner/boundary suite passed46 tests. Corrected optional category-file identity verification; automatic recovery remains disabled.
+
+- 2026-11-19: Verified [Ouro recovery](pages/weekend-watchdog.md#cuda-test-incident-and-recovery-2026-11-19) through191385 after a200-step rollback, correct scheduler claim, released fence and preserved queue order; Mimir continued past223155. Added CPU-tested opt-in failed-trainer ownership retention and corrected resumed progress parsing. Automatic weekend mode remains disabled.
+
+- 2026-11-19: Recorded the [shared-GPU CUDA smoke incident](pages/weekend-watchdog.md#cuda-test-incident-and-recovery-2026-11-19): test and Ouro ranks6/7 failed after test restoration; such testing is now prohibited with live production trainers. Verified/pinned Ouro191000 for a200-step rollback, repaired affected queue state and started scheduler-managed recovery. Automatic weekend mode remains disabled.
+
+- 2026-11-19: Added and fault-tested [live controller ownership migration](pages/weekend-watchdog.md#controller-ownership-migration-2026-11-19); both nodes now have recovery-capable supervisors and replacement schedulers owning their original live trainer/Redis, with unchanged claim tokens and verified optimizer progress. Automatic-action admission and CUDA deadline acceptance remain unfinished.
+
+- 2026-11-19: Staged and fault-tested [journaled scheduler recovery and checkpoint deadline deferral](pages/weekend-watchdog.md#scheduler-recovery-and-deadline-campaign-2026-11-19) on both nodes, including live-claim adoption, partial-result preservation, owned holds and crash continuation. Automatic recovery remains disabled; live-supervisor migration and full CUDA restoration acceptance remain unfinished.
+
+- 2026-11-19: Staged [verified training-hang recovery](pages/weekend-watchdog.md#verified-training-recovery-code-staged-2026-11-19): full DCP payload/optimizer/EMA/cursor checks, pinned ephemeral resumes, durable two-attempt supervisor requests and cancellation on holds/progress. Real checkpoint verification passed on both nodes; automatic actions remain disabled pending live-controller migration and scheduler orchestration.
+
+- 2026-11-19: Deployed [weekend watchdog observation](pages/weekend-watchdog.md) on both training nodes with isolated probes, durable incident/deadline state and tested recovery primitives. Automatic recovery remains disabled; full training-hang and end-to-end recovery acceptance gates remain unfinished.
+
+- 2026-11-19: Queued [Mimir fixed-depth full-BP B](pages/model-architecture/node2-deployment.md), PrefixLM/TO with LR-auto off, after Transformer and before sampled recursion; all17,632 row preflights passed, active training preserved.
+
+- 2026-11-19: Verified comparison-run suite averages exist remotely; applied user-requested Sampling to all272 line plots and workspace defaults in mkrhf1q0gcj, preserving latest selections. Evidence in [architecture comparison](pages/current-state/2026-11-10-dfm11-architecture-comparison.md).
+
+- 2026-11-19: Fixed [Mimir publication endpoint](pages/model-architecture/node2-deployment.md): web UI URL returned HTTP405; restored authenticated api.wandb.ai, verified failed merge synced and successors progressed, deployed shared pre-lock URL guard on both nodes. Training uninterrupted.
+
+- 2026-11-19: Extended [MTC overlap audit](pages/mtc-other-benchmark-overlap.md): strict sampled MMLU question/choice overlap 50.8%, English HellaSwag 12.7% in v1.5, retained DANSK and Nordjylland matches; documented scoped zero hits and reproduced official MMLU scoring.
+
+- 2026-11-19: Added [historical contamination rationale](pages/mtc-benchmark-overlap.md): intentional QA admission/repeats, later overlap warning, DynaWord source reuse, inherited retention, and explicit TV2R all-split inclusion with non-held-out labeling requirements. Distinguished TV2R policy from treebank overlap.
+
+- 2026-11-19: Audited [MTC benchmark overlap](pages/mtc-benchmark-overlap.md): current MultiWikiQA test fully present in retained training QA; separate upstream treebank overlap from final-mixture lower bounds. Recovered [Mimir publisher starvation](pages/model-architecture/node2-deployment.md); training resumed alongside CPU publication.
+
+- 2026-11-19: Verified [Table 4 IFEval metric and GEC formatting confound](pages/current-state/2026-11-18-dfm11-metric-export.md): symmetric wrapper extraction reverses the final GEC comparison; official metrics preserved.
+
 - 2026-11-16: Implemented [supervised-position output heads](pages/model-architecture/supervised-output-head.md) for Embla and shared Transformer/B LMHead. User approved skipping irrelevant head work; actual FLOP savings are reported separately from prior nominal sizing. GPU comparison and Embla GAS2 qualification are in progress during a326700 memory pause.
 
 - 2026-11-16: Qualified and activated [Embla optimized kernels](pages/model-architecture/embla-optimized-kernels.md) for24 pending training boundaries:3.81x/3.91x/5.01x warm optimizer-step throughput. All24 rank receipts and63 CPU tests pass; direct CUDA restore preserves645 live tensors exactly. Historical independent-trajectory equality failure is retained. Transformer restored from memory at259300.
@@ -3293,3 +3584,77 @@ target. DFM8 stays gated on a verified DFM7 and is not enabled. See
 - 2026-11-17: Verified pushed node2 checkout; found existing DFM11 and matching tokenizer, started bounded full-content verification and only required checkpoint transfers; remote SSH interruption recorded in node deployment runbook.
 
 - 2026-11-17: Reconnected node2 on2740; respected3GB cgroup limit, repaired41 runtime packages and resumed serialized artifact preparation. CPU import qualification remains pending after filesystem timeout.
+
+- 2026-11-19: Queued three epoch-two matched-objective continuations after local24-block runs;59,508 preflighted rows, original optimizer/EMA/W&B identities retained. See [compute scaling research](pages/model-architecture/looped-compute-scaling-literature.md).
+
+- 2026-11-19: Recovered [Mimir200K evaluation scratch stall](pages/model-architecture/node2-deployment.md): isolated temporary directories, preserved suspended trainer, token-fenced interrupted claims, verified193 completed jobs and99–100% GPU utilization.
+
+- 2026-11-20: Added MXFP8 optimization campaign knowledge, verified XXL-wide native source/cursor and preparation/qualification status.
+
+- 2026-11-20: Recorded MXFP8 XXS qualification, partial B results, GPU-inventory exit-race fix, and verified in-place production restoration; full-size continuation remains gated by the consumed recovery allowance.
+
+- 2026-11-20: Added primary-source precision review covering Qwen3.8, Gemma4, DeepSeek-V4, Nemotron3 Ultra and optimizer/master-state research.
+
+- 2026-11-22: Added cross-state injection ablation intent, masking/cache contract and qualification/scheduling status.
+
+- 2026-11-22: Recorded completed BF16 residency (~7–8% throughput,40–40.5% useful MFU), baseline-repeat numerical comparison, production restoration, and fused-MLP gradient qualification failure. Cross-state native scheduler publication was withdrawn following user requirement for adapted Mimir2 HF/vLLM evaluation; qualification and pending replacement recorded.
+
+- 2026-11-24: Documented DFM15-daen three-epoch B cross-attention H3/L5/BP18 preparation, correct mixture tokenizer identity, isolated serving parity, aggregation-path repair, and later-epoch metric labeling fix in [DFM15-daen](pages/dfm15-daen.md).
+
+- 2026-11-26: Cross-attention continuity policy supersedes fallback for that run; added prompt verified disk recovery, per-rank checkpoint/NCCL diagnostics and all-three-epoch data pins. See `pages/dfm15-daen.md`.
+
+- 2026-11-26: Implemented and queued delayed-state cross-Sandwich B after the DFM cross run, with first-launch GPU qualification; documented H3/L5 inverse versus square-root LR scaling analysis without changing live rates.
+
+- 2026-11-26: Added square-root module-LR mode with backward-compatible recovery identity and documented the two-node H3L5 ablation preparation.
+
+- 2026-11-26: Diagnosed DFM fresh BP18 first-checkpoint NCCL OOM as lazy communication allocation competing with unused PyTorch cache; qualified checkpoint-time cache release on full-size eight-GPU replay and added automatic future-epoch data pins for new recovery contracts.
+
+- 2026-11-26: Promoted cross-Sandwich to second priority on DFM by rewiring two pending GPU gates; active sqrt/full-BP18 training claim preserved and queue readback verified.
+
+- 2026-11-29: Documented Mimir reset/port2623, persistent scheduler restoration, verified342K recovery, and DFM stale-boundary/fallback diagnosis with compute-loss accounting in `pages/training-continuity.md`.
+
+- 2026-11-29: Added fast two-node comparison regeneration with checkpoint-verified history caching, explicit evaluation gaps, pinned protocol-separated baselines, and usage in `pages/benchmark-charts.md`.
+
+- 2026-11-30: Documented parallel local checkpoint merges and one verified W&B
+  publisher per checkpoint, local table/paper consumption, numerical parity and
+  protected scheduler rollout in the training continuity recovery journal.
+
+- 2026-11-30: Migrated Mini-Helpful750K continuation and remaining evaluations
+  back to Mimir port2380, removed DFM interleaving dependencies, preserved Micro
+  in place, verified checkpoint/data identities and updated table discovery.
+
+- 2026-11-30: Added XXL-wide DFM15 Mimir2 continuation runbook, including existing W&B run identity, native restore qualification and pending multi-node suspension.
+- 2026-11-30: Documented SQLite multi-node eval worker protocol, early 200-update timing limitations and page-union epoch prefetch on both Mimir2 instances.
+- 2026-11-30: Added fixed-membership multi-node CUDA suspension implementation, CPU/network evidence and dedicated-hardware qualification gates; production remains on disk handoffs pending qualification.
+
+- 2026-11-30: Hardened the XXL-wide 1.20M boundary switch with owned watcher
+  adoption, bounded coordinator startup retries/local eval fallback, and a
+  CUDA qualification gate that permits disk continuation after verified clean
+  failure. Hardware qualification and actual two-node inference remain pending.
+
+- 2026-11-30: Recorded Prelude12/12/12 four-pass experiment and pinned unlooped DFM15 SFT preparation; documented provisional LR schedule and uncertainty about actual terminal pretraining LR.
+
+- 2026-11-30: Recorded native Prelude implementation progress, corrected update-based LR schedule, user-directed Gemma4 special-slot reuse, CPU verification and outstanding GPU/epoch qualification in [Prelude SFT](pages/prelude-dfm15-sft.md).
+
+
+- 2026-11-30: User selected Prelude32K/eight-rank/GAS1 qualification and authorized whole-example overlength exclusion; added ordered length selection and updated the CPU preparation handoff.
+
+- 2026-12-01: Installed the [Prelude two-LR comparison campaign](pages/prelude-mimir2-sft-50k.md): high-LR15K quick eval, fresh2e-5 run through50K with5K/10K/15K quick evals and reused baseline, then high-LR15K–50K and XXL-wide. Documented10K disk fallback rather than claiming CUDA in-place restore.
+
+- 2026-12-03: Added Prelude low-LR75K suspension and nine missing quick-eval checkpoints30–75K, preserving live trainer and GPU-only continuation gates; see [single-node migration](pages/model-architecture/prelude-single-node-migration.md).
+
+- 2026-12-04: Tested live Gemma Faroese overall-quality judging (267 calls); documented broad degradation detection but concrete grammar false negatives and clean-control underrating in the Mimir post-training plan and diagnostic report.
+
+- 2026-12-04: Direct Gemma semantic judging matched all provisional labels on 34 diagnostic texts (102 calls); recorded limited scope and untested backtranslation in the Mimir post-training plan.
+
+- 2026-12-04: Tested Gemma backtranslation and separate fidelity checks; documented both translator errors and fidelity-check false acceptance/rejection.
+
+- 2026-12-04: Built/froze 88 Faroese reward contrasts, ran 659 Gemma requests and 216 development configurations, and documented failed calibration on held-out families. Added experimental reward and tests; no production/RL promotion.
+
+- 2026-12-04: Paired actual Faroese rollouts: source-normalized graded reward improves 34/40 corrective edits versus a flat capped score; documented post-hoc repetition safeguard and distinction between useful RL signal and admission qualification.
+
+- 2026-12-09: Recorded the HLE text-only overlap check and the original and decontaminated outcomes in [the DFM15 benchmark audit](pages/dfm15-plan/benchmark-overlap.md).
+
+## 2026-12-20 Set C review journal
+
+Split the [round 140 review](pages/mimir-benchmax-c-round140.md) from the round 133 journal and updated both indexes.

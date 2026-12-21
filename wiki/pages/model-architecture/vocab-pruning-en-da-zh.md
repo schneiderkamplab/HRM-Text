@@ -4,7 +4,7 @@ title: Vocabulary Pruning Potential for English, Danish and Chinese
 description: Measured pruning frontier for the 262,144-token Gemma vocabulary when only English, Danish and Chinese must be encoded well, with parameter-impact estimates per size preset.
 tags: [tokenizer, vocabulary, architecture, multilingual, parameters]
 status: stable
-last_updated: 2026-11-02
+last_updated: 2026-11-24
 confidence: high
 ---
 
@@ -413,3 +413,51 @@ reproducibly with `torch.utils.checkpoint.CheckpointError` (recompute
 metadata mismatch: weight [5120,1280]→[1280,5120]; rope tensors gain a
 size-1 dim) under both wrap policies and both reshard settings — but the
 resolution is GAS=2 without checkpointing, not compile-off.
+
+## Danish/English-only 65,536-token variant (2026-11-24)
+
+At the user's request, built a separate **Mimir Mini EN/DA** tokenizer at
+`data_io/trained_tokenizers/mimir_mini_en_da/`. Existing trilingual Mimir Mini,
+full tokenizer, training configurations and datasets are unchanged. This is a
+new vocabulary/ID mapping; existing tokenized datasets cannot be reused as-is.
+
+Builder: [build_mimir_mini_en_da.py](../../../scripts/build_mimir_mini_en_da.py).
+Pinned inputs, frozen samples, selection details and measurements:
+[report.json](../../../docs/reports/tokenizer-en-da-65536-20261124/report.json).
+The output includes `tokenizer.json`, compatible `config.json` and a pruning receipt.
+
+Only English and Danish calibration samples influence selection. The 58,897
+distinct observed learned pieces all fit, alongside 24 special tokens and 256
+byte tokens. The remaining 6,359 slots retain BPE merge intermediates needed
+to construct selected pieces, prioritized by observed child frequency. No arbitrary
+filler was needed. IDs are dense; special IDs match Mimir Mini, and BOS remains 2.
+Chinese text was used only for evaluation, never selection or budget filling.
+This differs from merely truncating a two-language frequency list: preserving
+intermediate merges also helps preserve segmentation.
+
+Token-count increase over the original 262,144-token tokenizer, measured by
+re-encoding identical text with all three tokenizers:
+
+| Sample | Trilingual Mimir Mini | EN/DA-only Mimir Mini |
+| --- | ---: | ---: |
+| English calibration, 5.74M characters | +6.84% | **+0.97%** |
+| Danish calibration, 5.00M characters | +0.40% | **+0.06%** |
+| English heldout, 5.34M characters | +9.11% | **+3.31%** |
+| Danish heldout, 5.00M characters | +0.64% | **+0.26%** |
+| Chinese diagnostic, 0.273M characters | +1.02% | +175.89% |
+
+Heldout documents were not used in selection; exact document overlap with
+calibration was removed. They come from the same English Wikipedia-derived and
+Danish news domains, so this does not establish broad-domain or downstream model
+quality. Chinese diagnostic text consists of valid local Wikipedia extract files;
+malformed historical extract files are logged and skipped, and the old external
+probe-output fragment is not included. Its absolute sample size therefore differs
+from the November 2 analysis; comparisons in the table use the same current text.
+
+Verification: 65,536 dense IDs, all original 24 special tokens, all 256 byte tokens,
+BOS insertion, multilingual and whitespace round trips passed. The release Rust
+tokenizer was run from `data_io/tokenizer` with `--template-mode gemma4-chat`; it
+reported vocabulary size 65,536 and all three EN/DA/ZH instruction-response rows
+decoded correctly from its output arrays. Receipt:
+`docs/reports/tokenizer-en-da-65536-20261124/rust-smoke-receipt.json`.
+No GPU training or existing production tokenizer switch was performed.

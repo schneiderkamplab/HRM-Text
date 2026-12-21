@@ -3,7 +3,7 @@ type: Experiment
 title: DFM11 recurrent B versus Transformer48 alternating training
 description: Full-backprop causal B preparation and disk-backed 50K alternation after both models reach 150K.
 status: draft
-last_updated: 2026-11-12
+last_updated: 2026-11-18
 confidence: high
 ---
 # DFM11 architecture comparison
@@ -799,3 +799,28 @@ ranks retained. Watcher PID3109254 is active; initial probe found all GPUs at
 ### Epoch-end finalization and subsequent ablations — 2026-11-14
 
 Moved to [objective ablations and final-evaluation repair](2026-11-14-dfm11-objective-ablation.md).
+
+
+## 2026-11-18: metric export
+
+See [two-run export and comparison scope](2026-11-18-dfm11-metric-export.md).
+
+### 2026-11-19: all comparison-workspace line plots use sampling
+
+Read-only W&B metric/axis queries verified Standard, DFM, EuroEval and overall
+headline series for all seven comparison runs in workspace `mkrhf1q0gcj`.
+Standard suite values exist at all eight checkpoints for the four completed
+runs, four for held B causal/TO, two for Ouro and three for Transformer causal/TO.
+The suite panels inherited `bucketing-gorilla`, whereas seven headline panels
+had explicit sampling overrides. Missing rendering is therefore not evidence
+of missing stored values for these checked series. Authenticated visual
+rendering was not independently verified.
+
+At the user's request, set all272 Run History Line Plot panels and both
+workspace default point-visualization settings to `sampling`. Preserved the
+latest seven-run selection (including newly selected Ouro and Transformer
+causal/TO), axes, metric keys and other settings. Each change used a fresh
+remote spec, optimistic pre-write comparison and exact post-write verification.
+Before/intended/after snapshots, executable patch scripts and per-run metric
+series are under `logs/diagnostics/standard-panel-20261119/`. No metric history
+was rewritten. User refresh is needed to verify the visual result.

@@ -4,7 +4,7 @@ title: Multi-Node Evaluation Scheduler Plan
 description: Coordinator-worker design for safe multi-node evaluation, persistent vLLM reuse, cluster training handoff, and aggregate monitoring.
 tags: [evaluation, scheduler, multi-node, vllm, monitoring, operations]
 status: draft
-last_updated: 2026-08-28
+last_updated: 2026-11-30
 confidence: high
 ---
 # Multi-Node Evaluation Scheduler Plan
@@ -384,3 +384,98 @@ Restoring the existing W&B credential and resetting only that training row to
 pending allowed a clean resume from `step_178000`; eight-rank training passed
 step 178020 with all GPUs active. On a fresh allocation, verify W&B login before
 clearing the campaign stop request.
+
+## Mimir2 two-instance RDMA inspection — 2026-11-30
+
+Allocation12482473 (external SSH port2682) has two idle eight-B200 instances:
+`j-12482473-job-0` at10.36.23.122 and `j-12482473-job-1` at10.36.18.206.
+Reach node1 using local SSH credentials through
+`ssh -J ucloud@ssh.cloud.sdu.dk:2682 ucloud@10.36.18.206`; invoking SSH directly
+on node0 lacked the corresponding private key. Peer TCP connectivity works.
+
+Both expose eight mlx5 devices in host sysfs: mlx5_0,1,2,7 report ACTIVE,
+LinkUp and400Gb/s NDR; mlx5_3,4,5,6 report ACTIVE100Gb/s HDR. These readings
+prove host hardware/link presence, not usable container RDMA or end-to-end
+fabric connectivity. Neither container has `/dev/infiniband`. Calling
+`libibverbs.so.1:ibv_get_device_list` with ctypes returns zero devices on both.
+Consequently InfiniBand is not usable by the current container applications;
+no RDMA bandwidth or NCCL-IB performance claim is supported. Provider-side
+RDMA device exposure/permissions must be corrected before verbs connectivity
+and bounded NCCL tests can qualify the inter-instance fabric. No GPU workload,
+package installation, device-node creation or production change was performed
+for this inspection. Mini-Helpful migration to separate Mimir port2380 remains
+a distinct pending operation.
+
+### Launch-option correction — 2026-11-30
+
+Supersedes the preceding implication that provider intervention is necessarily
+required: current [UCloud user network documentation](https://docs.cloud.sdu.dk/user/guide/networks.html)
+documents a user-selectable InfiniBand Network. Create it under Resources →
+Networks using the InfiniBand product, wait for Ready, and select it under the
+container job's Connectivity → Network at submission. Keep two replicas and
+8GPUs per replica. The inspected job's resources contain only its mounted
+folder, with no network attachment. This is consistent with the missing ib0
+and zero verbs devices; it is not evidence of a provider fault.
+
+[Provider documentation](https://platform.cloud.sdu.dk/k8s/networks.html)
+says attachment requests the RDMA resource, adds ib0 and assigns an address per
+rank. Available products depend on project/provider; support is needed if no
+InfiniBand product is offered or the correctly attached job still lacks devices.
+Relaunch with the network selected is the documented container workflow; hot
+attachment to the existing running containers was not established. Afterward
+verify verbs devices and real RDMA/NCCL transport, rather than treating ib0 alone
+as bandwidth qualification. No job was stopped/relaunched during this lookup.
+
+### Mimir2 TCP bandwidth — 2026-11-30
+
+Measured on the existing unattached two-instance job using iperf3.19.1, built
+under `/var/tmp/mimir2-bandwidth` from the ESnet release archive (apt package
+indexes lacked iperf3). CPU/TCP tests only; neither node had ib0 or RDMA device
+nodes. Ten-second measured windows after two-second warmup, directions tested
+sequentially over eth0/MTU1420:
+
+| Streams | node0→node1 Gbit/s | node1→node0 Gbit/s |
+| --- | ---: | ---: |
+| 1 | 31.89 | 32.20 |
+| 8 | 90.31 | 90.34 |
+| 32 | 90.36 | 90.38 |
+| 8 repeat | 90.34 | 90.31 |
+
+Receiver throughput saturates around90.3Gbit/s (~11.3GB/s decimal), consistent
+with a100Gbit/s-class path, not proof of underlying link speed. Not an RDMA,
+GPU-direct, NCCL or simultaneous full-duplex measurement. Test server was
+stopped afterward. Raw per-run JSON is on the shared Mimir volume under
+`/work/mimir/tmp/mimir2-bandwidth-20261130/`; copied summary is
+`logs/analysis/mimir2-bandwidth-20261130/summary.json` on DFM.
+
+### Verified InfiniBand after network attachment — 2026-11-30
+
+The missing-RDMA state above is superseded for replacement allocation12485689,
+SSH2822. Instance0 has eth0=10.36.21.69, ib0=172.16.7.2; instance1 has
+eth0=10.36.18.202, ib0=172.16.7.3. Both containers expose uverbs0/7 and rdma_cm;
+mlx5_0 and mlx5_7 are usable400Gb/s adapters. GPU allocations were idle.
+
+Direct host-memory RDMA Write tests (`ib_write_bw`6.31, four QPs,8MiB messages,
+10-second duration setting with default margins, IB/RC transport, MTU4096):
+
+| Test | node0→node1 Gbit/s | node1→node0 Gbit/s |
+| --- | ---: | ---: |
+| mlx5_0 alone | 396.41 | 396.44 |
+| mlx5_7 alone | 396.46 | 396.44 |
+| Both adapters concurrently, sum | 792.84 | 792.81 |
+
+This establishes working inter-instance RDMA, approximately99.1GB/s aggregate
+one-way host-memory throughput. Concurrent adapters ran as separate processes;
+directions were tested sequentially. Not a GPU-direct or NCCL benchmark and
+not a training-scaling claim. Eight-stream TCP/IPoIB with iperf3.19.1 measured
+297.25/303.49Gbit/s. Both methods substantially exceed the old90.3Gbit/s eth0
+path. Test servers were bounded by timeouts and direct-test workers exited.
+
+Perftest was built in `/work/mimir/tmp/mimir2-rdma-20261130` with isolated
+rdma-core50.0 (rdmacm/ibumad/mlx5 targets) and pciutils3.13.0; the distribution
+package mirror stalled. Build pciutils using `make lib/libpci.a`, not `make lib`
+(which does not build the library). No system library installation was made.
+Raw results, repeatable runner and summary are saved on DFM under
+`logs/analysis/mimir2-rdma-20261130/`. Server logs' “Data ex. method: Ethernet”
+refers to connection setup; test transport explicitly reports IB and uses RDMA
+Write, so that label does not mean a TCP data-plane measurement.

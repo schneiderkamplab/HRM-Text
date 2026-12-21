@@ -8,7 +8,7 @@ tags:
 - evaluation
 - runtime
 status: stable
-last_updated: 2026-08-30
+last_updated: 2026-12-07
 confidence: high
 part_of: /pages/current-state.md
 ---
@@ -280,3 +280,19 @@ to 3,049 rows and 1,607,730 tokens. GovReport complete-report recovery remains
 deferred to an 8K+ DFM10 version. The active next repair is a 60,000-request,
 domain-balanced WikiCatSum recovery with 31B generation and independent E4B
 grounding audit.
+
+## 2026-12-07 storage review
+
+The read-only [deletion candidate inventory](../../../outputs/storage-review-20261207/README.md) records exact paths and pinned Hub recovery evidence. The model shortlist covers 8.185 TB. Six superseded sampled builds have retained replacements and account for 4.727 TB of exclusive allocation. This supersedes any estimate that counts the DFM11 pre-quality-review token backing as reclaimable when the rollback directory alone is removed. The current build hard-links the same file, leaving 17.3 GB exclusive to the rollback. The historical DFM11 rollback instruction describes why the copy exists. The new review lists it as a removal candidate under the user's revised retention preference.
+
+On 2026-12-07 the user authorized removal. All 1,349 listed paths were removed and verified absent. The retained dataset replacements still had their backing arrays and expected epoch counts. The [removal receipt](../../../outputs/storage-review-20261207/removal-receipt.tsv) accounts for 12,911,577,280,512 bytes of previously measured exclusive allocation.
+
+The [post-cleanup model-store inventory](../../../outputs/storage-review-20261207/remaining-models.tsv) lists local model paths, weight-file counts, and indexed-set status. Its byte counts are logical and can include shared files across snapshots. Native training checkpoints are outside this inventory.
+
+The subsequent [exact-weight cleanup](../../../outputs/storage-review-20261207/exact-weight-cleanup/README.md) covers the BrainSurgery and shared model stores. The user authorized removing weight files that match downloadable, pinned Hub blobs by SHA-256 and requested retention and an inventory of unmatched files.
+
+The separate [package and HF cache cleanup](../../../outputs/storage-review-20261207/cache-cleanup/) used uv's native pruning on the home and project caches and pip's cache purge after checking local process usage. The Hub cleanup removed seven stale incomplete blobs (41,820,196,864 exclusive allocated bytes) under their per-blob download locks. The Mimir uploaders were using Xet, and an active Qwen download held Hub locks. Both workloads were excluded.
+
+The user subsequently authorized retiring the DFM15 DA/EN v1 epoch-tokenization cache and the Prelude safe256 conversion shards. The cleanup targets only those two intermediate directories. The DA/EN v2 reusable pool, its validated three-epoch sample, the assembled Prelude sample and its 16K/32K views are retained. The [completion receipt](../../../outputs/storage-review-20261207/rebuild-intermediates/receipt.json) is written after removal and replacement checks. Two separate sampled-token-pool comparisons have [progress logs and per-pair completion receipts](../../../outputs/storage-review-20261207/sampled-dedup/).
+
+The December 7 ncdu snapshots measured 182,490,344,812,544 and 153,733,678,350,336 allocated bytes under `/work/dfm` with hard links counted once. The observed drop was 28,756,666,462,208 bytes. Festschrift contributed 12.253 TB across its separate cleanup. The second scan ran concurrently with the removals and still counted both copies of the 1.220 TB sampled token pool. Three read errors concerned temporary SQLite backup files. In the retained FlexOlmo quantization tree, five matching all/no-base variant pairs had identical samples from five offsets of their respective first shard; full comparisons are needed before any shard sharing.

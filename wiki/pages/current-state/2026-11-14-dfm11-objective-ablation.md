@@ -3,7 +3,7 @@ type: Experiment
 title: DFM11 attention and loss ablations
 status: draft
 confidence: high
-last_updated: 2026-11-17
+last_updated: 2026-12-15
 description: Authorized three-run rotation and subsequent Transformer causal target-only control.
 ---
 # DFM11 attention and loss ablations
@@ -400,3 +400,140 @@ compatibility checks remain to be specified. Existing MixedLM here means
 re-encoding the previous answer plus new prompt as the new bidirectional suffix;
 append-only and bucketed MixedLM+ remain distinct ideas. Table checkpoint columns
 for these ideas will represent additional CPT steps if later scheduled.
+
+## Refreshed checkpoint findings, 2026-11-20 07:02 CET
+
+Read-only refresh of completed average receipts on both nodes produced
+`logs/diagnostics/dfm11-insights-20261120.json` with no refresh warnings.
+Metric throughout is `headline_avg_v3/overall`, scaled to percent; differences
+below are percentage points. This is a versioned benchmark aggregate, not an
+accuracy over one test set or a measured compute-efficiency result.
+
+| Recipe | 200K | 250K | 300K |
+| --- | ---: | ---: | ---: |
+| Transformer48 causal/all-token | 27.54 | 28.66 | 29.52 |
+| Transformer48 causal/target-only | 33.41 | 34.06 | 36.36 |
+| Transformer48 PrefixLM/target-only | 37.60 | 38.23 | 39.40 |
+| B PrefixLM/target-only | 33.28 | 34.48 | 36.94 |
+| Sandwich PrefixLM/target-only | 36.43 | 38.34 | 39.40 |
+| Ouro four-loop PrefixLM/target-only | 33.50 | 35.99 | pending |
+
+The new causal/target-only Transformer300K result gains2.30points from250K,
+contradicting an inference of a plateau from its smaller200K–250K gain. At300K
+it exceeds causal/all-token by6.84points; PrefixLM/target-only adds another3.04.
+This strengthens the interpretation that training objective contributes greatly
+to the original recipe comparison. It does not isolate every optimizer/config
+factor or establish statistical significance from one run per condition.
+
+Task profile matters: at300K causal/target-only has math_code36.64 versus29.52
+for PrefixLM/target-only, while Danish is43.07 versus48.99 and English49.43
+versus52.83. Thus the higher overall PrefixLM score does not imply dominance
+on every category. These are the named v3 sections, not disjoint populations.
+
+Ouro250K gains2.49points over200K and leads B250K by1.51, but trails the
+matched PrefixLM Transformer and Sandwich checkpoints by2.24 and2.35.
+Four-loop recurrence is learning; superiority over these alternatives is not
+shown. Ouro's pending15 multilingual MultiIFEval repairs are outside the v3
+headline population. The inspected250K receipt has all expected section counts
+(17,15,4,9,5,4,2,3); this does not mean its expanded multilingual suite is complete.
+
+Evidence: Ouro `wandb/run-20261120_062754-ouroB-dfm11-prefixlm-targetonly-epoch1/files/wandb-summary.json`;
+Mimir `/work/mimir/HRM-Text/wandb/run-20261120_063558-transformer48-dfm11-causal-targetonly-epoch1/files/wandb-summary.json`;
+source paths for the other checkpoints are retained in the table cache. Known
+[MTC benchmark overlap](../mtc-benchmark-overlap.md) limits interpreting aggregate
+improvements as clean generalization; second seeds and clean task-level analysis
+are still needed. No model, queue or scoring changes were made for this refresh.
+
+## Sandwich versus B: suite reversal decomposed, 2026-11-20
+
+At the matched393997 epoch endpoint, using the preserved publisher summaries:
+
+| v3 suite | B HRM-Text PrefixLM/TO | Sandwich PrefixLM/TO | Sandwich minus B |
+| --- | ---: | ---: | ---: |
+| Standard (8 metrics) | 49.69 | 53.15 | +3.46 |
+| DFM (30 available metrics) | 46.15 | 49.58 | +3.43 |
+| EuroEval (18 metrics) | 46.15 | 44.42 | -1.73 |
+| EuroEval excluding BFCL, diagnostic only | 44.70 | 46.95 | +2.26 |
+
+EuroEval raw metrics use0–100, unlike most Standard/DFM metrics; apply
+`normalize_metric_0_1` before aggregation. The BFCL-v2 result is70.88 for B
+versus1.40 for Sandwich. This one task contributes -3.86points to Sandwich's
+18-task mean, more than the entire -1.73 deficit. Sandwich wins12/18 individual
+EuroEval metrics. Hence the suite reversal is not evidence of broad European
+language weakness. Exclusion is sensitivity analysis, not an authorized scoring
+change: tool calling remains an important observed deficit.
+
+The issue persists across checkpoints: Sandwich BFCL200K/250K/300K/350K/end
+is0.84/0/0.60/1.00/1.40; B is42.88/16.80/39.60/64.96/70.88.
+The final Sandwich EuroEval log confirms1.40±0.31, so this is not merely a
+stale aggregate. Both inspected proxy receipts route tool schemas through the
+native tool path with500-token generation allowance and greedy sampling. Raw
+response/cache evidence was not available in the inspected model-cache folders;
+there is no established parse-versus-semantic failure diagnosis yet.
+
+Other contrasts: Sandwich English ScaLA -13.24points, Danish IFEval -6.78,
+English IFEval -2.68; Danish ScaLA +26.97 and English SQuAD +10.12. DFM Danish
+IFEval also drops6.35points. Standard improves on all8 constituent metrics.
+DFM GEC-DaLA gains47.17points, contributing1.57points of the3.43 aggregate gain;
+excluding it diagnostically leaves about1.92points. Known MTC overlap affects
+GEC-DaLA and MultiWikiQA, so gains there are not clean generalization evidence.
+
+Interpretation: prioritize an offline audit of raw BFCL outputs, actual tool
+chat-template rendering, token truncation, parser outcomes, function selection and
+argument correctness before attributing this to recurrent topology. Consistent
+IFEval losses make structured instruction fidelity a plausible real tradeoff,
+not a proven mechanism. Sandwich uses full backpropagation through its single
+recurrent state, prelude injection and coda; B differs in state design, BP warmup
+and LR-auto. This comparison cannot isolate those factors. Keep suite/task
+profiles and second-seed uncertainty visible rather than choosing a winner by
+one aggregate. No scores or production jobs were changed.
+
+Sources: final publisher summaries listed in the table cache for the two runs;
+`logs/euroeval/sandwichB_dfm11_prefixlm_targetonly/epoch_1/epoch_1/bfcl-v2/euroeval.log`
+and corresponding `proxy_payloads.jsonl` for both runs;
+[Sandwich architecture](../model-architecture/sandwich-looped-model.md).
+BFCL's primary [methodology](https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html)
+distinguishes structural/AST and executable correctness; the exact local EuroEval
+adapter must still be audited before assigning a failure cause.
+
+### BFCL interpretation superseded by protocol investigation
+
+The subsequent [handoff investigation](2026-11-20-bfcl-handoff.md) reproduced
+extra tool calls after the assistant had yielded control. Thus the BFCL gap is
+not established evidence of intrinsic Sandwich tool-use weakness. The separate
+IFEval losses remain observed; a corrected full BFCL score is not yet available.
+
+## Matched 48-block endpoint check, 2026-12-15
+
+The earlier partial Ouro snapshot is superseded for the epoch endpoint by
+`wandb/run-20261121_053542-ouroB-dfm11-prefixlm-targetonly-epoch1/files/wandb-summary.json`
+with `headline_avg_v3/train_step=393997` and `headline_avg_v3/overall=0.37550950513728915`.
+For the same PrefixLM target-only step, [cached receipts](../../../logs/diagnostics/dfm11-table-cache.json)
+give Transformer48 40.48%, Sandwich 40.43%, hierarchical B 40.06% versus
+[fixed Ouro](../model-architecture/ouro-fixed-loop.md) 37.55%. These match
+forward block count, not measured training FLOPs. The BFCL caveat above applies.
+
+### Expanded endpoint inventory, December 15
+
+The four-way comparison above is a subset. [W&B history readback](../../../logs/diagnostics/dfm11-epoch-endpoints-20261215.json) from peter-sk-sdu/DFM5 matched headline_avg_v3/train_step exactly at 393997 for 12 runs and 787988 for one continuation. The latest summary can point to an earlier checkpoint, notably for T24 and sampled B.
+
+| DFM11 epoch 1 recipe | Overall | Danish | English | Math/code |
+|---|---:|---:|---:|---:|
+| B48 additive BP8 throughout, LR-auto off | 42.53 | 57.13 | 55.61 | 28.90 |
+| B48 cross attention, BP warmup | 42.32 | 50.43 | 56.31 | 34.79 |
+| Transformer48 | 40.48 | 48.91 | 55.50 | 28.31 |
+| Sandwich48 | 40.43 | 55.89 | 53.61 | 25.84 |
+| B48 additive, BP warmup | 40.06 | 51.37 | 52.45 | 41.86 |
+| Transformer48 causal target-only | 38.28 | 45.97 | 50.13 | 41.26 |
+| Ouro48 | 37.55 | 50.23 | 49.92 | 34.45 |
+| Transformer24 | 36.61 | 45.65 | 51.83 | 33.26 |
+| Sandwich24 | 36.57 | 51.35 | 51.57 | 25.45 |
+| B sampled cycles | 35.88 | 50.04 | 51.19 | 23.50 |
+| B24 | 34.65 | 49.15 | 49.17 | 21.03 |
+| Transformer48 causal all-token | 31.71 | 39.71 | 43.62 | 34.97 |
+
+Default for this table is PrefixLM target-only. B48 additive with BP warmup reached 41.92 overall at epoch 2. [Cross-state attention](../model-architecture/cross-state-injection.md) adds work per invocation. [Sampled cycles](../model-architecture/cycle-variant-recursion.md) vary the forward budget.
+
+For the tool-free Math/Code diagnostic average GSM8K, MATH and sanitized HumanEval equally. Leave historical overall unchanged. B warmup epoch 1 and 2 score 32.19 and 38.54 respectively. Use the actual epoch directories under logs/eval/B_dfm11_prefixlm_lrauto_bpwarmup and logs/dfm_evals/B_dfm11_prefixlm_lrauto_bpwarmup. W&B summary keys ending in /epoch_1 for MATH and HumanEval contain epoch 2 values in this run.
+
+The [Standard and DFM endpoint extract](../../../logs/diagnostics/dfm11-std-dfm-20261215.json) supplies suite_avg_v3 at matching steps. For a EuroEval-free diagnostic, weight Standard by 8 and DFM by 30, then divide by 38. All twelve first-epoch runs have the same available tasks, excluding generative-talemaader. Danish retains eight tasks, English seven and Math/Code three. Use the original B warmup summary from wandb/run-20261114_190931-B-dfm11-prefixlm-lrauto-bpwarmup-targetonly-epoch1 for domain metrics to avoid later overwrites. Full BP8 leads at 51.49 followed by Sandwich48 at 50.33.

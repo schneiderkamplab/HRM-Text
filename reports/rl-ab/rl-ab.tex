@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=16mm,bottom=17mm]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{sea}{HTML}{007969}
+\definecolor{dim}{HTML}{455D70}
+\definecolor{mist}{HTML}{E6EFF0}
+\definecolor{warm}{HTML}{AA4827}
+\pagestyle{empty}\setlength\parindent{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\head}[2]{{\color{sea}\bfseries\small MIMIR\quad / \quad BENCHMAX RL\hfill #1\quad / \quad 21 DEC 2026}\par
+\vskip4pt{\color{sea}\hrule height 1.4pt}\vskip13pt
+{\rmfamily\bfseries\sz{24.88}{30}#2\par}\vskip7pt}
+\newcommand{\sub}[1]{\vskip13pt{\bfseries\sz{14}{17}#1\par}\vskip5pt}
+\newcommand{\foot}[2]{\vfill{\color{dim}\hrule}\vskip5pt{\sz{9}{11}\color{dim}#1\hfill \bfseries #2\enspace / \enspace 2\par}}
+\newcommand{\bars}[3]{#1 & \bandx{#2} & +#3\\}
+\newcommand{\bandx}[1]{\makebox[230pt][l]{\rlap{\color{mist}\rule{230pt}{7pt}}{\color{sea}\rule{#1pt}{7pt}}}}
+\newcommand{\src}[1]{\par\vfill{\color{dim}\sz{9}{11}\textbf{Evidence}\quad\texttt{logs/analysis/mimir-benchmax-a-v1/}\par #1\par}}
+\begin{document}\color{ink}\raggedright
+\head{01\quad PRODUCTION EVALUATION}{Does training on A transfer to B?}
+{\large\textbf{\color{sea}Yes, within the same benchmarks.} After 1,000 GRPO updates on A, the held-out B headline rose 3.04 points. A gained 3.93 points. The two folds improved at nearly the same rate after step 500.\par}
+\sub{How the experiment separated training and evaluation}
+The December 16--17 run started from Mimir v1.8 at checkpoint 3.8M. Before augmentation, the split grouped related examples such as shared passages and linked code tasks. A contained 249,301 eligible rows and B contained 249,272. Training sampled from A with replacement, including variants. Only a subset of A appeared in training.\par
+\vskip5pt
+Group relative policy optimization (GRPO) compared eight completions per prompt across 64 prompts per update. The 512,000 rollouts matched the plan, with zero exact or normalized B prompt matches. The audit cannot rule out earlier exposure or unrecognized semantic duplicates.
+\sub{Fresh production scores at three checkpoints}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Measure & Parent & 500 & 1,000 & Total gain & Last 500\\\midrule
+A headline &70.51&73.26&74.44&+3.93&+1.18\\
+\textbf{B headline} &68.74&70.59&\textbf{71.78}&\textbf{+3.04}&+1.19\\
+\midrule
+Pooled headline, official &68.49&70.76&71.91&+3.42&+1.15\\
+Pooled headline, aligned BFCL &69.62&71.92&73.10&+3.48&+1.19\\
+Pooled mean across 441 tasks &72.05&73.81&74.71&+2.66&+0.90\\
+\bottomrule
+\end{tabular*}\par}
+\vskip5pt
+{\small\color{dim}The headline averages eight sections. Pooled scores use combined outputs. The aligned replay matches BFCL function descriptions to reordered predictions as in the fold scores. The official scorer retains the original description order. Gains use unrounded scores.\par}
+\sub{Where B improved \hfill {\small\mdseries Parent to step 1,000, points}}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\bars{Gen5}{217}{6.20}
+\bars{Math2}{171.63}{4.90}
+\bars{Math and code}{137.97}{3.94}
+\bars{Code4}{104.81}{2.99}
+\bars{Danish}{89.45}{2.56}
+\bars{FlexOLMo extras}{52.92}{1.51}
+\bars{English}{47.97}{1.37}
+\bars{MC9}{29.29}{0.84}
+\end{tabular*}\par}
+\vskip7pt
+All eight B sections gained, but MC9 added only 0.06 points after step 500. In the pooled evaluation over those last 500 steps, 241 tasks improved, 182 declined and 18 tied. English MultiIFEval covered only 319 of 522 mapped items at every checkpoint.
+\src{\texttt{build.py}, \texttt{production-b/exposure-1000.json}, \texttt{normal/report-1000.log}, \texttt{normal/final-headline-*.csv}, \texttt{normal/final-tasks-joined.csv}, \texttt{normal/bfcl.py} and \texttt{normal/coverage-1000.csv}.}
+\foot{Mimir v1.8\quad / \quad Deliberate benchmark exposure limits claims about generalization.}{1}
+\newpage
+\head{02\quad MATCHED TRAINING BRANCHES}{Does adding supervision help?}
+{\large\textbf{\color{sea}GRPO+SFT reduced all-zero groups by 20.6\%.} Its advantage on original B validation items was just 0.29 points. The evidence for improved training rewards is stronger than the evidence for better held-out performance.\par}
+\sub{One shared checkpoint, two continuations}
+Both branches started at GRPO step 500 and used the same 64 prompts at each subsequent step. When all eight valid rewards were zero, the hybrid queued the case for supervised fine-tuning (SFT). Every 32 available verified references triggered a separate response-only update using the shared optimizer. The hybrid added 103 such updates on 3,296 examples beyond the 500 GRPO updates.
+\sub{Groups with no rewarded completion}
+{\small\color{dim}Each block contains 6,400 prompt groups per branch. Shorter bars indicate fewer failures.\par}
+\vskip6pt
+\newcommand{\pair}[5]{#1 &\makebox[111pt][l]{\color{dim}\rule{#2pt}{8pt}}&#3&\makebox[111pt][l]{\color{sea}\rule{#4pt}{8pt}}&#5\\}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrlr@{}}
+\toprule
+GRPO steps &\multicolumn{2}{l}{\textbf{\color{dim}GRPO}}&\multicolumn{2}{l}{\textbf{\color{sea}GRPO+SFT}}\\\midrule
+\pair{501--600}{107.28}{894}{100.68}{839}
+\pair{601--700}{104.64}{872}{86.04}{717}
+\pair{701--800}{97.08}{809}{74.04}{617}
+\pair{801--900}{97.68}{814}{71.28}{594}
+\pair{901--1,000}{98.64}{822}{69.12}{576}
+\midrule
+Total &13.16\%&4,211&10.45\%&3,343\\\bottomrule
+\end{tabular*}\par}
+\sub{Greedy validation panel \hfill{\small\mdseries Equal-weight task reward $\times$ 100}}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&Parent&Shared 500&GRPO 1,000&Hybrid 1,000&Hybrid gain\\\midrule
+A originals &48.27&71.68&73.18&74.13&+0.95\\
+\textbf{B originals} &50.38&73.00&73.66&73.95&\textbf{+0.29}\\
+A variants &43.04&57.55&64.73&66.03&+1.29\\
+B variants &46.64&56.85&62.67&64.82&+2.15\\\bottomrule
+\end{tabular*}\par}
+\vskip5pt
+{\small\color{dim}The fixed panel has 886 scheduled A originals and 886 B originals across 443 tasks, plus 356 A and 357 B variants. Many variants change instructions. Hybrid gain compares the two endpoints.\par}
+\sub{What the comparison can establish}
+On B originals, the hybrid led on 43 tasks and trailed on 40. The other 360 tied. A paired task bootstrap gave a 95\% interval of $-1.40$ to $+1.99$ points for the mean difference. This describes task variation only. At step 950 the hybrid trailed by 0.16 points.\par
+\vskip5pt
+The panel rewards answer format. Accepting equivalent labels raises the parent B score from 50.38 to 66.18, shrinking the GRPO gain to 7.48 points. Extra compute and offline supervision from later control successes on IFEval also complicate attribution. A production run of the hybrid and repeated compute-matched trials are needed before preferring it.
+\src{\texttt{panel.parquet}, \texttt{report.py}, \texttt{full/} and \texttt{hybrid/} validation and rollout logs, \texttt{full/zeros/events.jsonl}, \texttt{hybrid/zero-sft/}, \texttt{full/grammar-adjusted.csv}. Bootstrap uses 10,000 paired resamples, NumPy seed 42.}
+\foot{Experiment notes\quad / \quad \texttt{wiki/pages/mimir-benchmax.md} and \texttt{mimir-benchmax-c-hybrid.md}}{2}
+\end{document}

@@ -1,5 +1,15 @@
 # Model Architecture Concepts
 
+* [ULT 150K continuations](ult-150k-continuations.md) covers the six B200 slots and verified cache handoff.
+
+* [Prelude single-node migration](prelude-single-node-migration.md) - CPU-verified 16↔8 state migration and queued qualification/continuation after Mini epoch3 evals.
+
+* [Remaining training ablations, December 3](training-ablation-inventory-20261203.md) - Current queues, incomplete controls, deferred Prelude looping and completed pilots.
+
+* [H3L5 concatenated-state attention](h3l5-concat-attention.md) - DFM next after full-BP100K evals; matched sqrt/BP warmup and gated first-launch qualification.
+
+* [H3L5 square-root LR ablations](h3l5-sqrt-lr-ablation.md) - DFM full BP18 and Mimir BP warmup with square-root invocation scaling.
+
 * [Engram preparation](engram-preparation-20261020.md) - Contextual n-gram export/serving, CPU state/parity tests, actual-token collisions and pending GPU qualification.
 * [Biased expert pilots](biased-expert-pilots-20261020.md) - Source-biased dense 2/2 MoE and MoS continuations, unchanged data order and memory qualification.
 
@@ -15,7 +25,7 @@
 * [App UI and Generation Defaults](mimir-app-ui-defaults.md) - Sampling, branding and presentation defaults.
 * [Native CLI Distribution](mimir-native-cli-distribution.md) - Native and llama.cpp packaging and qualification.
 
-* [SQLite and Request-Shared Evaluation Scheduler](request-shared-eval-scheduler.md) - Opt-in durable job storage, CPU-limited clients, async inference sharing, and migration safety.
+* [SQLite and Request-Shared Evaluation Scheduler](request-shared-eval-scheduler.md) - Opt-in durable job storage, CPU-limited clients, async inference sharing, and migration safety. [Sections](request-shared-eval-scheduler/)
 * [B DFM15 Gemma-4 Epoch-1 Launch](b-dfm15-gemma4-epoch1-launch.md) - Managed B-size Gemma-4 training plan: step-count derivation under GAS, fresh-start cooperative rows, reset/import cycle.
 * [Eval-Block Dependency Structure](eval-block-dependency-structure.md) - One-training/many-suspensions model, the eval-block dependency shape between suspensions, and the pre-launch row audit.
 * [Local XXL-wide Scheduler Handoffs](xxl-wide-scheduler-handoffs.md) - Local migration, evaluation repairs, verified suspension and restore history.
@@ -70,7 +80,7 @@
 
 * [Optional Mimir web search](mimir-search.md) - Search consent, private key mapping, app focus and stock-prompt updates for unreleased 0.1.4.
 
-* [DFM Mimir v1.5 GGUFs](mimir-v1.5-ggufs.md) - Conversion, tokenizer/template checks and official GGUF publication.
+* [DFM Mimir v1.5 GGUFs](mimir-v1.5-ggufs.md) - Conversion, tokenizer/template checks and official v1.5/v1.8/Mini GGUF publication.
 
 * [PrefixLM and MixedLM upstream integration](prefixlm-upstream-integration.md) - Scoped upstream port, extended batch API, regression evidence and release gates.
 
@@ -84,6 +94,7 @@
 * [Budget-bounded mixed recurrence](cycle-variant-recursion.md) - Default-off per-microbatch H/L sampling, LR accounting, resume contracts and memory qualification.
 
 - [Single-state sandwich recurrent architecture](sandwich-looped-model.md) — paper-derived alternative, validation and DFM11 queue.
+- [ULT single-GPU production evaluations](ult-rtx-evaluations.md) covers RTX scheduling, offline data and recovery.
 
 - [Fixed-loop Ouro-style Transformer](ouro-fixed-loop.md) — four-loop matched-objective DFM11 experiment after Sandwich B.
 
@@ -96,3 +107,21 @@
 - [Dedicated232K validation](validation-232k-20261116.md) — full-size capacity checks, sampled BP16 selection, Embla repairs and restoration status.
 
 - [Additional B200 node deployment](node2-deployment.md) — source review, transfers and experiment ownership.
+
+* [Looped compute-scaling literature](looped-compute-scaling-literature.md) - Primary-source context and limitations for 24/48-block comparisons.
+
+- [FP8 compute with FP32 state](fp8-training-feasibility.md) — B200 feasibility, custom Linear integration and qualification requirements; not activated.
+
+- [Matched Mini precision experiment](mini-precision-experiment.md) — Completed 100-update BF16/FP8/MXFP8/NVFP4 comparison, frozen fourth epoch, diagnostics and verified production restoration.
+
+- [MXFP8 optimization campaign](mxfp8-optimization.md) — XXS/B/XXL-wide qualification, native checkpoint selection and schedule-preserving preparation.
+
+* [Precision policy beyond MXFP8 GEMMs](mxfp8-precision-research.md) - 2026 model reports, optimizer/EMA precision and next qualification priorities.
+
+* [XXL-wide training-only MFU implementation](xxl-wide-fast.md) — isolated minimal core, fusion and graph qualification. [Sections](xxl-wide-fast/)
+
+* [Cross-state injection ablation](cross-state-injection.md) - Authorized B automatic-LR/BP-warmup two-way cross-attention experiment.
+
+* [XXL-wide DFM15 Mimir2 continuation](xxl-wide-dfm15-mimir2-continuation.md) - Existing-run identity, qualification, scheduler and recovery.
+* [SQLite multi-node evaluations](sqlite-multinode-evaluations.md) - Single-owner remote eval workers and drain fencing.
+* [Multi-node CUDA suspension](multinode-cuda-suspension.md) - Global offload/restore protocol and pending hardware qualification.

@@ -410,3 +410,39 @@ resume from memory after all eight GPUs show zero utilization, at most128MiB
 used each, and no compute processes for more than300 continuous seconds. Busy
 observations reset the timer. Handles the first suspension without requiring
 prior ready/resume receipts. Status: armed, not yet suspended.
+
+## Sandwich 111K user pause — 2026-11-17
+
+User requested CUDA suspension at111000 and automatic in-memory resume after
+all eight GPUs remain idle for300seconds. Armed
+`scripts/watch_sandwich_111k_idle_resume.py` for the current Sandwich launch;
+trainer queue confirmed111000 alongside its existing evaluation boundaries.
+Receipts: `logs/training/sandwichB_dfm11_prefixlm_targetonly_20261115/control/idle-resume-111000/`.
+The bounded-purpose watcher uses the existing recovery supervisor, installs an
+owned hold at the requested boundary, offloads via the controller and requests
+restore only after continuous zero utilization, <=128MiB per GPU and no compute
+processes. It preserves process/generation identity checks and does not override
+other holds. Armed is not evidence of completed offload or resume.
+
+## Sandwich 200K evaluation status — 2026-11-18 07:20 CET
+
+Local Sandwich trainer reached200000 and has a verified offloaded receipt plus
+`scheduler owns evaluation interval` hold. Its200K block snapshot:223 done,
+124 running,27 failed,1830 pending. GPU eval servers occupy about174.7GiB per
+GPU but instantaneous utilization was0%. Active runner output is
+`runner-cooperative-20261012.log`, not the stale `runner.log`. Failures include
+EuroEval proxy process TimeoutExpired errors (10s process wait); this alone does
+not establish the underlying cause because cleanup may mask an earlier failure.
+Next training boundary is250K. Do not describe this eval block as healthy solely
+because the scheduler process remains alive.
+
+
+## Dedicated CUDA fault-test hardware required, 2026-11-19
+
+Supersedes earlier assumptions that tiny workloads with8GiB or more free memory
+can safely run alongside production. A two-GPU watchdog smoke offloaded/restored
+a tiny trainer on GPUs6/7; both its ranks and Ouro production ranks on those GPUs
+then reported unspecified CUDA launch failures. The precise driver/IPC mechanism
+is unresolved. Such tests are prohibited while any production trainer is alive,
+even offloaded. `training_suspend.smoke_safety` now guards all three CUDA smoke
+harnesses. [Incident and verified disk recovery](weekend-watchdog.md#cuda-test-incident-and-recovery-2026-11-19).

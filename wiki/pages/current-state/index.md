@@ -1,5 +1,11 @@
 # Current State Concepts
 
+- [BFCL tool handoff investigation](2026-11-20-bfcl-handoff.md) — Reproduced overgeneration after native tool handoff; corrected full score remains unmeasured.
+
+* [Ouro 250K deadline verification](2026-11-20-weekend-deadline-verification.md) - Real timeout cleanup, preserved partial evaluations, and verified in-place training continuation.
+
+* [DFM11 two-run metric export](2026-11-18-dfm11-metric-export.md) - Complete Transformer48 causal/all-token and B PrefixLM/target-only histories and comparison scope.
+
 * [DFM11 MixedLM experiments](2026-11-15-dfm11-mixedlm.md) - Fork-style target-only B/Transformer preparations, attention contract and verification.
 
 * [DFM11 B/Transformer alternating training](2026-11-10-dfm11-architecture-comparison.md) - Full-backprop causal B, 150K disk stop, and alternating 50K eval intervals.

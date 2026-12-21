@@ -204,3 +204,28 @@ medium for mirror-lag interpretation (user-reported, forge.coreweave.com view).
   the spawned launcher's ranks append to). Spawned legs keep appending to
   that same file, so the monitor tracks all later boundaries without further
   repointing.
+
+### GPU completion versus CPU publication (2026-11-19)
+
+Supersedes earlier claims that training must wait for terminal aggregates.
+GPU sequencing must not depend on result merging, averages, reports or W&B
+publication. `eval_scheduler.progress_policy` expands those ordering edges to
+underlying inference dependencies, preserving checkpoint waits, HF exports,
+actual judge-input exports, pure inference barriers, statuses and user pauses.
+Plan creation, TSV writes and store imports/edits normalize pending rows;
+graph validation rejects unnormalized publication gates from custom builders.
+
+Live repair changed 10 pending training rows on the source node and 23 on
+Mimir. Only pending definitions/dependency edges changed, in one SQLite write
+transaction per node; no claimed job, token, status or pause was changed.
+Reversible receipts: `logs/diagnostics/gpu-progress-policy-20261119/` on each
+node. Source Ouro 50K training launched immediately while Sandwich final
+publication continued. This was a plan-construction regression: the runner
+already permits CPU publication alongside training, but could not dispatch a
+training row whose dependency graph still demanded publication completion.
+
+The runner's exclusive-action admission is also broadened so HF export and
+other exclusive GPU work need not drain unrelated CPU jobs. CPU dispatch may
+continue while such GPU work is active. This runtime change takes effect on
+runner reload; live dependency repairs take effect immediately without a
+trainer restart. Targeted store/runner/postprocessing/policy suites: 98 passed.

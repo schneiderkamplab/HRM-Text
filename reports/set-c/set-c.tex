@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=16mm,bottom=17mm]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{sea}{HTML}{007969}
+\definecolor{dim}{HTML}{455D70}
+\definecolor{mist}{HTML}{E6EFF0}
+\definecolor{warm}{HTML}{AA4827}
+\pagestyle{empty}\setlength\parindent{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\head}[2]{{\color{sea}\bfseries\small MIMIR\quad / \quad SET C\hfill #1\quad / \quad 21 DEC 2026}\par
+\vskip4pt{\color{sea}\hrule height 1.4pt}\vskip13pt
+{\rmfamily\bfseries\sz{24.88}{30}#2\par}\vskip7pt}
+\newcommand{\sub}[1]{\vskip13pt{\bfseries\sz{14}{17}#1\par}\vskip5pt}
+\newcommand{\foot}[2]{\vfill{\color{dim}\hrule}\vskip5pt{\sz{9}{11}\color{dim}#1\hfill \bfseries #2\enspace / \enspace 2\par}}
+\newcommand{\metric}[2]{\begin{minipage}{.32\linewidth}{\sz{24.88}{28}\bfseries\color{sea}#1\par}{\small\color{dim}#2\par}\end{minipage}}
+\newcommand{\band}[2]{\rlap{\color{mist}\rule{#1pt}{7pt}}{\color{sea}\rule{#2pt}{7pt}}\hspace{\dimexpr #1pt-#2pt}}
+\newcommand{\stage}[3]{\noindent\makebox[28pt][l]{\colorbox{sea}{\color{white}\bfseries\strut #1}}\begin{minipage}[c]{\dimexpr\linewidth-31pt}\textbf{#2}\enspace #3\end{minipage}\par}
+\newcommand{\linkdown}{\vskip1pt\hspace{6pt}{\color{sea}$\downarrow$}\par\vskip1pt}
+\newcommand{\note}[1]{{\color{dim}\small #1\par}}
+\begin{document}\color{ink}\raggedright
+\head{COVERAGE}{Set C for 445 evaluation tasks}
+Set C matches the tasks, languages and scoring formats of the production suite with fresh questions. We will use it to test whether training transfers to the original A and B questions, both reserved for evaluation.\par
+\vskip15pt
+\metric{460,081}{provisional rows}\hfill\metric{91.95\%}{of 500,354 target rows}\hfill\metric{40,273}{slots still open}\par
+\vskip13pt{\color{mist}\hrule height 2pt}
+\sub{Coverage is uneven across suites}
+\textbf{261 of 446 task--mode combinations} have filled their quotas. Large, nearly complete DFM datasets raise the overall row percentage. EuroEval alone accounts for 48\% of the remaining work.\par
+\vskip7pt
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+\textbf{Suite}&\textbf{Filled / total}&\textbf{Target}&\textbf{Published}&\textbf{Open}&\textbf{Coverage}\\
+\midrule
+DFM &151/172&377,731&367,528&10,203&\band{64}{62.27}\enspace97.3\%\\
+EuroEval &108/261&68,456&49,160&19,296&\band{64}{45.96}\enspace71.8\%\\
+Standard &2/8&45,626&37,038&8,588&\band{64}{51.95}\enspace81.2\%\\
+GSM-Symbolic &0/4&8,000&5,990&2,010&\band{64}{47.92}\enspace74.9\%\\
+DFM IFEval &0/1&541&365&176&\band{64}{43.18}\enspace67.5\%\\
+\midrule
+\textbf{Total}&\textbf{261/446}&\textbf{500,354}&\textbf{460,081}&\textbf{40,273}&\textbf{91.95\%}\\
+\bottomrule
+\end{tabular*}\par}
+\vskip5pt
+\note{A full mode has one provisional row per target slot. BBH has both multiple-choice and free-answer modes, so 445 tasks produce 446 task--mode combinations.}
+\sub{How we built the inventory}
+The original 439 eligible production tasks contribute 490,573 slots. Four supplementary GSM-Symbolic language tracks add 8,000. GovReport adds 973 long-context summaries and the judged Danish idiom task adds 808 responses.\par
+\vskip6pt
+We use disjoint source splits first, including DaLA, and generate material for gaps. We keep related passages, translations and question variants together by family. Generators receive task specifications without the held-out questions.\par
+\sub{Where the 40,273 open slots are}
+\vskip3pt
+{\color{sea}\rule{.4791\linewidth}{10pt}}{\color{ink}\rule{.3358\linewidth}{10pt}}{\color{dim!38}\rule{.1851\linewidth}{10pt}}\par
+\vskip4pt
+{\small\textbf{\color{sea}EuroEval\enspace 19,296}\hfill\textbf{MMLU and MMLU-Pro\enspace 13,523}\hfill\textbf{\color{dim}Other\enspace 7,454}\par}
+\vskip9pt
+MMLU has 7,416 open slots and MMLU-Pro has 6,107. Together they account for \textbf{one third of the entire gap}. A borderline match between two existing religion questions currently blocks new batches under the corpus-wide lexical check. A proposed replacement awaits approval. EuroEval remains the lowest scheduling priority.\par
+\sub{What counts as progress}
+We count a slot once its row appears in a verified provisional manifest. A generated draft, a reviewer approval or a queued batch does not increase coverage. Answer readiness is tracked separately on page 2.\par
+\foot{Round 223\quad / \quad Snapshot 4169af37b931\quad / \quad Provisional manifest and coverage ledger}{1}
+\newpage
+\head{QUALITY CONTROL}{From a draft to a published row}
+The diagram follows the current BBH translation-error workflow. Other tasks use their own checks, such as executable tests for code or arithmetic verification for symbolic math.\par
+\vskip12pt
+\stage{01}{Generate a bilingual pair.}{GLM-5.3-Flash writes a German sentence and a faithful English translation. A script introduces one controlled error, such as changing a quantity or dropping a clause.}
+\linkdown
+\stage{02}{Screen the component.}{Check the format, the intended edit and similarity to prior material. Exclude malformed pairs and close matches before spending reviewer time.}
+\linkdown
+\stage{03}{Obtain two independent decisions.}{Gemma 4 26B-A4B and 31B solve and check the item. Both must approve it before it enters the blind review queue.}
+\linkdown
+\stage{04}{Review and assemble.}{Assistant reviewers solve before seeing the key, then inspect meaning, fluency and ambiguity. Three demonstrations and a test item form a prompt. A separate reviewer checks the complete prompt for shortcuts.}
+\linkdown
+\stage{05}{Publish and reconcile.}{Check slot fit, exact matches, lexical and semantic overlap against A/B and Set C. Verify the new IDs, earlier records and answer bindings. Hold failures outside the usable training pool.}
+\vskip9pt
+{\setlength{\fboxsep}{7pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-14pt}{\small\textbf{Example from a pending prompt}\quad German \emph{sechzehn begeisterte Bewohner} becomes English \emph{three enthusiastic residents}. The source says sixteen. Reviewers check that the quantity is the only change in meaning.}}}\par
+\sub{What survived a 30-minute window}
+\note{BBH translation errors only\quad / \quad 06:19--06:49 CET\quad / \quad Bars scaled to generation attempts}
+\vskip5pt
+{\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\textbf{Stage}&\textbf{Count}&\textbf{Share}&\\
+\midrule
+Generation attempts&1,504&100\%&\band{177}{177}\\
+Valid format&876&58.2\%&\band{177}{103.1}\\
+Sent to both reviewers&307&20.4\%&\band{177}{36.1}\\
+Dual approvals&248&16.5\%&\band{177}{29.2}\\
+Kept after blind review&92&6.1\%&\band{177}{10.8}\\
+\bottomrule
+\end{tabular*}\par}
+\vskip5pt
+The pipeline assembled \textbf{25 eligible prompts} using both new and earlier components. One row from an older batch reached publication across all suites. These are counts of activity in the same window, so they cannot measure the final yield of one batch.\par
+\sub{What still prevents a training release}
+Of the 460,081 provisional rows, 452,246 passed scorer checks and 1,752 have separately accepted references. \textbf{\color{warm}6,083 answers remain on hold.} These holds are inside the published count and separate from the 40,273 unfilled slots.\par
+\vskip5pt
+Quality parity with the evaluations remains unproven. Before training, resolve the holds, audit representative samples by task and language, and rerun contamination checks. The planned experiment starts from pre-BenchMax Mimir v1.8. Prior pretraining exposure remains possible.\par
+\foot{Round 223\quad / \quad Answer audit and veto receipt\quad / \quad Throughput window 40\quad / \quad 21 Dec 2026}{2}
+\end{document}
