@@ -19,11 +19,15 @@ class NcclCheckpointShim:
             function.restype = ctypes.c_int
 
     def prepare(self):
-        result = self.prepare_call()
-        if result:
-            raise RuntimeError(f'ncclCheckpointPrepare failed: NCCL status {result}')
+        from .checkpoint_diagnostics import phase
+        with phase("nccl.prepare"):
+            result = self.prepare_call()
+            if result:
+                raise RuntimeError(f'ncclCheckpointPrepare failed: NCCL status {result}')
 
     def restore(self):
-        result = self.restore_call()
-        if result:
-            raise RuntimeError(f'ncclCheckpointRestore failed: NCCL status {result}')
+        from .checkpoint_diagnostics import phase
+        with phase("nccl.restore"):
+            result = self.restore_call()
+            if result:
+                raise RuntimeError(f'ncclCheckpointRestore failed: NCCL status {result}')

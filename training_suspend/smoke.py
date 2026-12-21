@@ -119,6 +119,8 @@ def main():
         from .nccl_shim import NcclCheckpointShim
         NcclCheckpointShim()  # Fail before starting workers if launch configuration is missing.
     gpu_ids = [int(g) for g in args.gpus.split(',')]
+    from .smoke_safety import require_dedicated_gpus
+    require_dedicated_gpus(gpu_ids,CudaBackend('/home/ucloud/miniforge3/envs/cuda-checkpoint-test/bin/cuda-checkpoint'))
     if not gpu_ids or len(set(gpu_ids)) != len(gpu_ids):
         parser.error('GPU IDs must be unique')
     if args.full_size and len(gpu_ids) != 8:

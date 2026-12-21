@@ -95,6 +95,7 @@ class _Slot:
     tainted: bool = False
     clients: dict = field(default_factory=dict)
     capacity: int = 0
+    metrics_sources: list = field(default_factory=list)
 
 
 class _ResidencyLease:
@@ -205,6 +206,18 @@ class SharedServerPool:
             from .ownership import process_owner
             with process_owner(self.plan_dir/'owners'/'servers', gpu=gpu, compatibility_key=key):
                 lease = self.backend.acquire(job, gpu)
+        except subprocess.TimeoutExpired as exc:
+            # A server may take longer than TERM/KILL's bounded waits to
+            # release CUDA resources. Keep its lease fenced; no new client
+            # has run, so this is admission deferral, not an inference failure.
+            # The backend retains its owned process until exit is confirmed.
+            with self._condition:
+                slot.key, slot.provisioning, slot.tainted = None, False, True
+                self._condition.notify_all()
+            raise ServerCapacityTimeout(
+                f"Owned server cleanup/startup still pending on GPU {gpu}; "
+                "new inference was not admitted"
+            ) from exc
         except BaseException:
             with self._condition:
                 slot.key, slot.lease, slot.provisioning = None, None, False
@@ -212,6 +225,8 @@ class SharedServerPool:
             raise
         with self._condition:
             slot.key, slot.lease, slot.provisioning = key, lease, False
+            from .inference_progress import sources
+            slot.metrics_sources = sources(lease)
             slot.tainted = False
             slot.capacity = self.request_capacity(job)
             slot.holders += 1
@@ -227,6 +242,9 @@ class SharedServerPool:
         keys = {g: compatibility_key(job, g) for g in selected}
         with self._condition:
             while True:
+                from .ownership import cancelled, JobCancelled
+                if cancelled():
+                    raise JobCancelled("Evaluation cancelled during GPU admission")
                 if not self._accepting:
                     raise RuntimeError('Shared pool draining for exclusive work')
                 compatible = [(s.holders, gpu, s) for gpu, s in self._slots.items()
@@ -256,7 +274,7 @@ class SharedServerPool:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise ServerCapacityTimeout('No request slot available before deadline')
-                self._condition.wait(remaining)
+                self._condition.wait(min(remaining, 1))
         # Startup never runs in a client-affinity thread or under the admission lock.
         return self._executor.submit(self._provision, job, gpu, keys[gpu]).result()
 
@@ -312,7 +330,7 @@ class SharedServerPool:
                 key=s.key, tainted=s.tainted, clients=len(s.clients),
                 job_ids=sorted(set(s.clients.values())),
                 registered_job_ids=sorted(set(s.clients.values())),
-                capacity=s.capacity, active=None, queued=None)
+                capacity=s.capacity, active=None, queued=None, metrics_sources=s.metrics_sources)
                 for g, s in self._slots.items()}
             totals = dict(active=None, queued=None, capacity=sum(s.capacity for s in self._slots.values()),
                 clients=sum(len(s.clients) for s in self._slots.values()),

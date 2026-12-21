@@ -267,6 +267,21 @@ def read_plan(path: Path) -> list[Job]:
 def write_plan(path: Path, jobs: list[Job]) -> None:
     if plan_database(path) is not None:
         raise ValueError("This plan is SQLite-managed; use database edit/import/export, not a TSV writer")
+    from .progress_policy import normalize_jobs
+    jobs = normalize_jobs(jobs)
+    from .artifact_flow import changed_contracts, require_artifact_flow
+    changed = changed_contracts(read_plan(path), jobs)
+    if changed:
+        require_artifact_flow(jobs, Path.cwd(), changed)
+    _write_plan_snapshot(path, jobs)
+
+
+def _write_plan_snapshot(path: Path, jobs: list[Job]) -> None:
+    """Serialize existing authority without treating historical rows as edits.
+
+    Only database snapshot export and the validated plan writer use this helper.
+    Imports and plan edits must still validate their changed artifact contracts.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     with tmp.open("w", newline="") as f:

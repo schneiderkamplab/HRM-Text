@@ -29,8 +29,19 @@ def process_identity(pid):
 
 
 def spawn(*args, **kwargs):
-    proc = subprocess.Popen(*args, **kwargs)
+    if cancelled():
+        raise JobCancelled('Evaluation cancelled before subprocess launch')
     owner = getattr(_owner, 'value', None)
+    if owner is not None:
+        directory, metadata = owner
+        from training_suspend.protocol import process_identity as full_identity
+        runner = full_identity()
+        environment = dict(os.environ if kwargs.get('env') is None else kwargs['env'])
+        environment.update(HRM_EVAL_OWNER_DIR=str(directory.resolve()),
+            HRM_EVAL_RUNNER_PID=str(runner['pid']), HRM_EVAL_RUNNER_START_TICKS=runner['start_ticks'],
+            HRM_EVAL_RUNNER_BOOT_ID=runner['boot_id'])
+        kwargs['env'] = environment
+    proc = subprocess.Popen(*args, **kwargs)
     if owner is None:
         return proc
     try:
@@ -62,3 +73,33 @@ def spawn(*args, **kwargs):
             proc.kill(); proc.wait(timeout=10)
         raise
     return proc
+
+
+class JobCancelled(RuntimeError):
+    """An exact-token watchdog cancellation; ordinary retry budget is unchanged."""
+
+
+def cancelled():
+    owner = getattr(_owner, 'value', None)
+    if owner is None:
+        return False
+    _, identity = owner
+    path = identity.get('cancel_path')
+    if not path:
+        return False
+    try:
+        request = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return False
+    return request.get('token') == identity.get('token') and request.get('job_id') == identity.get('job_id')
+
+
+def cancel_process(proc):
+    """Stop only this job's exact child tree; never signal shared server monitors."""
+    from training_suspend.protocol import process_identity as identity
+    from .watchdog_recovery import snapshot_tree, terminate_verified
+    if proc.poll() is None:
+        processes = snapshot_tree(identity(proc.pid))
+        terminate_verified(processes, wait_seconds=10)
+        proc.wait(timeout=2)
+    raise JobCancelled('Evaluation cancelled by exact claim token')

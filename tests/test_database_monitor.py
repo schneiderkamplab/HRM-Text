@@ -187,6 +187,21 @@ def test_rich_literal_markup_and_control_characters(tmp_path):
     assert monitor._safe('\x1b[31mhello\nworld')==' [31mhello world'
 
 
+def test_watchdog_recovery_visible_on_narrow_terminal(tmp_path):
+    from rich.console import Console
+    fixture(tmp_path)
+    state=tmp_path/'watchdog';state.mkdir()
+    (tmp_path/'watchdog.json').write_text(json.dumps({'state_dir':str(state)}))
+    (state/'health.json').write_text(json.dumps(dict(updated_at=105,mode='recover',phase='evaluation',
+        last_useful_progress=100,pause={'deadline':3600},incident={'status':'diagnosing','attempts':1},
+        deferred_evaluations=['checkpoint1'])))
+    output=io.StringIO()
+    Console(file=output,width=80).print(monitor.rich_status_renderable(tmp_path,now=105))
+    text=output.getvalue()
+    for value in ('watchdog=recover/evaluation','deadline=3600','attempts=1/2','deferred=1'):
+        assert value in text
+
+
 @pytest.mark.parametrize('width,height', [(100,32), (156,40), (220,70)])
 def test_legacy_layout_fills_terminal_without_clipping(tmp_path,monkeypatch,width,height):
     import os
@@ -229,3 +244,20 @@ def test_adopted_cooperative_training_uses_explicit_control_log(tmp_path):
     assert info['progress']=='step 20/100'
     assert info['eta']=='40s'
     assert info['fraction']==.2
+
+
+def test_distributed_gpu_names_do_not_become_local_gpu_indices(tmp_path):
+    _,snapshot=fixture(tmp_path)
+    snapshot['shared'].update(transport='distributed-direct',local_node='node0',nodes={'node1':{'updated_at':100}},slots={
+        'node0:0':dict(job_ids=['a']), 'node1:0':dict(job_ids=['b'])})
+    snapshot['active_jobs']['a']['gpus']=[]
+    snapshot['active_jobs']['b']['gpus']=[]
+    (tmp_path/'runtime.json').write_text(json.dumps(snapshot))
+    status=monitor.read_status(tmp_path,now=105,gpus=[0])
+    assert set(status['gpus'])=={'node0:0','node1:0'}
+    assert status['gpus']['node1:0']['client_jobs']==['b']
+    assert 'GPUnode1:0' in monitor.render_text(status)
+    from rich.console import Console
+    stream=io.StringIO()
+    Console(file=stream,force_terminal=False,width=180).print(monitor.rich_status_renderable(tmp_path,now=105))
+    assert 'node1:0' in stream.getvalue()

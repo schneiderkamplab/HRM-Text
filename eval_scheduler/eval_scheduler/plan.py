@@ -76,6 +76,7 @@ class PlanConfig:
     euroeval_max_concurrent_calls: int | None = None
     include_average: bool = True
     include_report: bool = True
+    include_european_knowledge: bool = False
     # Long-context evaluation is part of the standard plan. Keep the fields
     # separate so callers can disable a costly subgroup explicitly.
     include_ruler_smoke: bool = False
@@ -246,6 +247,14 @@ def make_plan(config: PlanConfig) -> list[Job]:
     else:
         raise ValueError(f"Unsupported queue order: {config.queue_order}")
 
+    knowledge_suite = Path(__file__).resolve().parents[2] / "config/dfm_evals_european_knowledge.yaml"
+    knowledge_tasks = {}
+    if config.include_european_knowledge:
+        if not config.judge_model or not (config.judge_base_url or config.judge_server_model):
+            raise ValueError("European knowledge evaluations require a configured local facts judge")
+        knowledge_tasks = yaml.safe_load(knowledge_suite.read_text())["sets"]
+        dfm_tasks = [*dfm_tasks, *knowledge_tasks]
+
     euroeval_job_ids: list[str] = []
     euroeval_average_job_ids: list[str] = []
     ifeval_job_ids: list[str] = []
@@ -406,7 +415,7 @@ def make_plan(config: PlanConfig) -> list[Job]:
                 job_metadata = metadata | {
                     "dfm_task_args": [f"max_report_chars={config.govreport_max_report_chars}"]
                 }
-            if task == "generative_talemaader":
+            if task == "generative_talemaader" or task.startswith("first_facts_"):
                 extra: dict[str, object] = {}
                 if config.judge_model:
                     extra["judge_model"] = config.judge_model
@@ -436,6 +445,8 @@ def make_plan(config: PlanConfig) -> list[Job]:
                     initial_batch = config.judged_batch
                 elif config.judged_max_connections is not None:
                     initial_batch = min(initial_batch, max(1, config.judged_max_connections * 4))
+            if task in knowledge_tasks:
+                job_metadata = job_metadata | {"dfm_suite": task, "dfm_single_tasks_config": str(knowledge_suite)}
             job = Job(
                 job_id=job_id("eval", counter),
                 action=Action.EVAL_DFM,
@@ -721,7 +732,8 @@ def make_plan(config: PlanConfig) -> list[Job]:
                 metadata=metadata,
             )
             add(report)
-    return jobs
+    from .progress_policy import normalize_jobs
+    return normalize_jobs(jobs)
 
 
 def plan_path(plan_dir: Path) -> Path:

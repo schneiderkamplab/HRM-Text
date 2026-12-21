@@ -16,6 +16,10 @@ class ClusterProtocolError(RuntimeError):
     pass
 
 
+class ClusterTransportError(ClusterProtocolError):
+    """No authoritative response; retry only token-idempotent operations."""
+
+
 class ClusterService(Protocol):
     def handle(self, method: str, path: str, payload: dict[str, Any]) -> tuple[int, dict[str, Any]]: ...
 
@@ -106,7 +110,9 @@ def start_cluster_server(
     port: int,
     token: str,
 ) -> tuple[ThreadingHTTPServer, Thread]:
-    server = ThreadingHTTPServer((host, port), make_handler(service, token))
+    class BurstHTTPServer(ThreadingHTTPServer):
+        request_queue_size = 256
+    server = BurstHTTPServer((host, port), make_handler(service, token))
     thread = Thread(target=server.serve_forever, name="eval-coordinator-http", daemon=True)
     thread.start()
     return server, thread
@@ -135,10 +141,19 @@ class ClusterClient:
         except HTTPError as exc:
             detail = exc.read().decode(errors="replace")
             raise ClusterProtocolError(f"coordinator returned HTTP {exc.code}: {detail}") from exc
-        except URLError as exc:
-            raise ClusterProtocolError(f"coordinator request failed: {exc}") from exc
+        except (URLError, OSError, TimeoutError) as exc:
+            raise ClusterTransportError(f"coordinator request failed: {exc}") from exc
         if not isinstance(value, dict):
             raise ClusterProtocolError("coordinator returned a non-object response")
-        if "error" in value:
+        # A completed worker claim may carry an execution error alongside its
+        # authoritative exit status. That is not transport/protocol uncertainty.
+        completed_claim = (
+            path in {"/v1/result", "/v1/submit"}
+            and value.get("state") == "done"
+            and type(value.get("status")) is int
+            and bool(value.get("job_id"))
+            and bool(value.get("signature"))
+        )
+        if "error" in value and not completed_claim:
             raise ClusterProtocolError(str(value["error"]))
         return value

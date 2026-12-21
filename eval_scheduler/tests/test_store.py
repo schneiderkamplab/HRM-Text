@@ -259,6 +259,7 @@ def test_ready_and_claim_match_runtime_random_dags(tmp_path):
                 deps_mode=rng.choice(['success','terminal']), status=rng.choice(list(JobStatus))))
         # Each fixture has its own store, since editing imported RUNNING rows is forbidden.
         target=SQLiteJobStore(tmp_path/(str(_)+'.sqlite'));target.import_jobs(jobs)
+        jobs = target.load_jobs()  # Import applies the GPU/publication policy.
         expected=[j.job_id for j in jobs if j.status==JobStatus.PENDING and dependencies_satisfied(j,jobs)]
         assert [j.job_id for j in target.ready_jobs()]==expected
         assert list(target.claim_jobs([j.job_id for j in jobs]))==expected
@@ -412,7 +413,7 @@ def test_40k_bounded_claims_and_shared_status_updates(tmp_path,monkeypatch):
         db.execute('CREATE TEMP TABLE requested(job_id TEXT PRIMARY KEY)')
         sql=module.READY_SQL.format(candidates='requested r CROSS JOIN jobs j',
                                    candidate_filter='j.job_id=r.job_id AND')
-        plan=[r['detail'] for r in db.execute('EXPLAIN QUERY PLAN '+sql,{'limit':-1})]
+        plan=[r['detail'] for r in db.execute('EXPLAIN QUERY PLAN '+sql,{'limit':-1,'now':0})]
         assert any('SEARCH j USING INDEX sqlite_autoindex_jobs_1 (job_id=?)' in p for p in plan)
         assert any('SEARCH d USING COVERING INDEX dependencies_parent (dependency=?)' in p for p in plan)
     print(f'40K jobs: import={imported:.3f}s ready128={ready_seconds:.3f}s '

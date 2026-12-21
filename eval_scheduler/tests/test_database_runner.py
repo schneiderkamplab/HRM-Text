@@ -71,7 +71,9 @@ def test_isolated_train_eval_merge_retry_drain(tmp_path):
             job('next-train', Action.TRAIN_UNTIL_STEP, deps=('merge',))]
     runner, store, pool = setup(tmp_path, jobs, execute)
     assert runner.run() == 'done'
-    assert events == ['train', 'export', 'eval', 'eval', 'merge', 'next-train']
+    assert events[:4] == ['train', 'export', 'eval', 'eval']
+    assert set(events[4:]) == {'merge', 'next-train'}
+    assert store.load_jobs()[-1].deps == ('eval',)
     assert all(j.status == JobStatus.DONE for j in store.load_jobs())
     assert store.load_jobs()[2].attempt == 1
     assert runner.cpu_budget.available_cores == runner.cpu_budget.capacity
@@ -298,7 +300,9 @@ def test_admin_lock_waits_then_dispatches(tmp_path):
     thread.start()
     try:
         deadline = time.monotonic()+3
-        while not runner.snapshot_path.exists() and time.monotonic() < deadline:
+        while time.monotonic() < deadline:
+            if runner.snapshot_path.exists() and json.loads(runner.snapshot_path.read_text())['phase']=='admin_locked':
+                break
             time.sleep(.01)
         snapshot = json.loads(runner.snapshot_path.read_text())
         assert snapshot['phase'] == 'admin_locked'
@@ -436,11 +440,12 @@ def test_idle_wait_exports_backup_tsv_and_dirty_snapshot_not_plan(tmp_path, monk
     assert not thread.is_alive()
 
 
-def test_cpu_publication_dispatches_while_training_is_active(tmp_path):
+@pytest.mark.parametrize('exclusive_action', [Action.TRAIN_UNTIL_STEP, Action.EXPORT_HF])
+def test_cpu_publication_dispatches_while_training_is_active(tmp_path, exclusive_action):
     trained = threading.Event()
     published = threading.Event()
     def execute(j, *args):
-        if j.action == Action.TRAIN_UNTIL_STEP:
+        if j.action == exclusive_action:
             trained.set()
             assert published.wait(5), 'CPU publication starved behind training'
         else:
@@ -448,7 +453,7 @@ def test_cpu_publication_dispatches_while_training_is_active(tmp_path):
             published.set()
         return 0
     runner, store, pool = setup(tmp_path, [
-        job('train', Action.TRAIN_UNTIL_STEP),
+        job('train', exclusive_action),
         job('publish', Action.EXPORT_DFM_RESULTS),
     ], execute)
     assert runner.run() == 'done'
@@ -477,7 +482,7 @@ def test_same_run_publishers_do_not_starve_gpu_clients(tmp_path):
                 active -= 1
         return 0
 
-    jobs = [job(f'publish-{i}', metadata={
+    jobs = [job(f'publish-{i}', Action.AVERAGE, metadata={
         'log_wandb': True, 'wandb_project': 'test', 'wandb_run_id': 'same-run'})
         for i in range(8)]
     jobs.append(job('inference', Action.EVAL_DFM))
@@ -485,3 +490,54 @@ def test_same_run_publishers_do_not_starve_gpu_clients(tmp_path):
     assert runner.run() == 'done'
     assert peak == 1
     assert all(j.status == JobStatus.DONE for j in store.load_jobs())
+
+
+@pytest.mark.parametrize('nonwriter', [Action.EXPORT_DFM_RESULTS, Action.TERMINAL_BARRIER, Action.REPORT])
+def test_nonwriters_with_wandb_metadata_do_not_wait_for_writer(tmp_path, nonwriter):
+    finished = threading.Event()
+    metadata = {'log_wandb': True, 'wandb_project': 'test', 'wandb_run_id': 'same-run'}
+    def execute(j, *args):
+        if j.job_id == 'writer':
+            assert finished.wait(3), 'Nonwriter blocked behind unrelated publication'
+        elif j.job_id == 'inference':
+            finished.set()
+        return 0
+    jobs = [job('writer', Action.AVERAGE, metadata=metadata),
+            job('nonwriter', nonwriter, metadata=metadata),
+            job('inference', Action.EVAL_DFM, deps=('nonwriter',))]
+    runner, store, _ = setup(tmp_path, jobs, execute)
+    assert runner.run() == 'done'
+    assert all(j.status == JobStatus.DONE for j in store.load_jobs())
+
+
+def test_hf_export_does_not_wait_for_active_cpu_publisher(tmp_path):
+    publishing = threading.Event()
+    exported = threading.Event()
+    def execute(j, *args):
+        if j.job_id == 'publisher':
+            publishing.set()
+            assert exported.wait(5), 'HF export blocked behind CPU publisher'
+        elif j.job_id == 'checkpoint':
+            assert publishing.wait(5)
+        else:
+            exported.set()
+        return 0
+    runner, store, _ = setup(tmp_path, [
+        job('publisher', Action.MERGE_DFM),
+        job('checkpoint', Action.WAIT_CHECKPOINT),
+        job('export', Action.EXPORT_HF, deps=('checkpoint',)),
+    ], execute)
+    assert runner.run() == 'done'
+    assert all(j.status == JobStatus.DONE for j in store.load_jobs())
+
+
+def test_missing_pinned_inputs_fail_once_before_gpu_execution(tmp_path, monkeypatch):
+    from eval_scheduler import preflight
+    monkeypatch.setattr(preflight, 'check_dfm_task_sources', lambda job: ['missing pinned dataset'])
+    called = []
+    runner, store, _ = setup(tmp_path, [job('bad-data', Action.EVAL_DFM, max_retries=5)],
+                             lambda *args: called.append(args) or 0)
+    runner.run()
+    assert called == []
+    assert store.load_jobs()[0].status == JobStatus.FAILED
+    assert store.load_jobs()[0].attempt == 0

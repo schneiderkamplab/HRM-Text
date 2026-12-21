@@ -5,7 +5,7 @@ from pathlib import Path
 import time
 import uuid
 
-from .protocol import atomic_write, claim, process_identity, steps, wait_json
+from .protocol import atomic_write, claim, process_identity, steps, wait_json, rank_receipt
 
 
 class SuspendHook:
@@ -22,8 +22,14 @@ class SuspendHook:
         self.distributed = dist.is_initialized()
         self.rank = dist.get_rank() if self.distributed else 0
         self.world = dist.get_world_size() if self.distributed else 1
-        if int(os.environ.get('LOCAL_WORLD_SIZE', self.world)) != self.world:
-            raise ValueError('Experimental suspension supports one node only')
+        self.local_world = int(os.environ.get('LOCAL_WORLD_SIZE', self.world))
+        self.multinode = self.local_world != self.world
+        if self.local_world < 1 or self.world % self.local_world:
+            raise ValueError('Invalid fixed-membership local/world sizes')
+        if self.multinode and os.environ.get('TRAINING_SUSPEND_MULTINODE') != '1':
+            raise ValueError('Multi-node suspension requires explicit TRAINING_SUSPEND_MULTINODE=1')
+        if self.multinode and device.type == 'cuda' and self.nccl_shim is None:
+            raise ValueError('Multi-node CUDA suspension requires the NCCL checkpoint shim')
         self.queue = steps(initial_steps)
         self.consumed = set()
         self.poll_steps, self.wait_seconds = poll_steps, wait_seconds
@@ -44,14 +50,18 @@ class SuspendHook:
         if self.distributed:
             ranks = [None] * self.world
             dist.all_gather_object(ranks, self.identity)
-        if len({r['host'] for r in ranks}) != 1:
+        hosts = {r['host'] for r in ranks}
+        if not self.multinode and len(hosts) != 1:
             raise ValueError('Ranks must be on one host')
-        if device.type == 'cuda' and len({tuple(r['cuda_job']) for r in ranks}) != 1:
-            raise ValueError('Ranks did not inherit the same CUDA checkpoint job')
+        if self.multinode and (len(hosts) * self.local_world != self.world or
+                              any(sum(r['host'] == h for r in ranks) != self.local_world for h in hosts)):
+            raise ValueError('Multi-node host membership does not match local/world sizes')
+        if device.type == 'cuda' and any(len({tuple(r['cuda_job']) for r in ranks if r['host'] == h}) != 1 for h in hosts):
+            raise ValueError('Local ranks did not inherit the same CUDA checkpoint job')
         self.ranks = ranks
         if self.rank == 0:
             atomic_write(self.root / 'launch.json', {"job_id": self.job_id, "ranks": ranks,
-                         "device": device.type, "initial_steps": self.queue})
+                         "device": device.type, "initial_steps": self.queue, "multinode": self.multinode, "session_id": os.environ.get("TRAINING_SUSPEND_SESSION_ID")})
             self.save_queue()
             print(f'[suspend] control_dir={self.root}', flush=True)
         self.barrier()
@@ -110,22 +120,22 @@ class SuspendHook:
             self.torch.cuda.synchronize(self.device)
         if self.nccl_shim:
             self.nccl_shim.prepare()
-        atomic_write(generation / f'ready.{os.getpid()}.json', token | self.identity)
+        atomic_write(generation / (rank_receipt('ready', self.identity, self.multinode) + '.json'), token | self.identity)
         if self.rank == 0:
             for rank in self.ranks:
-                wait_json(generation / f"ready.{rank['pid']}.json", token, self.wait_seconds, 300)
+                wait_json(generation / (rank_receipt('ready', rank, self.multinode) + '.json'), token, self.wait_seconds, 300)
             self.save_queue()
             atomic_write(self.root / 'suspend_ready.json', token | {"ranks": self.ranks,
                          "checkpoint": str(checkpoint), "requested_steps": due,
                          "ready_at": time.time()})
             print(f'[suspend] ready step={step} generation={self.generation}', flush=True)
-        resume = generation / f'resume.{os.getpid()}'
+        resume = generation / rank_receipt('resume', self.identity, self.multinode)
         while True:
             receipt = wait_json(resume, token, self.wait_seconds)
-            if receipt.get('start_ticks') == self.identity['start_ticks']:
+            if receipt.get('start_ticks') == self.identity['start_ticks'] and (not self.multinode or all(receipt.get(k) == self.identity[k] for k in ('host','boot_id','rank'))):
                 break
             time.sleep(self.wait_seconds)
-        resume.rename(generation / f'resume.{os.getpid()}.consumed')
+        resume.rename(resume.with_name(resume.name + '.consumed'))
         if self.nccl_shim:
             self.nccl_shim.restore()
         self.barrier()

@@ -32,6 +32,8 @@ def completion_updates(job, status):
     """Match legacy Runner return-code retry accounting, including STOP_STATUS."""
     if status == 0:
         return {'status': JobStatus.DONE}
+    if status == 124 and job.action in CLIENTS:
+        return {'status': JobStatus.FAILED, 'attempt': job.attempt + 1}
     if status == runtime.STOP_STATUS:
         return {'status': JobStatus.PENDING}
     attempt = job.attempt + 1
@@ -68,6 +70,12 @@ class DatabaseRunner:
         self._active = {}
         self._snapshot_dirty = False
         self._last_backup = 0.
+        from training_suspend.protocol import process_identity
+        self._process_identity = process_identity()
+        from .recovery_processes import ancestor_identities
+        self._ancestor_identities = ancestor_identities(self._process_identity)
+        self._startup_progress = {}
+        self._admission_wait = None
 
     def _backup(self, force=False):
         if force or time.monotonic() - self._last_backup >= 60:
@@ -88,9 +96,17 @@ class DatabaseRunner:
         if not force and time.monotonic()-self._last_snapshot < self.snapshot_interval:
             return
         shared = self.shared_pool.snapshot_state()
-        active = dict(self._active)
-        document = dict(schema_version=1, database=str(self.store.path), updated_at=time.time(),
-                        pid=os.getpid(), phase=phase, dispatch_locked=self.store.get_admin_lock(),
+        active = {k: dict(v) for k,v in self._active.items()}
+        if shared.get('transport') == 'distributed-direct':
+            for entry in active.values():
+                if entry['action'] == str(Action.TRAIN_UNTIL_STEP):
+                    entry['gpus'] = list(shared['slots'])
+                else:
+                    entry['gpus'] = [f"{shared['local_node']}:{g}" for g in entry['gpus']]
+        document = dict(schema_version=1, watchdog_protocol=1, cooperative_handoff=True, database=str(self.store.path), updated_at=time.time(),
+                        pid=os.getpid(), process_identity=self._process_identity, ancestor_identities=self._ancestor_identities,
+                        phase=phase, dispatch_locked=self.store.get_admin_lock(),
+                        startup_progress=dict(self._startup_progress),admission_wait=self._admission_wait,
                         active_jobs=active, cpu=self.cpu_budget.snapshot(), shared=shared,
                         training=next((dict(job_id=k, gpus=v['gpus']) for k,v in active.items()
                                        if v['action'] == str(Action.TRAIN_UNTIL_STEP)), {}))
@@ -119,10 +135,36 @@ class DatabaseRunner:
         self.plan_dir.mkdir(parents=True, exist_ok=True)
         runtime.stop_request_path(self.plan_dir).write_text('{"source":"database_runner"}\n')
 
+    def request_recovery_handoff(self):
+        """Cooperative coordinator-only exit, authorized by an exact owned fence.
+
+        Do not run thread-pool/server cleanup: surviving trainer and workers are
+        reconciled by the journaled recovery owner. No user stop file is created.
+        """
+        from training_suspend.protocol import read_json, atomic_write
+        import sqlite3
+        if self.stopping():
+            return False
+        try:
+            request = read_json(self.plan_dir/'recovery-exit.json')
+            if request['runner'] != self._process_identity:
+                return False
+            with self.store._transaction() as db:
+                fence = db.execute('SELECT owner FROM watchdog_fence WHERE singleton=1').fetchone()
+                if not fence or fence[0] != request['owner']:
+                    return False
+                if not db.execute('SELECT locked FROM administration WHERE singleton=1').fetchone()[0]:
+                    return False
+            atomic_write(self.plan_dir/'recovery-exit.ack.json', request)
+        except (OSError, ValueError, KeyError, sqlite3.Error):
+            return False
+        os._exit(75)
+
     def stopping(self):
         return self._stop.is_set() or runtime.stop_requested(self.plan_dir)
 
     def _headroom(self, job, gpus):
+        self._admission_wait=None
         minimum = int(job.metadata.get('min_gpu_free_mib') or 0)
         if minimum <= 0:
             return True
@@ -130,6 +172,8 @@ class DatabaseRunner:
             free, _, _ = runtime.gpu_snapshot(gpu)
             try:
                 if int(free) < minimum:
+                    self._admission_wait=dict(reason='insufficient_gpu_headroom',job_id=job.job_id,
+                        gpu=gpu,free_mib=int(free),required_mib=minimum,checked_at=time.time())
                     return False
             except (TypeError, ValueError):
                 return False
@@ -160,18 +204,36 @@ class DatabaseRunner:
             self._cores(job)
 
     def _execute(self, claim, lease):
+        from .deadline import is_deferred, EVALUATION
+        from .ownership import JobCancelled
         job = self.shared_pool.configured_job(claim.job) if claim.job.action in CLIENTS else claim.job
+        if job.action in EVALUATION and is_deferred(self.store, job.job_id):
+            return {"status": JobStatus.FAILED}
         gpu = self.gpus[0] if job.action in CLIENTS | EXCLUSIVE and job.requires_gpu else None
         allocated = self.gpus if job.action in ALL_GPU else ((gpu,) if gpu is not None else ())
         self.event(f'START {job.job_id} token_{claim.token} attempt_{job.attempt + 1}')
         try:
+            from .preflight import check_dfm_task_sources
+            issues = check_dfm_task_sources(job)
+            if issues:
+                self.event(f'INPUT_ERROR {job.job_id} {issues}')
+                # Deterministic missing input: fail once, before a GPU lease.
+                return {'status': JobStatus.FAILED}
             with process_owner(self.plan_dir/'owners'/'jobs'/claim.token,
-                               job_id=job.job_id, token=claim.token), \
+                               job_id=job.job_id, token=claim.token,
+                               cancel_path=str(self.plan_dir/"watchdog-cancel"/(claim.token+".json"))
+                               if job.action in EVALUATION else None), \
                  (runtime.client_cpu_lease(self.cpu_budget, lease) if lease is not None else nullcontext()):
-                status = self.execute(job, gpu, self.shared_pool, allocated)
+                if job.action in CLIENTS and hasattr(self.shared_pool, 'execute_client'):
+                    status = self.shared_pool.execute_client(job, claim.token)
+                else:
+                    status = self.execute(job, gpu, self.shared_pool, allocated)
+        except JobCancelled as exc:
+            self.event(f"CANCEL {job.job_id} {exc}")
+            return {"status": JobStatus.FAILED}
         except ServerCapacityTimeout as exc:
             self.event(f'DEFER {job.job_id} {exc}')
-            return {'status': JobStatus.PENDING}
+            return {'status': JobStatus.FAILED if is_deferred(self.store, job.job_id) else JobStatus.PENDING}
         except runtime.SchedulerError as exc:
             self.event(f'ERROR {job.job_id} {exc}')
             status = 72
@@ -179,6 +241,16 @@ class DatabaseRunner:
             # Legacy uncaught worker exceptions fail immediately, not retries.
             self.event(f'RUN_EXCEPTION {job.job_id} {type(exc).__name__}: {exc}')
             return {'status': JobStatus.FAILED}
+        if status == 0 and job.action == Action.TRAIN_UNTIL_STEP:
+            try:
+                from .evaluation_pause import record_handoff
+                record_handoff(job)
+            except (OSError, ValueError, KeyError, RuntimeError) as exc:
+                # Telemetry failure must not turn a completed training boundary
+                # into a failed ancestor. Watchdog diagnoses missing clocks.
+                self.event(f'PAUSE_RECORD_UNAVAILABLE {job.job_id} {exc}')
+        if status != 0 and job.action in EVALUATION and is_deferred(self.store, job.job_id):
+            return {"status": JobStatus.FAILED}
         return completion_updates(job, status)
 
     def _claim(self, job):
@@ -196,11 +268,7 @@ class DatabaseRunner:
     def _dispatch_batch(self, ready, executor, futures):
         """Reserve local resources, then perform one token-fenced DB claim."""
         reserved, claims, submitted = [], {}, set()
-        def publication_key(job):
-            md = job.metadata
-            if md.get('log_wandb') and md.get('wandb_run_id'):
-                return (md.get('wandb_project'), md['wandb_run_id'])
-            return None
+        from .publication_retry import publication_key
         # Writers serialize on an interprocess run lock. Do not allocate CPU
         # leases to a queue of processes that can only wait for that same lock.
         publishers = {publication_key(claim.job) for claim, _, kind in futures.values()
@@ -266,10 +334,13 @@ class DatabaseRunner:
         lock_path = Path(str(self.store.path)+'.runner.lock')
         with lock_path.open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self._startup_progress = dict(loaded_jobs=0, validated_jobs=0)
+            self._snapshot('loading_plan',force=True)
             jobs = self.store.load_jobs()
-            if any(j.status == JobStatus.RUNNING for j in jobs):
-                raise RuntimeError('Unreconciled running claims: explicit owner recovery required')
-            added = self.store.split_postprocessing()
+            self._startup_progress['loaded_jobs'] = len(jobs)
+            from .watchdog_recovery import reattachment_claims
+            self._reattach = reattachment_claims(self.store, self.plan_dir, jobs)
+            added = 0 if self._reattach else self.store.split_postprocessing()
             if added:
                 self.event(f'SPLIT_POSTPROCESSING added_{added}')
                 self._snapshot_dirty = True
@@ -277,12 +348,16 @@ class DatabaseRunner:
             for job in jobs:
                 if job.status == JobStatus.PENDING:
                     self._validate(job)
+                    self._startup_progress['validated_jobs'] += 1
+                    self._snapshot('validating_plan')
             if self._prepare_environments and not self.stopping():
                 from .environments import sync_project_environments
                 sync_project_environments(jobs, self.plan_dir)
             return self._run_locked()
 
     def _run_locked(self):
+        if self.stopping():
+            return 'stopped'
         futures = {}
         exclusive_active = False
         pool_drained = False
@@ -291,6 +366,13 @@ class DatabaseRunner:
         result = 'failed'
         try:
             with ThreadPoolExecutor(max_workers=workers, thread_name_prefix='database-job') as executor:
+                for claim in getattr(self, '_reattach', []):
+                    self.shared_pool.close_all()
+                    pool_drained = exclusive_active = True
+                    future = executor.submit(self._execute, claim, None)
+                    futures[future] = (claim, None, 'exclusive')
+                    self._track(claim, None, 'exclusive')
+                    self.event(f'REATTACH {claim.job.job_id} token_{claim.token}')
                 try:
                     while True:
                         for future in [f for f in futures if f.done()]:
@@ -321,7 +403,7 @@ class DatabaseRunner:
                         elif exclusive_active:
                             # Training owns the GPUs, not the CPU publication lane.
                             # Do not overlap other exclusive actions (export/teardown).
-                            if any(kind == 'exclusive' and claim.job.action == Action.TRAIN_UNTIL_STEP
+                            if any(kind == 'exclusive'
                                    for claim, _, kind in futures.values()):
                                 self._dispatch_batch([
                                     job for job in self.store.ready_jobs()
@@ -340,7 +422,6 @@ class DatabaseRunner:
                             busy = any(
                                 kind != 'wait' and not (
                                     exclusive is not None
-                                    and exclusive.action == Action.TRAIN_UNTIL_STEP
                                     and kind == 'cpu'
                                     and not claim.job.requires_gpu
                                 )
@@ -368,6 +449,10 @@ class DatabaseRunner:
                                 self._dispatch_batch(ready, executor, futures)
                             if not futures and not ready:
                                 if self.store.get_admin_lock():
+                                    continue
+                                retry_at=self.store.next_publication_retry()
+                                if retry_at is not None:
+                                    time.sleep(min(1,max(0,retry_at-time.time())))
                                     continue
                                 remaining = [j for j in self.store.load_jobs() if j.status in (JobStatus.PENDING, JobStatus.RUNNING)]
                                 result = 'blocked' if remaining else 'done'

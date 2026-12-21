@@ -26,6 +26,7 @@ from .cluster_runtime import ClusterCoordinator, ClusterWorker, install_signal_h
 from .locking import PlanLock
 from .model import Action, Job, JobStatus, plan_database, read_plan, write_plan
 from .database_cli import database_app
+from .watchdog_cli import watchdog_app
 from .monitor import rich_status_renderable, rich_watch, status_text, watch
 from .plan import (
     PlanConfig,
@@ -43,6 +44,7 @@ cluster_app = typer.Typer(help="Run and operate a fixed-membership multi-node sc
 app.add_typer(plan_app, name="plan")
 app.add_typer(cluster_app, name="cluster")
 app.add_typer(database_app, name="database")
+app.add_typer(watchdog_app, name="watchdog")
 
 
 def parse_gpus(value: str) -> list[int]:
@@ -130,6 +132,7 @@ def create_plan(
     euroeval_max_concurrent_calls: int | None = typer.Option(None, help="Override EuroEval/LiteLLM max_concurrent_calls."),
     include_average: bool = typer.Option(True, help="Add a headline-average row after merges."),
     include_report: bool = typer.Option(True, help="Add a docs report row after averages."),
+    include_european_knowledge: bool = typer.Option(False, help="Include every EU-MMLU and 50 First Facts locale."),
     include_ruler_smoke: bool = typer.Option(False, help="Include the legacy 4K RULER smoke row."),
     include_ruler_8k: bool = typer.Option(False, help="Include the 416-example, 13-variant 8K RULER suite."),
     include_govreport_long: bool = typer.Option(True, help="Include the 8K GovReport long-document evaluation."),
@@ -208,6 +211,7 @@ def create_plan(
         euroeval_max_concurrent_calls=euroeval_max_concurrent_calls,
         include_average=include_average,
         include_report=include_report,
+        include_european_knowledge=include_european_knowledge,
         include_ruler_smoke=include_ruler_smoke,
         include_ruler_8k=include_ruler_8k,
         include_govreport_long=include_govreport_long,
@@ -271,6 +275,7 @@ def create_external_plan(
     include_average: bool = typer.Option(True, help="Add a headline-average row after merges."),
     include_report: bool = typer.Option(False, help="Add docs report row; off by default for external baselines."),
     log_wandb: bool = typer.Option(True, help="Log merged metrics and averages to W&B."),
+    include_european_knowledge: bool = typer.Option(False, help="Include every EU-MMLU and 50 First Facts locale."),
     judge_model: str | None = typer.Option(None, help="Judge model for judged dfm-evals tasks."),
     judge_base_url: str | None = typer.Option(None, help="Judge base URL for judged dfm-evals tasks."),
     judge_server_model: str | None = typer.Option(None, help="Start one local Transformers judge server per judged DFM job from this model."),
@@ -298,6 +303,7 @@ def create_external_plan(
         wandb_run_name=wandb_run_name,
         model_prefix=served_model_name,
         run_euroeval=run_euroeval,
+        include_european_knowledge=include_european_knowledge,
         standard_config=standard_config,
         queue_order=queue_order,
         dfm_ifeval_shards=dfm_ifeval_shards,
@@ -805,6 +811,7 @@ def run(
         help="Demand-start and reuse compatible vLLM servers on each GPU.",
     ),
     backend: str = typer.Option("tsv", help="tsv (legacy) or sqlite (request-shared, opt-in)."),
+    eval_worker_config: Path | None = typer.Option(None, help="Authenticated remote eval workers for the SQLite coordinator."),
     cpu_cores: int = typer.Option(256, min=1, help="Node CPU budget, capped by process affinity."),
     reserve_cores: int = typer.Option(8, min=0, help="CPUs reserved for model servers."),
     client_cpu_cores: int = typer.Option(2, min=1, help="Default CPU lease per client; metadata cpu_cores overrides."),
@@ -832,6 +839,15 @@ def run(
         pool = SharedServerPool(plan_dir, parse_gpus(gpus), event=typer.echo,
                                 max_requests_per_gpu=server_concurrency,
                                 server_affinity=affinity)
+        if eval_worker_config is not None:
+            from .distributed_pool import DistributedServerPool, RemoteEvalNode
+            from .cluster_protocol import ClusterClient, read_cluster_token
+            config = json.loads(eval_worker_config.read_text())
+            remotes = [RemoteEvalNode(w['node_id'], ClusterClient(w['url'], read_cluster_token(Path(w['token_file']))),
+                                     config['owner']) for w in config['workers']]
+            if not remotes:
+                raise typer.BadParameter('Worker config must contain at least one remote node')
+            pool = DistributedServerPool(pool, remotes, node_id=config['local_node'])
         runner = DatabaseRunner(plan_dir, SQLiteJobStore(database), parse_gpus(gpus), pool,
                                 cpu_budget=budget, max_clients=max_clients,
                                 client_cpu_cores=client_cpu_cores, event=typer.echo)
@@ -841,6 +857,7 @@ def run(
         try:
             for signum in (signal.SIGINT, signal.SIGTERM):
                 previous[signum] = signal.signal(signum, request_stop)
+            previous[signal.SIGUSR1] = signal.signal(signal.SIGUSR1, lambda *_: runner.request_recovery_handoff())
             result = runner.run()
             runner.store.export_tsv(plan_dir / "plan.snapshot.tsv")
             typer.echo(f"database_runner\t{result}")
@@ -849,6 +866,8 @@ def run(
                 signal.signal(signum, handler)
             pool.shutdown()
         return
+    if eval_worker_config is not None:
+        raise typer.BadParameter("Remote eval workers require --backend sqlite")
     Runner(
         plan_dir,
         parse_gpus(gpus),

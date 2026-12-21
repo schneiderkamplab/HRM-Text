@@ -63,6 +63,8 @@ class Controller:
 
     def ready(self):
         launch = read_json(self.root / 'launch.json')
+        if launch.get('multinode'):
+            raise RuntimeError('Use the multi-node controller for this launch')
         ready = read_json(self.root / 'suspend_ready.json')
         if launch['job_id'] != ready['job_id'] or launch['ranks'] != ready['ranks']:
             raise RuntimeError('Readiness does not match launch')

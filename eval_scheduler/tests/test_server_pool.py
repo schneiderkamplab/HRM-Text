@@ -277,3 +277,31 @@ class VLLMServerPoolTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_standard_preparation_cleanup_on_failed_admission(tmp_path, monkeypatch):
+    from io import BytesIO
+    import pytest
+    from eval_scheduler import runtime
+    from eval_scheduler.shared_pool import SharedServerPool, ServerCapacityTimeout
+
+    job = make_job()
+    job = job.with_updates(log_dir=str(tmp_path), metadata={
+        **job.metadata, "external_model": True, "standard_config": "config.yaml",
+    })
+    client = MagicMock(stdin=BytesIO())
+    client.poll.return_value = None
+    spawn = MagicMock(return_value=client)
+    monkeypatch.setattr(runtime, "spawn", spawn)
+
+    def fail(*args, **kwargs):
+        assert spawn.call_args.kwargs["env"]["HRM_EVAL_ENDPOINT_STDIN"] == "1"
+        assert spawn.call_args.kwargs["env"]["CUDA_VISIBLE_DEVICES"] == ""
+        assert not client.stdin.closed
+        raise ServerCapacityTimeout("no admission")
+
+    monkeypatch.setattr(runtime, "run_with_vllm_server", fail)
+    with pytest.raises(ServerCapacityTimeout):
+        run_standard_openai(job, 0, 8, MagicMock(spec=SharedServerPool))
+    assert client.stdin.closed
+    client.terminate.assert_called_once()

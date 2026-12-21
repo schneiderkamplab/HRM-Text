@@ -42,16 +42,23 @@ If new information contradicts an existing page, do not silently overwrite it. M
   training). CPU exports, merges, averages, reports and W&B sync continue
   alongside training and must not gate it. Never anchor gates
   on barrier/teardown rows (vacuous-cascade poisoning).
+- **Mandatory GPU-progress policy (2026-11-19)**: every new/edited plan must
+  use `eval_scheduler.progress_policy.normalize_jobs`. Store imports, edits,
+  and TSV writes enforce it; graph validation rejects publication gates.
+  Apply it on both nodes, preserve real checkpoint/model/judge-input
+  dependencies, and never bypass an explicit user pause. CPU publication
+  continues independently of training and other GPU work.
 - **Audit every row before launch**: all metadata/config paths must exist
   on this machine, data and code deps available, EOCD patch present. Known
   trap: configs authored under `/work/mimir/*` (machine gone) — everything
   lives under `/work/dfm/*` here; the DB is clean but several
   `config/*.yaml|json` files still need the rewrite.
-- **Data that never transferred**: the six-language DaLA recovery data and
-  the dfm13 `dala-baseline-delta`/`remaining21` groups are gone with mimir —
-  those dala suites are skipped in the DB (merges/averages terminalized;
-  average scripts tolerate missing inputs). dfm14-based dala suites work
-  after the vendored-source remap.
+- **DaLA source recovery (2026-11-19)** supersedes the earlier claim that
+  six-language recovery and dfm13 baseline/remaining21 sources were gone.
+  Their pinned files exist on the source node; 326 runtime dependencies are
+  now verified on Mimir, reusing 224 and transferring 102. Use the remapped
+  manifests and nested-input preflight; do not skip tasks based on that old
+  claim. Historical skips/failures remain historical evidence.
 - **Train rows can be cascade-failed** by killing a wrongly-dispatched
   trainer; re-verify every train row is `pending` before relying on a
   terminal gate.
@@ -81,6 +88,7 @@ If new information contradicts an existing page, do not silently overwrite it. M
   not consume the CPU leases needed by GPU clients. See [training continuity](wiki/pages/training-continuity.md).
 - Dedicated generator-only evaluation uses `vllm_gpu_memory_utilization=0.95` and calibrated task batches. Co-located judge tasks retain `0.85` for the generator plus their 16 GiB judge reserve; never allocate 0.95 plus a judge on the same GPU. Reduced utilization for temporary GPU co-tenancy is a one-off override, never a new plan default.
 - **Validate the combined memory budget before dispatch**: generator allocation + judge reserve + other resident allocations must fit actual GPU capacity with headroom. Never apply a utilization override indiscriminately to paired and unpaired jobs. An impossible budget is a configuration error, not transient occupancy; do not repeatedly defer it.
+- **CUDA checkpoint fault tests require dedicated hardware (2026-11-19)**: never run CUDA offload/restore smoke tests alongside a live production trainer, including an offloaded trainer. Free GPU memory is insufficient isolation. A two-GPU smoke on GPUs 6/7 caused concurrent CUDA launch failures in Ouro; use the guards in `training_suspend.smoke_safety` and see [the incident](wiki/pages/weekend-watchdog.md#cuda-test-incident-and-recovery-2026-11-19).
 - **Verify progress after every eval handoff or resource change**: server health alone is insufficient. Check live requests/completed examples, GPU activity and scheduler progress. If runnable work makes no progress for five minutes, investigate immediately; do not wait for the user or keep quoting the old ETA. Preserve explicit user pauses and never restore training onto occupied GPUs. See [stall prevention](wiki/pages/training-continuity.md#evaluation-memory-and-stall-prevention-2026-11-10).
 - Launch detached with `setsid` so the runner survives shell timeouts.
 

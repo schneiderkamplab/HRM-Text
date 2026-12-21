@@ -2,7 +2,7 @@
   "node_id": "node2",
   "ssh": {
     "host": "ssh.cloud.sdu.dk",
-    "port": 2740,
+    "port": 2645,
     "user": "ucloud",
     "ed25519_fingerprint": "SHA256:XbZvj6OCPyJRByMzQYuRazuqGYzQQvMGI3WVSPam2tw"
   },

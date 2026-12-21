@@ -42,6 +42,24 @@ def verified_checkpoint(ready):
 
 def restart_command(command, root, ready):
     directory, tag = verified_checkpoint(ready)
+    managed=Path(root)/'managed.json'
+    if managed.exists():
+        control=Path(read_json(managed)['supervisor_root'])
+        policy=control/'watchdog-policy.json'
+        if policy.exists() and read_json(policy).get('enabled'):
+            from .recovery_requests import prepare_bounded
+            from .recovery import revalidate_proof
+            import hashlib
+            incident='fallback'+hashlib.sha256(f"{control}:{ready['step']}".encode()).hexdigest()[:24]
+            owner=read_json(control/'supervisor.json')
+            request=dict(supervisor=owner['owner'],launcher=owner['launcher'],
+                incident=incident,observed_step=ready['step'],exact_tag=tag)
+            proof_dir=control/'fallback-proofs';proof_dir.mkdir(exist_ok=True)
+            request_path=proof_dir/(incident+'-request.json')
+            atomic_write(request_path,request)
+            proof=prepare_bounded(control,request_path,proof_dir/(incident+'.json'))
+            revalidate_proof(control,proof)
+            directory,tag=Path(proof['checkpoint_root']),proof['tag']
     queue = read_json(root / 'queue.json')
     if queue['job_id'] != ready['job_id']:
         raise RuntimeError('Queue identity mismatch')
@@ -55,6 +73,33 @@ def restart_command(command, root, ready):
         'resume_step': 'null', 'resume_epoch': 'null', 'resume_batch_in_epoch': 'null',
         'reset_ema_on_resume': 'false', 'suspend_after_steps': str(remaining).replace(' ', ''),
     })
+
+
+def fallback_user_held(root,active,ready):
+    if (root/'stop.request').exists() or (active/'hold').exists():return True
+    hold=root/'hold'
+    if not hold.exists():return False
+    if hold.read_text()!='scheduler owns evaluation interval\n':return True
+    owner=root/'hold.owner.json'
+    if not owner.exists():return True
+    record=read_json(owner)
+    return not (record.get('kind')=='scheduler_evaluation' and record.get('active')==str(active)
+                and matches(record,ready))
+
+
+def fallback_admitted(root,step,now=None):
+    policy=root/'watchdog-policy.json'
+    if not policy.exists() or not read_json(policy).get('enabled'):return True
+    path=root/'fallback-budget.json';ledger=read_json(path) if path.exists() else {}
+    budget=ledger.setdefault(str(step),dict(attempts=0,last_attempt=None))
+    timestamp=time.time() if now is None else now
+    if budget['attempts']>=2:
+        atomic_write(root/'disk-fallback-blocked.json',dict(reason='fallback attempts exhausted',step=step))
+        return False
+    if budget['last_attempt'] is not None and timestamp-budget['last_attempt']<120:return False
+    budget.update(attempts=budget['attempts']+1,last_attempt=timestamp)
+    atomic_write(path,ledger)
+    return True
 
 
 def remember_owned(proc):
@@ -140,15 +185,45 @@ def wait_for_gpus(backend, selected, minimum, root, interval, peers=()):
         time.sleep(interval)
 
 
+class ControllerDrainError(RuntimeError):
+    """A surviving restore helper prohibits disk fallback or another controller."""
+
+
+def run_restore_controller(argv,timeout):
+    proc=subprocess.Popen(argv,start_new_session=True)
+    try:proc.launch_identity=process_identity(proc.pid)
+    except (OSError,RuntimeError) as error:
+        proc.poll()
+        raise ControllerDrainError('Restore controller identity was not captured; reconciliation required') from error
+    deadline=time.monotonic()+timeout
+    while True:
+        remember_owned(proc)
+        code=proc.poll()
+        if code is not None:
+            # A controller may die while its CUDA helper survives. Drain its
+            # recorded descendants before returning any failure to fallback.
+            try:stop_owned(proc)
+            except RuntimeError as error:raise ControllerDrainError(str(error)) from error
+            return subprocess.CompletedProcess(argv,code)
+        if time.monotonic()>=deadline:
+            try:stop_owned(proc)
+            except RuntimeError as error:raise ControllerDrainError(str(error)) from error
+            raise subprocess.TimeoutExpired(argv,timeout)
+        time.sleep(.1)
+
+
 def restore_or_fail(root, executable, timeout, acknowledgement_timeout):
-    result = subprocess.run([sys.executable, '-m', 'training_suspend.controller',
-                             '--cuda-checkpoint', executable, 'restore', str(root)],
-                            timeout=timeout)
+    from .restore_budget import limits
+    timeout,acknowledgement_timeout,absolute_deadline=limits(root,timeout,acknowledgement_timeout)
+    result = run_restore_controller([sys.executable, '-m', 'training_suspend.controller',
+                             '--cuda-checkpoint', executable, 'restore', str(root)],timeout)
     if result.returncode == 75:  # GPU occupancy or user hold, never a restart trigger.
         return False
     result.check_returncode()
     ready = read_json(root / 'suspend_ready.json')
     deadline = time.monotonic() + acknowledgement_timeout
+    if absolute_deadline is not None:
+        deadline=min(deadline,time.monotonic()+max(0,absolute_deadline-time.time()))
     while time.monotonic() < deadline:
         path = root / 'resumed.json'
         if path.exists() and matches(read_json(path), ready):
@@ -166,19 +241,44 @@ def supervise(args, command):
     with exclusive(root / 'supervisor.lock'):
         attempt = 0
         restarts = {}
+        adoption = None
+        if getattr(args,'adopt',None):
+            from .adoption import load_adoption
+            adoption=load_adoption(args.adopt,root)
+            attempt=adoption['supervisor_record']['attempt']
+            command=list(adoption['supervisor_record']['command'])
         while True:
-            wait_for_gpus(backend, selected, args.min_free_mib, root, args.interval, peers)
-            attempt_root = root / f'attempt-{uuid.uuid4().hex}'
-            attempt_root.mkdir()
-            actual = overrides(command, {'suspend_control_dir': str(attempt_root)})
-            proc = subprocess.Popen([
-                sys.executable, '-m', 'training_suspend.controller',
-                '--cuda-checkpoint', args.cuda_checkpoint, 'launch',
-                '--control-root', str(attempt_root), '--', *actual], start_new_session=True)
-            proc.launch_identity = process_identity(proc.pid)
+            transferred=adoption
+            if adoption:
+                from .adoption import ExistingProcess
+                attempt_root=Path(adoption['supervisor_record']['attempt_root'])
+                actual=adoption['supervisor_record']['command']
+                proc=ExistingProcess(adoption['trainer'])
+                proc.owned_processes={p['pid']:p for p in adoption['trainer_processes']}
+                adoption=None
+            else:
+                wait_for_gpus(backend, selected, args.min_free_mib, root, args.interval, peers)
+                attempt_root = root / f'attempt-{uuid.uuid4().hex}'
+                attempt_root.mkdir()
+                actual = overrides(command, {'suspend_control_dir': str(attempt_root)})
+                proc = subprocess.Popen([
+                    sys.executable, '-m', 'training_suspend.controller',
+                    '--cuda-checkpoint', args.cuda_checkpoint, 'launch',
+                    '--control-root', str(attempt_root), '--', *actual], start_new_session=True)
+                proc.launch_identity = process_identity(proc.pid)
             atomic_write(root / 'supervisor.json', {
                 'owner': process_identity(), 'launcher': process_identity(proc.pid),
-                'attempt': attempt, 'command': actual, 'attempt_root': str(attempt_root)})
+                'attempt': attempt, 'command': actual, 'attempt_root': str(attempt_root),
+                'capabilities': ['training-recovery-v1','training-recovery-v2']})
+            if transferred:
+                # Publish ownership while holding the lifetime lock, then wait
+                # for the migration helper to commit. Failure before that
+                # permit must not stop the surviving trainer.
+                deadline=time.monotonic()+120
+                while read_json(args.adopt)['phase']!='adopted':
+                    if time.monotonic()>=deadline:
+                        raise TimeoutError('Controller adoption permit was not committed')
+                    time.sleep(.1)
             active = None
             ready = None
             try:
@@ -186,6 +286,10 @@ def supervise(args, command):
                     remember_owned(proc)
                     if (root / 'stop.request').exists():
                         raise RuntimeError('Explicit supervisor stop; no automatic restart')
+                    if ((root/'restore-controller-blocked.json').exists()
+                            or (root/'disk-fallback-blocked.json').exists()):
+                        time.sleep(args.interval)
+                        continue
                     launches = list(attempt_root.glob('*/launch.json'))
                     if len(launches) > 1:
                         raise RuntimeError('Ambiguous worker launch')
@@ -200,6 +304,15 @@ def supervise(args, command):
                         resumed = active / 'resumed.json'
                         if ready and resumed.exists() and matches(read_json(resumed), ready):
                             ready = None
+                    from .trainer_exit import retain_failed_trainer
+                    retained_exit = not ready and retain_failed_trainer(root, active, proc)
+                    if active and not ready:
+                        from .recovery_requests import handle_request
+                        recovered_command = handle_request(root, active, proc, command)
+                        if recovered_command is not None:
+                            command = recovered_command
+                            attempt += 1
+                            break
                     if ready:
                         generation = active / f"generation_{ready['generation']:06d}"
                         receipt = generation / 'offload.json'
@@ -207,7 +320,7 @@ def supervise(args, command):
                         fallback = generation / 'fallback.request'
                         due = requested.exists() or (receipt.exists() and
                               time.time() >= read_json(receipt)['lease_until'])
-                        if fallback.exists() or (not (root / 'hold').exists() and not (active / 'hold').exists()):
+                        if not fallback_user_held(root,active,ready) and (fallback.exists() or not (root/'hold').exists()):
                             if due or fallback.exists() or proc.poll() is not None:
                                 try:
                                     if fallback.exists():
@@ -216,16 +329,36 @@ def supervise(args, command):
                                         raise RuntimeError('Training launcher exited while suspended')
                                     restore_or_fail(active, args.cuda_checkpoint, args.restore_timeout,
                                                     args.ack_timeout)
+                                except ControllerDrainError as error:
+                                    atomic_write(root/'restore-controller-blocked.json',dict(
+                                        error=str(error),active=str(active),time=time.time()))
+                                    continue
                                 except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+                                    if not fallback_admitted(root,ready['step']):
+                                        time.sleep(args.interval)
+                                        continue
                                     if restarts.get(ready['step'], 0) >= args.max_restarts:
-                                        raise RuntimeError('Disk restart budget exhausted') from error
+                                        atomic_write(root/'disk-fallback-blocked.json',dict(
+                                            reason='disk restart budget exhausted',step=ready['step'],time=time.time()))
+                                        continue
                                     # Serialize against offload/restore and request publication.
                                     with exclusive(active / 'controller.lock'), exclusive(active / 'requests.lock'):
-                                        command = restart_command(command, active, ready)
+                                        try:
+                                            recovered_command = restart_command(command, active, ready)
+                                        except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as proof_error:
+                                            atomic_write(root/'disk-fallback-blocked.json',dict(
+                                                reason=str(proof_error),step=ready['step'],time=time.time()))
+                                            continue
+                                        if fallback_user_held(root,active,ready):continue
+                                        command = recovered_command
                                         atomic_write(generation / 'disk_fallback.json', {
                                             'error': str(error), 'checkpoint': ready['checkpoint'],
                                             'command': command, 'time': time.time()})
-                                        stop_owned(proc, ready)
+                                        try:stop_owned(proc, ready)
+                                        except RuntimeError as drain_error:
+                                            atomic_write(root/'disk-fallback-blocked.json',dict(
+                                                reason=str(drain_error),step=ready['step'],time=time.time()))
+                                            continue
                                     atomic_write(root / 'restart_pending.json', {
                                         'step': ready['step'], 'checkpoint': ready['checkpoint'],
                                         'command': command, 'time': time.time()})
@@ -233,6 +366,11 @@ def supervise(args, command):
                                     restarts[ready['step']] = restarts.get(ready['step'], 0) + 1
                                     attempt += 1
                                     break
+                    if retained_exit:
+                        # Keep the scheduler claim and Redis owner alive. Only a
+                        # verified request may authorize this supervisor to restart.
+                        time.sleep(args.interval)
+                        continue
                     if proc.poll() is not None:
                         if proc.returncode:
                             raise RuntimeError(f'Training exited with {proc.returncode}')
@@ -245,6 +383,7 @@ def supervise(args, command):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control-root', type=Path, required=True)
+    parser.add_argument('--adopt', type=Path, help='Committed controller-migration journal; never a fresh launch')
     parser.add_argument('--cuda-checkpoint', default='/home/ucloud/miniforge3/envs/cuda-checkpoint-test/bin/cuda-checkpoint')
     parser.add_argument('--max-restarts', type=int, default=3)
     parser.add_argument('--restore-timeout', type=float, default=900)

@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import sqlite3
 import tempfile
+import time
 from typing import Any, Iterable, Mapping, NamedTuple
 import uuid
 
@@ -43,6 +44,7 @@ WITH RECURSIVE impossible(job_id) AS (
 )
 SELECT j.* FROM {candidates}
 WHERE {candidate_filter} j.status='pending'
+AND NOT EXISTS (SELECT 1 FROM publication_retry p WHERE p.job_id=j.job_id AND p.ready_at>:now)
 AND NOT (
     json_extract(j.definition, '$.action')='train_until_step'
     AND COALESCE(json_extract(json_extract(j.definition, '$.metadata_json'), '$.user_training_pause'), 0)=1
@@ -57,6 +59,15 @@ AND NOT EXISTS (
 )
 ORDER BY j.position LIMIT :limit
 """
+
+
+def readonly_ready_sql(db):
+    """Support observation of databases whose live runner predates retry tables."""
+    sql=READY_SQL
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='publication_retry'").fetchone():
+        sql=sql.replace('WITH RECURSIVE impossible',
+            "WITH RECURSIVE publication_retry(job_id,ready_at) AS (SELECT '',0 WHERE 0), impossible")
+    return sql.format(candidates='jobs j',candidate_filter='')
 
 
 def _validate_job(job: Job) -> None:
@@ -79,6 +90,11 @@ def _validate_job(job: Job) -> None:
 
 
 def _validate_graph(jobs: list[Job]) -> None:
+    from .progress_policy import dependency_changes
+    stale = dependency_changes({j.job_id: (j.action, j.deps, j.status) for j in jobs})
+    if stale:
+        raise ValueError('GPU work cannot depend on publication; apply progress_policy.normalize_jobs: '
+                         + ', '.join(list(stale)[:5]))
     from .preflight import check_artifact_isolation
     collisions = check_artifact_isolation(jobs, Path.cwd())
     if collisions:
@@ -187,6 +203,9 @@ class SQLiteJobStore:
                     locked INTEGER NOT NULL CHECK(locked IN (0,1))
                 );
                 INSERT OR IGNORE INTO administration VALUES (1,0);
+                CREATE TABLE IF NOT EXISTS publication_retry(
+                    job_id TEXT PRIMARY KEY, ready_at REAL NOT NULL, attempt INTEGER NOT NULL
+                );
                 PRAGMA user_version=2;
                 COMMIT;
             """)
@@ -233,6 +252,8 @@ class SQLiteJobStore:
         BEGIN IMMEDIATE prevents a concurrent unlock until import commits.
         """
         jobs = list(jobs)
+        from .progress_policy import normalize_jobs
+        jobs = normalize_jobs(jobs)
         _validate_graph(jobs)
         with self._transaction(write=True) as db:
             if require_admin_lock and not db.execute(
@@ -240,6 +261,12 @@ class SQLiteJobStore:
                 raise ValueError("import_jobs requires an active admin lock")
             old = {r["job_id"]: r for r in self._rows(db)}
             incoming = {j.job_id: j for j in jobs}
+            from .artifact_flow import changed_contracts, require_artifact_flow
+            effective = [j.with_updates(log_dir=old[j.job_id]['log_dir'])
+                         if preserve_runtime and j.job_id in old else j for j in jobs]
+            changed = changed_contracts([_job(r) for r in old.values()], effective)
+            if changed:
+                require_artifact_flow(effective, Path.cwd(), changed)
             for key, row in old.items():
                 if row["status"] == JobStatus.RUNNING:
                     new = incoming.get(key)
@@ -294,6 +321,8 @@ class SQLiteJobStore:
                 return 0
             old = {row['job_id']: _job(row) for row in rows}
             jobs = split_euroeval_postprocessing(list(old.values()))
+            from .progress_policy import normalize_jobs
+            jobs = normalize_jobs(jobs)
             added = len(jobs) - len(old)
             if not added:
                 return 0
@@ -316,6 +345,7 @@ class SQLiteJobStore:
     def update_jobs(self, updates: Mapping[str, Mapping[str, Any]]) -> dict[str, Job]:
         with self._transaction(write=True) as db:
             changes = {}
+            before_artifacts = None
             definitions_changed = False
             for key, patch in updates.items():
                 if set(patch) - (JOB_FIELDS - {"job_id"}):
@@ -331,6 +361,10 @@ class SQLiteJobStore:
                     patch["action"] = Action(patch["action"])
                 job = before.with_updates(**patch)
                 _validate_job(job)
+                from .artifact_flow import signature
+                has_identity = any(x.metadata.get('ckpt_path') and x.metadata.get('ckpt_tag') for x in (before,job))
+                if has_identity and signature(before) != signature(job) and before_artifacts is None:
+                    before_artifacts = [_job(r) for r in self._rows(db)]
                 changed_definition = bool(set(patch) - RUNTIME_FIELDS) and _definition(job) != row["definition"]
                 if changed_definition and set(patch) & {"status", "attempt"}:
                     raise ValueError("Edit definitions separately from runtime state")
@@ -346,7 +380,22 @@ class SQLiteJobStore:
                                (str(job.status),job.attempt,job.log_dir,key))
                 changes[key] = job
             if definitions_changed:
-                _validate_graph([_job(r) for r in self._rows(db)])
+                from .progress_policy import normalize_jobs
+                rows = self._rows(db)
+                original = [_job(r) for r in rows]
+                normalized = normalize_jobs(original)
+                for row, before, after in zip(rows, original, normalized):
+                    if after != before:
+                        self._write_definition(db, after, row['position'])
+                        if after.job_id in changes:
+                            changes[after.job_id] = after
+                _validate_graph(normalized)
+            if before_artifacts is not None:
+                from .artifact_flow import changed_contracts, require_artifact_flow
+                after_artifacts = [_job(r) for r in self._rows(db)]
+                changed = changed_contracts(before_artifacts, after_artifacts)
+                if changed:
+                    require_artifact_flow(after_artifacts, Path.cwd(), changed)
             # A barrier may have completed because failed ancestry made future
             # evals unreachable. Administrative recovery can make them runnable
             # again; cached barrier completion must not bypass that work.
@@ -355,11 +404,11 @@ class SQLiteJobStore:
 
     @staticmethod
     def _rearm_terminal_barriers(db):
-        query = READY_SQL.format(candidates='jobs j', candidate_filter="j.deps_mode='terminal' AND ")
-        query = query.replace("j.status='pending'\nAND NOT (",
-                              "j.status='done'\nAND NOT (")
+        query = READY_SQL.replace("WHERE {candidate_filter} j.status='pending'",
+                                  "WHERE {candidate_filter} j.status='done'").format(
+            candidates='jobs j', candidate_filter="j.deps_mode='terminal' AND ")
         while True:
-            satisfied = {r['job_id'] for r in db.execute(query, {'limit': -1})}
+            satisfied = {r['job_id'] for r in db.execute(query, {'limit': -1,'now':time.time()})}
             stale = [r['job_id'] for r in db.execute(
                 "SELECT job_id FROM jobs WHERE status='done' AND deps_mode='terminal' "
                 "AND json_extract(definition, '$.action')='terminal_barrier'")
@@ -417,7 +466,12 @@ class SQLiteJobStore:
             if db.execute("SELECT locked FROM administration WHERE singleton=1").fetchone()[0]:
                 return []
             sql = READY_SQL.format(candidates="jobs j", candidate_filter="")
-            return [_job(row) for row in db.execute(sql, {"limit": -1 if limit is None else limit})]
+            return [_job(row) for row in db.execute(sql, {"limit": -1 if limit is None else limit,"now":time.time()})]
+
+    def next_publication_retry(self):
+        with self._transaction() as db:
+            return db.execute("SELECT MIN(p.ready_at) FROM publication_retry p JOIN jobs j ON j.job_id=p.job_id "
+                              "WHERE j.status='pending' AND p.ready_at>?",(time.time(),)).fetchone()[0]
 
     def claim_jobs(self, ids: Iterable[str]) -> dict[str, Claim]:
         requested = set(ids)
@@ -432,7 +486,7 @@ class SQLiteJobStore:
             db.executemany("INSERT INTO requested VALUES (?)", ((key,) for key in requested))
             sql = READY_SQL.format(candidates="requested r CROSS JOIN jobs j",
                                    candidate_filter="j.job_id=r.job_id AND")
-            ready = db.execute(sql, {"limit": -1}).fetchall()
+            ready = db.execute(sql, {"limit": -1,"now":time.time()}).fetchall()
             claimed = {}
             for row in ready:
                 token = uuid.uuid4().hex
@@ -464,6 +518,13 @@ class SQLiteJobStore:
                 raise ValueError("finish must release the running claim")
             db.execute("UPDATE jobs SET status=?,attempt=?,log_dir=?,token=NULL WHERE job_id=?",
                        (str(job.status),job.attempt,job.log_dir,job_id))
+            from .publication_retry import publication_key,retry_delay
+            if (job.status==JobStatus.PENDING and job.attempt>row['attempt']
+                    and publication_key(job) is not None):
+                db.execute('INSERT OR REPLACE INTO publication_retry VALUES (?,?,?)',
+                           (job_id,time.time()+retry_delay(job.attempt),job.attempt))
+            elif job.status!=JobStatus.PENDING:
+                db.execute('DELETE FROM publication_retry WHERE job_id=?',(job_id,))
             return True
 
     def export_tsv(self, path: str | Path) -> None:
@@ -477,7 +538,8 @@ class SQLiteJobStore:
         os.close(fd)
         temp = Path(name)
         try:
-            write_plan(temp, jobs)
+            from .model import _write_plan_snapshot
+            _write_plan_snapshot(temp, jobs)
             with temp.open('rb') as f:
                 os.fsync(f.fileno())
             os.replace(temp, path)

@@ -17,6 +17,10 @@ def main():
     parser.add_argument('--settings', type=Path, required=True)
     parser.add_argument('--gpus', default='1,2')
     args = parser.parse_args()
+    from .smoke_safety import require_dedicated_gpus
+    from .controller import CudaBackend
+    from .protocol import read_json
+    require_dedicated_gpus([int(g) for g in args.gpus.split(',')],CudaBackend(read_json(args.settings)['cuda_checkpoint']))
     root = args.output.resolve()
     root.mkdir(exist_ok=False)
     make_data(root / 'data')

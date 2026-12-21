@@ -119,6 +119,13 @@ and optimizer/EMA equality on 2026-10-12, without W&B logging. Evidence:
 
 ## Tests
 
+**2026-11-19: CUDA offload/restore experiments require dedicated hardware with
+no live production trainer, including offloaded trainers.** Free GPU memory is
+not sufficient isolation: a shared-GPU smoke was followed by launch failures in
+both the test and Ouro production ranks. All smoke harnesses now enforce
+`smoke_safety.require_dedicated_gpus`. See the
+[incident runbook](../wiki/pages/weekend-watchdog.md#cuda-test-incident-and-recovery-2026-11-19).
+
 CPU-only:
 
 ```bash

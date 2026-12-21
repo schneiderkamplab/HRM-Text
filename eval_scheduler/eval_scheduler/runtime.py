@@ -462,6 +462,14 @@ def run_command(argv: list[str], *, log_path: Path, env: dict[str, str] | None =
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with log_path.open("w") as log:
         proc = spawn(argv, stdout=log, stderr=subprocess.STDOUT, env=env)
+        from .ownership import cancelled, cancel_process
+        while proc.poll() is None:
+            if cancelled():
+                cancel_process(proc)
+            try:
+                return proc.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                pass
         return proc.wait()
 
 
@@ -581,6 +589,20 @@ def split_command_environment(argv: list[str]) -> tuple[dict[str, str], list[str
 
 
 def run_training_until_step(job: Job, gpus: tuple[int, ...]) -> int:
+    if job.metadata.get("training_backend") == "faroese_sft":
+        root = Path(job.metadata["ckpt_path"]) / str(job.metadata["stop_after_step"])
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=",".join(map(str, gpus)))
+        if len(gpus) != job.gpu_count:
+            raise SchedulerError("Faroese SFT requires its configured GPU allocation")
+        status = run_command(job.metadata["command"], log_path=Path(job.log_dir) / "sft.log", env=env)
+        return status or int(not all((root / name).is_file() for name in
+                                     ("cursor.pt", "config.json", "model.safetensors")))
+    if job.metadata.get("training_backend") == "verl":
+        from .verl_training import run
+        return run(job, gpus)
+    if (job.metadata.get('cooperative_training') or {}).get('multinode'):
+        from .multinode_training import run_boundary
+        return run_boundary(job, gpus)
     if job.metadata.get('cooperative_training'):
         from .cooperative_training import run_boundary
         return run_boundary(job, gpus)
@@ -958,6 +980,13 @@ def env_with_gpu(gpu: int | None) -> dict[str, str]:
     return env
 
 
+def eval_client_env(gpu: int | None) -> dict[str, str]:
+    """Use staged data. Set these before importing datasets or huggingface_hub."""
+    env = env_with_gpu(gpu)
+    env.update(HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
+    return env
+
+
 def is_external_model(job: Job) -> bool:
     return bool(job.metadata.get("external_model"))
 
@@ -1207,7 +1236,7 @@ def run_standard(
         )
     if job.metadata.get("no_ema"):
         argv.append("ckpt_use_ema=false")
-    env = env_with_gpu(gpu)
+    env = eval_client_env(gpu)
     status = run_command(argv, log_path=log, env=env)
     if status == 0 and f"--- {task} ---" not in tail(log):
         with log.open("a") as f:
@@ -1232,12 +1261,7 @@ def run_standard_openai(
     log = root / f"{task}_shard_{shard}_of_{shards}.log"
     server_log = root / f"{task}_shard_{shard}_of_{shards}.vllm.log"
 
-    def callback(
-        base_url: str,
-        server_log_path: Path,
-        server: subprocess.Popen[bytes],
-        active_model_name: str,
-    ) -> int:
+    def command(base_url: str, active_model_name: str) -> list[str]:
         generations_dir = root / "generations" / f"shard_{shard}_of_{shards}"
         argv = [
             python_bin(job),
@@ -1266,28 +1290,61 @@ def run_standard_openai(
             chat_template = vllm_chat_template(job)
             if chat_template is not None:
                 argv.append(f"chat_template_path={chat_template}")
-        status = run_client_with_server_monitor(
-            argv,
-            client_log=log,
-            server_log=server_log_path,
-            server_proc=server,
-            env=env_with_gpu(None),
-        )
+        return argv
+
+    prepared = None
+    def callback(
+        base_url: str,
+        server_log_path: Path,
+        server: subprocess.Popen[bytes],
+        active_model_name: str,
+    ) -> int:
+        if prepared is None:
+            status = run_client_with_server_monitor(
+                command(base_url, active_model_name), client_log=log,
+                server_log=server_log_path, server_proc=server, env=eval_client_env(None),
+            )
+        else:
+            assert prepared.stdin is not None
+            try:
+                with prepared.stdin as pipe:
+                    pipe.write((json.dumps(dict(base_url=base_url, model=active_model_name)) + "\n").encode())
+            except BrokenPipeError:
+                # The client may have failed during dataset preparation.
+                pass
+            with log.open("a") as stream:
+                status = _monitor_client(prepared, stream, log, server_log_path, server)
         if status == 0 and f"--- {task} ---" not in tail(log):
             with log.open("a") as f:
                 f.write(f"\nMissing {task} summary in log.\n")
             return 4
         return status
 
-    return run_with_vllm_server(
-        job,
-        gpu,
-        model_name=requested_model_name,
-        port_offset=0,
-        log=server_log,
-        callback=callback,
-        server_pool=server_pool,
-    )
+    from .shared_pool import SharedServerPool
+    if isinstance(server_pool, SharedServerPool):
+        # This job already holds its CPU allocation. Start its single CPU-only
+        # client while the pool selects and initializes the compatible replica.
+        env = eval_client_env(None)
+        env.update(HRM_EVAL_ENDPOINT_STDIN="1", CUDA_VISIBLE_DEVICES="")
+        argv, env = prepare_client_command(command("pending", "pending"), env)
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with log.open("w") as stream:
+            prepared = spawn(argv, stdin=subprocess.PIPE, stdout=stream, stderr=subprocess.STDOUT, env=env)
+    try:
+        return run_with_vllm_server(
+            job,
+            gpu,
+            model_name=requested_model_name,
+            port_offset=0,
+            log=server_log,
+            callback=callback,
+            server_pool=server_pool,
+        )
+    finally:
+        if prepared is not None:
+            if prepared.stdin is not None:
+                prepared.stdin.close()
+            terminate(prepared)
 
 
 def run_client_with_server_monitor(
@@ -1302,25 +1359,32 @@ def run_client_with_server_monitor(
     client_log.parent.mkdir(parents=True, exist_ok=True)
     with client_log.open("w") as log:
         client = spawn(argv, stdout=log, stderr=subprocess.STDOUT, env=env)
-        while client.poll() is None:
-            if server_proc.poll() is not None:
-                log.write(f"\nServer process {server_proc.pid} exited while client was running.\n")
-                terminate(client)
-                return 71
-            if contains_oom([server_log]):
-                log.write(f"\nServer process {server_proc.pid} logged OOM; terminating client.\n")
-                terminate(client)
-                terminate(server_proc)
-                return 72
-            if contains_client_fatal([client_log], shared_client=bool(getattr(server_proc, 'shared_client', False))):
-                log.write(
-                    f"\nClient log contains a fatal task/API error; terminating paired server {server_proc.pid}.\n"
-                )
-                terminate(client)
-                terminate(server_proc)
-                return 73
-            time.sleep(5)
-        status = client.wait()
+        return _monitor_client(client, log, client_log, server_log, server_proc)
+
+
+def _monitor_client(client, log, client_log, server_log, server_proc) -> int:
+    while client.poll() is None:
+        from .ownership import cancelled, cancel_process
+        if cancelled():
+            cancel_process(client)
+        if server_proc.poll() is not None:
+            log.write(f"\nServer process {server_proc.pid} exited while client was running.\n")
+            terminate(client)
+            return 71
+        if contains_oom([server_log]):
+            log.write(f"\nServer process {server_proc.pid} logged OOM; terminating client.\n")
+            terminate(client)
+            terminate(server_proc)
+            return 72
+        if contains_client_fatal([client_log], shared_client=bool(getattr(server_proc, 'shared_client', False))):
+            log.write(
+                f"\nClient log contains a fatal task/API error; terminating paired server {server_proc.pid}.\n"
+            )
+            terminate(client)
+            terminate(server_proc)
+            return 73
+        time.sleep(5)
+    status = client.wait()
     if contains_oom([server_log]):
         return 72
     return status
@@ -1360,6 +1424,8 @@ def start_native_proxy(
         "--log-jsonl",
         str(run_dir / "proxy_payloads.jsonl"),
     ]
+    if job.metadata.get("archive_generations"):
+        argv.extend(["--generations-jsonl", str(run_dir / "generations.jsonl")])
     if job.metadata.get("hrm_vllm_gemma_bfcl_tools"):
         argv.append("--gemma-native-bfcl-tools")
     if job.metadata.get('euroeval_context_policy') == 'native_head_tail_v1':
@@ -1371,7 +1437,7 @@ def start_native_proxy(
         log.write(f"{now()}\tSTART_PROXY\t{shlex.join(argv)}\n")
     try:
         with log_path.open("a") as log:
-            argv, env = prepare_client_command(argv, env_with_gpu(None))
+            argv, env = prepare_client_command(argv, eval_client_env(None))
             proc = spawn(
                 argv, stdout=log, stderr=subprocess.STDOUT,
                 env=env, pass_fds=(listener.fileno(),),
@@ -1421,7 +1487,7 @@ def start_hrm_server(job: Job, gpu: int, *, port: int, model_name: str, batch: i
 
 
 def managed_judge_enabled(job: Job) -> bool:
-    return job.name == "generative_talemaader" and bool(job.metadata.get("judge_server_model"))
+    return (job.name == "generative_talemaader" or job.name.startswith("first_facts_")) and bool(job.metadata.get("judge_server_model"))
 
 
 def judge_served_model_name(job: Job) -> str:
@@ -1506,7 +1572,7 @@ def run_dfm(
     try:
         wait_for_server(f"http://{job.metadata['host']}:{port}/health", model_name)
         judge_server, managed_judge_base_url, _judge_log = start_managed_judge(job, gpu, run_dir)
-        env = env_with_gpu(None)
+        env = eval_client_env(None)
         env["OPENAI_API_KEY"] = env.get("OPENAI_API_KEY", "inspectai")
         env["OPENAI_BASE_URL"] = base_url
         env["DFM_EVALS_MODEL_INFO_OVERRIDES"] = json.dumps(
@@ -1602,6 +1668,10 @@ def run_dfm_external(
     run_dir = Path(job.log_dir)
     inspect_dir = run_dir / "inspect"
     eee_dir = run_dir / "eee"
+    if job.metadata.get("dfm_resume_log"):
+        source = Path(job.metadata["dfm_resume_log"]).resolve()
+        if not source.is_file() or source.is_relative_to(inspect_dir.resolve()):
+            raise SchedulerError("DFM resume log must exist outside the output inspect directory")
     shutil.rmtree(inspect_dir, ignore_errors=True)
     shutil.rmtree(eee_dir, ignore_errors=True)
     inspect_dir.mkdir(parents=True, exist_ok=True)
@@ -1615,7 +1685,7 @@ def run_dfm_external(
         active_model_name: str,
     ) -> int:
         judge_server: subprocess.Popen[bytes] | None = None
-        env = env_with_gpu(None)
+        env = eval_client_env(None)
         env["OPENAI_API_KEY"] = env.get("OPENAI_API_KEY", "inspectai")
         env["OPENAI_BASE_URL"] = base_url
         env["DFM_EVALS_MODEL_INFO_OVERRIDES"] = json.dumps(
@@ -1670,6 +1740,17 @@ def run_dfm_external(
                 str(job.metadata.get("max_connections", batch)),
             ]
         )
+        client_timeout = job.metadata.get("dfm_client_timeout")
+        if client_timeout is not None:
+            argv.extend(["-M", f"client_timeout={float(client_timeout)}"])
+        resume_log = job.metadata.get("dfm_resume_log")
+        if resume_log:
+            argv = ["uv", "run", "--project", str(job.metadata["dfm_evals_dir"]),
+                    "python", str(job.metadata.get("dfm_resume_script", "scripts/retry_dfm_inspect.py")),
+                    "--source-log", str(resume_log), "--log-dir", str(inspect_dir),
+                    "--model", openai_model_ref(active_model_name), "--base-url", base_url,
+                    "--max-connections", str(job.metadata.get("max_connections", batch)),
+                    "--client-timeout", str(float(client_timeout or 3600))]
         try:
             status = run_client_with_server_monitor(
                 argv,
@@ -1721,7 +1802,7 @@ def run_export_dfm_results(job: Job, *, base_url: str | None = None) -> int:
             "vllm-openai",
         ]
     return run_command(eee_argv, log_path=run_dir / "eee-export.log",
-                       env={**env_with_gpu(None), "CUDA_VISIBLE_DEVICES": ""})
+                       env={**eval_client_env(None), "CUDA_VISIBLE_DEVICES": ""})
 
 
 def run_dfm_ifeval(
@@ -1748,7 +1829,7 @@ def run_dfm_ifeval(
     server = start_hrm_server(job, gpu, port=port, model_name=model_name, batch=batch, log=server_log)
     try:
         wait_for_server(f"http://{job.metadata['host']}:{port}/health", model_name)
-        env = env_with_gpu(None)
+        env = eval_client_env(None)
         env["OPENAI_API_KEY"] = env.get("OPENAI_API_KEY", "inspectai")
         env["OPENAI_BASE_URL"] = base_url
         env["DFM_EVALS_MODEL_INFO_OVERRIDES"] = json.dumps(
@@ -1843,7 +1924,7 @@ def run_dfm_ifeval_external(
         server: subprocess.Popen[bytes],
         active_model_name: str,
     ) -> int:
-        env = env_with_gpu(None)
+        env = eval_client_env(None)
         env["OPENAI_API_KEY"] = env.get("OPENAI_API_KEY", "inspectai")
         env["OPENAI_BASE_URL"] = base_url
         env["DFM_EVALS_MODEL_INFO_OVERRIDES"] = json.dumps(
@@ -1879,6 +1960,8 @@ def run_dfm_ifeval_external(
             "--max-connections",
             str(job.metadata.get("max_connections", batch)),
         ]
+        if job.metadata.get("dfm_client_timeout") is not None:
+            argv.extend(["-M", f"client_timeout={float(job.metadata['dfm_client_timeout'])}"])
         status = run_client_with_server_monitor(
             argv,
             client_log=run_dir / "dfm-evals.log",
@@ -1919,7 +2002,7 @@ def run_euroeval(
     euroeval_argv = shlex.split(euroeval_bin)
     if len(euroeval_argv) == 1 and euroeval_argv[0].endswith(".py") and not Path(euroeval_argv[0]).is_absolute():
         euroeval_bin = str((Path.cwd() / euroeval_argv[0]).resolve())
-    env = env_with_gpu(gpu)
+    env = eval_client_env(gpu)
     gemma_bfcl_tools = bool(job.metadata.get("hrm_vllm_gemma_bfcl_tools")) or (
         "gemma4_native_chat.jinja" in str(job.metadata.get("vllm_extra_args", ""))
     )
@@ -1976,7 +2059,7 @@ def run_euroeval_batched_ifeval(
         return run_euroeval_batched_ifeval_openai(job, gpu, batch, server_pool)
     run_root = Path(job.log_dir)
     run_root.mkdir(parents=True, exist_ok=True)
-    env = env_with_gpu(gpu)
+    env = eval_client_env(gpu)
     host = str(job.metadata.get("host", "127.0.0.1"))
     port = find_free_port(int(job.metadata["port_base"]) + 5000 + gpu * 100 + (os.getpid() % 80) + 1, host=host)
     vllm_port = find_free_port(port + 1000, host=host)
@@ -2062,7 +2145,7 @@ def run_euroeval_batched_ifeval_openai(
                 client_log=client_log,
                 server_log=server_log_path,
                 server_proc=server,
-                env=env_with_gpu(None),
+                env=eval_client_env(None),
             )
         finally:
             terminate(proxy)
@@ -2111,6 +2194,8 @@ def run_euroeval_openai(
         server: subprocess.Popen[bytes],
         active_model_name: str,
     ) -> int:
+        from .checkpoint_repairs import seed_cache
+        seed_cache(job,active_model_name)
         results_file.unlink(missing_ok=True)
         metrics_file.unlink(missing_ok=True)
         proxy: subprocess.Popen[bytes] | None = None
@@ -2143,7 +2228,7 @@ def run_euroeval_openai(
         if job.metadata.get("euroeval_generative_type"):
             euroeval_argv.extend(["--generative-type", str(job.metadata["euroeval_generative_type"])])
         argv = ["bash", "-lc", f"cd {shlex.quote(str(run_root))} && {shlex.join(euroeval_argv)}"]
-        client_env = env_with_gpu(None)
+        client_env = eval_client_env(None)
         client_env["EUROEVAL_MAX_CONCURRENT_CALLS"] = str(
             min(batch, int(job.metadata.get("euroeval_max_concurrent_calls") or batch))
         )
@@ -2191,7 +2276,14 @@ def run_merge_euroeval(job: Job) -> int:
             "--step", eval_step(job), "--output", str(run_root / metrics_name),
             "--prefix", "euroeval", *language_args, *wandb_args(job)]
     return run_command(argv, log_path=run_root / "merge_and_wandb_sync.log",
-                       env={**env_with_gpu(None), "CUDA_VISIBLE_DEVICES": ""})
+                       env=local_publication_environment(job) or {**env_with_gpu(None), "CUDA_VISIBLE_DEVICES": ""})
+
+
+def local_publication_environment(job: Job):
+    if job.metadata.get('local_publication'):
+        return {**env_with_gpu(None), 'CUDA_VISIBLE_DEVICES': '', 'OMP_NUM_THREADS': '1',
+                'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}
+    return None
 
 
 def euroeval_language_args(job: Job) -> list[str]:
@@ -2248,7 +2340,8 @@ def run_merge_standard(job: Job) -> int:
         "eval",
         *wandb_args(job),
     ]
-    return run_command(argv, log_path=Path(job.log_dir) / "merge_and_wandb_sync.log")
+    return run_command(argv, log_path=Path(job.log_dir) / "merge_and_wandb_sync.log",
+                       env=local_publication_environment(job))
 
 
 def resolve_dfm_shard_archive(shard_root: Path, *, ckpt_tag: str, step: str) -> Path:
@@ -2303,7 +2396,8 @@ def run_merge_dfm(job: Job) -> int:
         str(job.metadata.get("metric_prefix", "dfm_eval")),
         *wandb_args(job),
     ]
-    return run_command(argv, log_path=Path(job.log_dir) / "merge_and_wandb_sync.log")
+    return run_command(argv, log_path=Path(job.log_dir) / "merge_and_wandb_sync.log",
+                       env=local_publication_environment(job))
 
 
 def run_merge_ifeval(job: Job) -> int:
@@ -2326,10 +2420,21 @@ def run_merge_ifeval(job: Job) -> int:
         "dfm_eval",
         *wandb_args(job),
     ]
-    return run_command(argv, log_path=Path(job.log_dir) / "merge_ifeval_da_wandb.log")
+    return run_command(argv, log_path=Path(job.log_dir) / "merge_ifeval_da_wandb.log",
+                       env=local_publication_environment(job))
 
 
 def run_average(job: Job) -> int:
+    if job.metadata.get("checkpoint_publication_manifest"):
+        return run_command([
+            python_bin(job), "scripts/publish_checkpoint_metrics.py",
+            "--manifest", str(job.metadata["checkpoint_publication_manifest"]),
+        ], log_path=Path(job.log_dir) / "checkpoint_publication.log")
+    if job.metadata.get("paper_subset_manifest"):
+        return run_command([
+            python_bin(job), "scripts/compute_micro_paper_subset.py",
+            "--manifest", str(job.metadata["paper_subset_manifest"]),
+        ], log_path=Path(job.log_dir) / "paper_subset.log")
     if job.metadata.get("average_prefix") == "headline_danish_semantic_v1":
         return run_command([
             python_bin(job), "scripts/log_danish_semantic_headline.py",
@@ -2385,7 +2490,7 @@ def run_average(job: Job) -> int:
     extra_average_prefixes = job.metadata.get("extra_average_prefixes", [])
     if not isinstance(extra_average_prefixes, list):
         extra_average_prefixes = []
-    if not job.metadata.get("log_wandb", True):
+    if not job.metadata.get("log_wandb", True) and not job.metadata.get("local_publication"):
         log_path = Path(job.log_dir) / f"{job.name}.log"
         log_path.parent.mkdir(parents=True, exist_ok=True)
         log_path.write_text(f"Skipped W&B {job.name} because log_wandb=false.\n", encoding="utf-8")
@@ -2422,6 +2527,8 @@ def run_average(job: Job) -> int:
         argv.append("--atomic-v3-averages")
     for prefix in extra_average_prefixes:
         argv.extend(["--extra-average-prefix", str(prefix)])
+    if job.metadata.get("local_publication"):
+        argv.extend(["--dry-run", "--output", str(Path(job.log_dir) / "local_metrics.json")])
     return run_command(argv, log_path=Path(job.log_dir) / f"{job.name}.log")
 
 

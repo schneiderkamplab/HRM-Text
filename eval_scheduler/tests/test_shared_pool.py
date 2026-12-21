@@ -157,3 +157,23 @@ def test_impossible_target_plus_judge_budget_is_not_retried(setup, tmp_path, mon
     assert not pool.snapshot_state()['slots'][0]['provisioning']
     pool._acquire_residency(job(tmp_path, vllm_gpu_memory_utilization=.8)).release()
     backend.acquire.assert_called_once()
+
+
+def test_cleanup_timeout_defers_without_discarding_owned_lease(setup, tmp_path):
+    pool, backend, _ = setup
+    old = pool._acquire_residency(job(tmp_path))
+    original = pool._slots[0].lease
+    old.release()
+    backend.release_gpu.side_effect = subprocess.TimeoutExpired('owned-server', 10)
+    for _ in range(3):
+        with pytest.raises(ServerCapacityTimeout, match='not admitted'):
+            pool._acquire_residency(job(tmp_path, ckpt_tag='step_2'))
+        assert pool._slots[0].lease is original
+        assert pool._slots[0].tainted
+        assert not pool._slots[0].provisioning
+        assert backend.acquire.call_count == 1
+    backend.release_gpu.side_effect = None
+    replacement = pool._acquire_residency(job(tmp_path, ckpt_tag='step_2'))
+    assert backend.acquire.call_count == 2
+    assert not pool._slots[0].tainted
+    replacement.release()

@@ -13,9 +13,59 @@ from __future__ import annotations
 import os
 import re
 import shlex
+from functools import lru_cache
 from pathlib import Path
 
 from .model import Action, Job
+
+
+@lru_cache(maxsize=256)
+def _load_task_config(path, mtime_ns, size):
+    import yaml
+    return yaml.safe_load(Path(path).read_text())
+
+
+def check_dfm_task_sources(job: Job, resolve: Path | None = None) -> list[str]:
+    """Resolve nested DaLA evidence before acquiring/loading a GPU server.
+
+Availability is checked on every call; only parsed config documents are
+cached by stat identity. Full hashes remain enforced by the task loader.
+"""
+    if job.action != Action.EVAL_DFM or not job.metadata.get('dfm_single_tasks_config'):
+        return []
+    from .catalog import dfm_suite
+    root = resolve or repo_root()
+    path = Path(job.metadata['dfm_single_tasks_config'])
+    if not path.is_absolute():
+        path = root / path
+    try:
+        st = path.stat()
+        config = _load_task_config(str(path), st.st_mtime_ns, st.st_size)
+        suite = job.metadata.get('dfm_suite') or dfm_suite(job.name)
+        spec = config.get('sets', {}).get(suite, {})
+        issues = []
+        for task in spec.get('tasks', []):
+            args = task.get('args', []) if isinstance(task, dict) else []
+            if not isinstance(args, list):
+                continue
+            values = dict(str(a).split('=', 1) for a in args if '=' in str(a))
+            if 'manifest' not in values:
+                continue
+            manifest = Path(values['manifest'])
+            if not manifest.is_absolute():
+                manifest = root / manifest
+            mst = manifest.stat()
+            doc = _load_task_config(str(manifest), mst.st_mtime_ns, mst.st_size)
+            if doc.get('schema') not in ('dfm-dala-heldout-v1', 'dfm13-accepted-dala-heldout-v1'):
+                continue
+            entry = doc['languages'][values['language']]
+            pins = [entry.get('producer_manifest'), entry.get('test_file'), entry.get('selected'), *entry.get('input_pins', [])]
+            for pin in pins:
+                if pin and not Path(pin['path']).is_file():
+                    issues.append(f"Missing pinned task input: {pin['path']}")
+        return list(dict.fromkeys(issues))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return [f'Nested task input preflight: {exc}']
 
 _ENV_ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=[^=]*")
 
@@ -61,6 +111,8 @@ def check_artifact_isolation(jobs, root: Path) -> list[str]:
 # manifest is consumed only by the multilingual average variant, so it is
 # handled specially in check_job (dead weight on expanded-dala rows).
 REQUIRED_PATH_KEYS = {
+    "checkpoint_publication_manifest",
+    "paper_subset_manifest",
     "semantic_manifest",
     "ckpt_path", "standard_config", "dfm_single_tasks_config",
     "dfm_ifeval_config", "dfm_evals_dir",
@@ -87,6 +139,8 @@ ACTION_SCRIPTS: dict[Action, tuple[str, ...]] = {
     Action.REPORT: ("scripts/generate_dfm5_l_eval_comparison_report.py",),
 }
 AVERAGE_SCRIPT_OVERRIDES = (
+    (lambda md: md.get("checkpoint_publication_manifest"), "scripts/publish_checkpoint_metrics.py"),
+    (lambda md: md.get("paper_subset_manifest"), "scripts/compute_micro_paper_subset.py"),
     (lambda md: md.get("average_prefix") == "headline_danish_semantic_v1", "scripts/log_danish_semantic_headline.py"),
     # (metadata predicate, script); first match wins, else ACTION_SCRIPTS fallback.
     (lambda md: md.get("expanded_dala_v2_average"), "scripts/log_expanded_dala_v2_averages.py"),
@@ -243,4 +297,5 @@ def check_job(job: Job, resolve: Path | None = None) -> list[str]:
         problem = _missing(resolve / script)
         if problem:
             issues.append(f"script: {problem}")
+    issues.extend(check_dfm_task_sources(job, resolve))
     return issues

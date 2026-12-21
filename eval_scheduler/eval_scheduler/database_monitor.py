@@ -25,7 +25,7 @@ import sqlite3
 import time
 from typing import Any
 
-from .store import READY_SQL
+from .store import readonly_ready_sql
 from .model import Job
 
 
@@ -104,8 +104,8 @@ def read_status(plan_dir: Path, *, database: Path | None = None,
             raise ValueError("Unsupported scheduler database schema")
         counts = {s: 0 for s in ('pending','running','done','failed','skipped')}
         counts.update({r[0]: r[1] for r in db.execute('SELECT status,COUNT(*) FROM jobs GROUP BY status')})
-        ready_sql = READY_SQL.format(candidates='jobs j',candidate_filter='')
-        params = dict(limit=-1,detail_limit=max_jobs)
+        ready_sql = readonly_ready_sql(db)
+        params = dict(limit=-1,detail_limit=max_jobs,now=time.time())
         dependency_ready = db.execute('SELECT COUNT(*) FROM (' + ready_sql + ')',params).fetchone()[0]
         dispatch_locked = bool(db.execute('SELECT locked FROM administration WHERE singleton=1').fetchone()[0]) if version==2 else False
         ready_count = 0 if dispatch_locked else dependency_ready
@@ -160,11 +160,18 @@ def read_status(plan_dir: Path, *, database: Path | None = None,
         telemetry = {}
     shared = telemetry.get('shared', {})
     shared = shared if isinstance(shared,dict) else {}
+    for node, detail in shared.get('nodes', {}).items():
+        if detail.get('uncertain'):
+            warnings.append(f'Remote worker {node} execution state is uncertain')
+        updated = detail.get('updated_at')
+        if updated is not None and now - updated > stale_after:
+            warnings.append(f'Remote worker {node} heartbeat is stale')
     slots = shared.get('slots', {})
     slots = slots if isinstance(slots,dict) else {}
     assignments = telemetry.get('active_jobs', {})
     assignments = assignments if isinstance(assignments,dict) else {}
-    gpu_ids = {str(g) for g in (gpus or [])} | set(slots)
+    local_node = shared.get('local_node') if shared.get('transport') == 'distributed-direct' else None
+    gpu_ids = {(f'{local_node}:{g}' if local_node else str(g)) for g in (gpus or [])} | set(slots)
     for job_id, entry in assignments.items():
         if job_id in active and isinstance(entry,dict):
             gpu_ids.update(_ids(entry.get('gpus')))
@@ -214,7 +221,17 @@ def read_status(plan_dir: Path, *, database: Path | None = None,
                 info['eta']=progress_eta(progress,elapsed or 0)
         except (OSError,ValueError,TypeError,KeyError) as exc:
             info['progress']='unavailable ('+type(exc).__name__+')'
-    return dict(database=str(database),snapshot_path=str(snapshot_path),now=now,
+    watchdog = {}
+    try:
+        watchdog_marker = _json(plan_dir / "watchdog.json")
+        watchdog = _json(Path(watchdog_marker["state_dir"]) / "health.json")
+        if now - watchdog["updated_at"] > 180:
+            warnings.append("Watchdog health is stale")
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError, KeyError, TypeError):
+        warnings.append("Watchdog health unavailable")
+    return dict(watchdog=watchdog, database=str(database),snapshot_path=str(snapshot_path),now=now,
         counts=counts,total=sum(counts.values()),ready_count=ready_count,ready=ready,
         blocked_pending=counts['pending']-dependency_ready,dispatch_locked=dispatch_locked,
         dependency_ready=dependency_ready,active_jobs=active,
@@ -239,6 +256,8 @@ def render_text(snapshot: dict) -> str:
         f"dispatch_locked={snapshot['dispatch_locked']}",
         f"telemetry {'STALE/UNKNOWN' if snapshot['snapshot_stale'] else 'fresh'} "
         f"age={number(snapshot['snapshot_age'])}s queued_requests={number(snapshot['queued_requests'])}"]
+    if snapshot.get('watchdog'):
+        lines.append(watchdog_summary(snapshot['watchdog']))
     if snapshot['training']:
         lines.append('TRAINING ALL GPUs: ' + _list(snapshot['training']))
     for gpu,entry in snapshot['gpus'].items():
@@ -295,6 +314,11 @@ def rich_status_renderable(plan_dir: Path, **kwargs):
     if snapshot['warnings']:
         footer += '  WARNING: ' + '; '.join(snapshot['warnings'])
     summary_text = Text(_safe(summary) + '\n' + _safe(footer), no_wrap=True, overflow='ellipsis')
+    # Recovery state must remain visible on ordinary terminal widths; otherwise
+    # a stale-runtime warning can push the whole watchdog record off-screen.
+    if snapshot.get('watchdog'):
+        summary_text = Group(summary_text, Text(_safe(watchdog_summary(snapshot['watchdog'])),
+                                               no_wrap=False, overflow='fold'))
 
     def table(title, columns):
         result = Table(title=title, expand=True, padding=(0, 1))
@@ -316,13 +340,14 @@ def rich_status_renderable(plan_dir: Path, **kwargs):
 
     lanes = table('Running jobs', [('Lane', None), ('Mem', None), ('Util', None),
                                    ('Task', 4), ('Progress', 2), ('ETA', None)])
-    gpu_ids = sorted(int(g) for g in snapshot['gpus'])
-    infos = gpu_infos(gpu_ids)
+    gpu_ids = sorted(snapshot['gpus'])
+    infos = gpu_infos([int(g) for g in gpu_ids if str(g).isdigit()])
+    from .monitor import GpuInfo
     extra = []
     shown = set()
     for gpu in gpu_ids:
         entry = snapshot['gpus'][str(gpu)]
-        info = infos[gpu]
+        info = infos[int(gpu)] if str(gpu).isdigit() else GpuInfo(-1, None, None, None, None)
         mem = (f'{info.used_mib / 1024:.1f}/{info.total_mib / 1024:.1f} GiB'
                if info.used_mib is not None and info.total_mib is not None else '?')
         util = f'{info.utilization}%' if info.utilization is not None else '?'
@@ -344,7 +369,9 @@ def rich_status_renderable(plan_dir: Path, **kwargs):
                  if j not in shown and j not in {item[1] for item in extra})
     # One row per GPU, then additional shared clients/CPU jobs as space permits.
     # Three tables cost 15 lines, header 3, and reserve two terminal edge lines.
-    budget = max(3, terminal.lines - 21 - len(gpu_ids))
+    watchdog_lines = (math.ceil(len(watchdog_summary(snapshot['watchdog'])) /
+                               max(1, terminal.columns-4)) if snapshot.get('watchdog') else 0)
+    budget = max(3, terminal.lines - 21 - len(gpu_ids) - watchdog_lines)
     extra_capacity = min(len(extra), max(1, budget // 2)) if extra else 0
     extra_limit = extra_capacity if len(extra) <= extra_capacity else max(0, extra_capacity - 1)
     for lane, job_id in extra[:extra_limit]:
@@ -384,7 +411,8 @@ def rich_status_renderable(plan_dir: Path, **kwargs):
         blocked.add_row(f'... {blocked_count - len(blocked_jobs)} more', '', '')
     if not blocked_count:
         blocked.add_row('none', '', '')
-    return Group(Panel(summary_text, title='Database eval scheduler', expand=True, height=4),
+    return Group(Panel(summary_text, title='Database eval scheduler', expand=True,
+                       height=None if snapshot.get('watchdog') else 4),
                  lanes, ready, blocked)
 
 
@@ -404,3 +432,21 @@ def rich_watch(plan_dir: Path, *, interval: float = 2, **kwargs) -> None:
         while True:
             time.sleep(interval)
             live.update(rich_status_renderable(plan_dir, **kwargs))
+
+
+def watchdog_summary(health):
+    incident = health.get('incident') or {}
+    pause = health.get('pause') or {}
+    action = health.get('action_pending') or {}
+    error = health.get('action_error') or health.get('error')
+    return (f"watchdog={health.get('mode', '?')}/{health.get('phase', '?')} "
+            + (f"action={action['action']} " if action else '')
+            + (f"error={error} " if error else '')
+            +
+            f"progress={health.get('last_useful_progress', '?')} "
+            f"deadline={pause.get('deadline', '-')} "
+            f"incident={incident.get('status', '-')} attempts={incident.get('attempts', 0)}/2 "
+            f"deferred={len(health.get('deferred_evaluations', []))}"
+            + (' checkpoints=' + ','.join(f"{c['ckpt_tag']}@{c.get('deadline','not-started')}"
+                                         for c in health.get('evaluation_checkpoints',[]))
+               if health.get('evaluation_checkpoints') else ''))

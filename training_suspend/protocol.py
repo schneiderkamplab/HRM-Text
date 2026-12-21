@@ -114,3 +114,8 @@ def wait_json(path, expected, interval, timeout=None):
         if timeout is not None and time.monotonic() - start > timeout:
             raise TimeoutError(f"Waiting for {path}")
         time.sleep(interval)
+
+
+def rank_receipt(prefix, rank, multinode=False):
+    """PID namespaces can collide across nodes; global rank is unambiguous."""
+    return f"{prefix}.rank_{rank['rank']}" if multinode else f"{prefix}.{rank['pid']}"

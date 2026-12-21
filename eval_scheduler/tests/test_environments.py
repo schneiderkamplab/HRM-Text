@@ -24,3 +24,17 @@ def test_sync_once_per_pending_project(tmp_path, monkeypatch):
     assert calls[0][0] == ['uv', 'sync', '--verbose', '--locked', '--inexact', '--project',
                             str(tmp_path/'dfm-evals')]
     assert calls[0][1]['check'] is True
+
+
+def test_eval_client_is_offline_without_changing_parent(monkeypatch):
+    import os
+    from eval_scheduler.runtime import eval_client_env
+
+    flags = ("HF_HUB_OFFLINE", "HF_DATASETS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY")
+    for flag in flags:
+        monkeypatch.setenv(flag, "0")
+    monkeypatch.setenv("OPENAI_BASE_URL", "http://localhost:9000")
+    env = eval_client_env(3)
+    assert env["CUDA_VISIBLE_DEVICES"] == "3"
+    assert env["OPENAI_BASE_URL"] == "http://localhost:9000"
+    assert all(env[key] == "1" and os.environ[key] == "0" for key in flags)

@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import os
 import shlex
+import signal
 import subprocess
 import time
 import uuid
@@ -218,7 +219,7 @@ def run_preflight(hosts: list[str], args: argparse.Namespace) -> list[dict[str, 
 def check_master_port(host: str, master_addr: str, port: int, timeout: int) -> None:
     code = (
         "import socket; "
-        f"s=socket.socket(); s.bind(({master_addr!r}, {port})); s.close(); "
+        f"s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(({master_addr!r}, {port})); s.close(); "
         f"print('port {port} available')"
     )
     result = run_ssh(host, f"python3 -c {shlex.quote(code)}", timeout=timeout)
@@ -252,11 +253,19 @@ def remote_agent_command(
         f"--master-port={master_port}",
         *command,
     ]
+    prefix = getattr(args, 'agent_prefix_json', None)
+    if prefix:
+        parts = json.loads(prefix)
+        if not isinstance(parts, list) or not all(isinstance(x, str) for x in parts):
+            raise ValueError('Agent prefix must be a JSON string array')
+        launch = [x.replace('{node_rank}', str(node_rank)) for x in parts] + launch
+    identity_code = "from training_suspend.protocol import atomic_write,process_identity; import sys; atomic_write(sys.argv[2],process_identity(int(sys.argv[1])))"
     return (
         "set -euo pipefail; "
         f"cd {shlex.quote(args.workdir)}; "
         f"mkdir -p {shlex.quote(str(pid_path.parent))}; "
         f"echo $$ > {shlex.quote(str(pid_path))}; "
+        f"{shlex.quote(args.python_env + '/bin/python')} -c {shlex.quote(identity_code)} $$ {shlex.quote(str(pid_path) + '.identity.json')}; "
         f"export PATH={shlex.quote(args.python_env + '/bin')}:$PATH; "
         f"exec env {shell_join(env_parts)} {shell_join(launch)}"
     )
@@ -287,7 +296,7 @@ def launch_agents(
         )
         log_handle = log_path.open("w")
         process = subprocess.Popen(
-            ssh_command(host, f"exec setsid bash -lc {shlex.quote(remote)}"),
+            ssh_command(host, f"exec setsid --wait bash -lc {shlex.quote(remote)}"),
             text=True,
             stdout=log_handle,
             stderr=subprocess.STDOUT,
@@ -296,26 +305,36 @@ def launch_agents(
     return nodes
 
 
+def signal_agent(node: NodeProcess, signal_name: str) -> None:
+    # Validate host/boot/start-time identity before touching a process group.
+    code = """from pathlib import Path
+import os,signal,json
+p=Path(%r)
+if p.exists():
+ saved=json.loads(p.read_text());pid=saved['pid']
+ try:
+  import socket
+  if socket.gethostname()!=saved['host'] or Path('/proc/sys/kernel/random/boot_id').read_text().strip()!=saved['boot_id']:raise RuntimeError('Agent host/boot changed')
+  stat=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()
+  if stat[19]!=str(saved['start_ticks']):raise RuntimeError('Agent PID was reused')
+  if os.getpgid(pid)!=pid:raise RuntimeError('Agent lost process-group ownership')
+  os.killpg(pid,getattr(signal,%r))
+ except (ProcessLookupError,FileNotFoundError):pass
+""" % (str(node.pid_path)+'.identity.json', signal_name)
+    result=run_ssh(node.host,"python3 -c "+shlex.quote(code),timeout=30)
+    if result.returncode:
+        raise RuntimeError(f"Could not safely signal owned agent on {node.host}: {result.stdout}")
+
+
 def terminate_agents(nodes: Sequence[NodeProcess], timeout: int) -> None:
     active = [node for node in nodes if node.process.poll() is None]
-    for node in active:
-        remote = (
-            f"if test -s {shlex.quote(str(node.pid_path))}; then "
-            f"pid=$(cat {shlex.quote(str(node.pid_path))}); kill -TERM -- -$pid 2>/dev/null || true; fi"
-        )
-        run_ssh(node.host, remote, timeout=30)
+    for node in active:signal_agent(node,'SIGTERM')
     deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline and any(
-        node.process.poll() is None for node in active
-    ):
+    while time.monotonic() < deadline and any(node.process.poll() is None for node in active):
         time.sleep(0.5)
     for node in active:
         if node.process.poll() is None:
-            remote = (
-                f"if test -s {shlex.quote(str(node.pid_path))}; then "
-                f"pid=$(cat {shlex.quote(str(node.pid_path))}); kill -KILL -- -$pid 2>/dev/null || true; fi"
-            )
-            run_ssh(node.host, remote, timeout=30)
+            signal_agent(node,'SIGKILL')
             node.process.terminate()
 
 
@@ -364,6 +383,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--required-path", action="append", default=[])
     parser.add_argument("--env", action="append", default=[])
     parser.add_argument("--nccl-interface")
+    parser.add_argument("--agent-prefix-json", help="Optional per-node launcher argv prefix; supports {node_rank}")
     parser.add_argument("--skip-preflight", action="store_true")
     parser.add_argument("--skip-nccl-smoke", action="store_true")
     parser.add_argument("--preflight-only", action="store_true")
@@ -386,6 +406,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit(143)))
     hosts = parse_hostfile(args.hostfile)
     run_id = (
         dt.datetime.now(dt.UTC).strftime("%Y%m%d_%H%M%S") + "_" + uuid.uuid4().hex[:8]

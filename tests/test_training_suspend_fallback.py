@@ -73,18 +73,18 @@ class RecoveryTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 verified_checkpoint(self.ready)
 
-    @patch('training_suspend.supervisor.subprocess.run')
+    @patch('training_suspend.supervisor.run_restore_controller')
     def test_busy_gpu_defers_without_failure(self, run):
         run.return_value = subprocess.CompletedProcess([], 75)
         self.assertFalse(restore_or_fail(self.root, '/unused', 1, 1))
 
-    @patch('training_suspend.supervisor.subprocess.run')
+    @patch('training_suspend.supervisor.run_restore_controller')
     def test_restore_failure_propagates_to_fallback(self, run):
         run.return_value = subprocess.CompletedProcess([], 1)
         with self.assertRaises(subprocess.CalledProcessError):
             restore_or_fail(self.root, '/unused', 1, 1)
 
-    @patch('training_suspend.supervisor.subprocess.run')
+    @patch('training_suspend.supervisor.run_restore_controller')
     def test_restore_requires_rank_acknowledgement(self, run):
         run.return_value = subprocess.CompletedProcess([], 0)
         with self.assertRaises(TimeoutError):
