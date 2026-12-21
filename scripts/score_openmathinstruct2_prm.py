@@ -85,7 +85,7 @@ def score_files(args: argparse.Namespace, files: list[Path]) -> None:
     from transformers import AutoTokenizer
     from vllm import LLM
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, trust_remote_code=True)
     llm = LLM(
         model=str(args.model),
         runner="pooling",

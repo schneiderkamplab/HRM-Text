@@ -45,7 +45,7 @@ def verify(kind,root,output,model=None):
         adapter = Path('scripts')/('dfm16_story_adapter.py' if kind == 'stories' else 'dfm16_answer_adapter.py')
         config['implementation'][str(adapter.resolve())] = file_hash(adapter)
         if kind == 'answers':
-            for dependency in ('dfm16_verification.py', 'dfm16_verifier_worker.py'):
+            for dependency in ('dfm16_verification.py', 'dfm16_verifier_worker.py', 'dfm16_schema.py', 'dfm16_cipher_verifier.py'):
                 path = Path('scripts')/dependency
                 config['implementation'][str(path.resolve())] = file_hash(path)
     path=output/'pipeline/configuration.json'

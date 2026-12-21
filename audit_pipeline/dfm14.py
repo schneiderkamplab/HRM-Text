@@ -116,6 +116,8 @@ class Audit(Journals):
         if file_hash(path)!=job['sha256']:raise ValueError('Changed audit input')
         records=list(rows(path));ids={r['audit_id'] for r in records}
         if len(ids)!=len(records) or len(records)!=job['rows']:raise ValueError('Invalid audit count/IDs')
+        for record in records:
+            record.setdefault('task', job['task'])
         history=old_audit.recover_journal(folder/self.journal_name,ids)
         return [r for r in records if r['audit_id'] not in history],{k:self.compact(v) for k,v in history.items()}
 

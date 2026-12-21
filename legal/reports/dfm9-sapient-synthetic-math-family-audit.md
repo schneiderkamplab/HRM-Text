@@ -41,6 +41,12 @@ another upstream source.
 Result: direct open-licence basis. Preserve PleIAs/Wikipedia attribution and
 assess the scope of CC-BY-SA obligations when distributing data derivatives.
 
+**DFM16 verification, 2026-12-05.** The 500-shard DFM16 conversion includes retrieved documents alongside queries in retrieval instructions. The earlier query-and-answer description omits this material. The native inventory accounts for 60,934,844 rows and 21,577,341,288 stored tokens. [Row reconciliation](../dfm16/synth-retrieval-summary-500.json)
+
+For detected seed passages outside the retrieval-document analysis, the source register associates 1,014,420 passage occurrences with 41,775 English Wikipedia URLs and the publisher's CC BY-SA 4.0 seed label. [Source register](../dfm16/synth-passage-credits-500.jsonl.gz)
+
+Of 4,347,774 retrieved documents, 1,227,733 have a unique corroborated source and 3,110,785 have multiple text matches with exactly one publisher-listed candidate. Another 9,256 documents spanning 3,364,321 stored tokens have unresolved source attribution. The conditional redistribution review still requires applicable source credits, notices and share-alike terms. [Attribution evidence](../dfm16/synth-catalogue-summary-500.json) · [Unresolved intervals](../dfm16/synth-unassigned-blocks-500.jsonl.gz)
+
 ## DeepMind Mathematics
 
 The 168 local files are direct conversions of the `train-easy`,
