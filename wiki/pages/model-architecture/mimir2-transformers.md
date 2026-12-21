@@ -5,7 +5,7 @@ description: Full upstream Transformers checkout with a modular HRM-Text-v2 mode
 tags: [architecture, transformers, mimir2, export, hrm-v2]
 status: draft
 confidence: high
-last_updated: 2026-10-19
+last_updated: 2026-12-21
 ---
 # Mimir2 Transformers Implementation
 
@@ -106,6 +106,26 @@ PATH="$PWD/.venv/bin:$PATH" make style
 ```
 
 No full-size/GPU qualification or production rollout is implied by these tests.
+
+## Cross-state export tests on DFM, 2026-12-21
+
+The base Mimir2 checkout lacks the cross-injection weights used in the
+November concatenation experiments. The ordinary HRM environment lacks
+the Mimir2 Transformers module. Use the experiment's serving checkout
+and append HRM dependencies for training imports such as `coolname`.
+The serving checkout is a local dependency outside the tracked sources.
+From the repository root, all eight CPU tests passed with this command.
+
+```bash
+F=$PWD/logs/repairs/dfm-concat-sqrt-20261127/serving/transformers/src
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2
+PYTHONPATH="$PWD:$PWD/eval_scheduler:$F" /home/ucloud/miniforge3/envs/mimir2/bin/python -c '
+import sys
+sys.path.append("/home/ucloud/miniforge3/envs/hrm/lib/python3.13/site-packages")
+import pytest
+sys.exit(pytest.main(sys.argv[1:]))
+' -q tests/test_concat_state_injection.py tests/test_cross_state_hf_parity.py
+```
 
 ## Related
 
