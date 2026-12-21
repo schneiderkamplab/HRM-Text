@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "preparation_not_launchable",
+  "model": {
+    "repo_id": "openeurollm/prelude-base",
+    "revision": "bc971693b7c3a0928d88aaac758aa56f9ff20b72",
+    "looping": false,
+    "layers": 36,
+    "snapshot": "/home/ucloud/.cache/huggingface/hub/models--openeurollm--prelude-base/snapshots/bc971693b7c3a0928d88aaac758aa56f9ff20b72",
+    "native_arch": "prelude@PreludeModel",
+    "native_head": "prelude@PreludeHead"
+  },
+  "dataset": {
+    "source": "incoming/mimir-xl-20261015/data/sampled_dfm15",
+    "source_epoch": 0,
+    "epochs": 1,
+    "destination": "data/sampled_dfm15_prelude_32k",
+    "retokenization_required": false,
+    "preserve_source_weights_and_sample_multiplicity": true,
+    "target_only_loss": true,
+    "attention": "causal_with_isolated_packed_examples",
+    "source_counts": {
+      "sampled_rows": 408412700,
+      "prompt_tokens": 86754166928,
+      "response_tokens": 47762463806
+    },
+    "retokenized_input_tokens": 139683288259,
+    "tokenizer": "data/models/prelude-gemma4-tokenizer",
+    "chat_template_policy": "exact sampled DFM15 Gemma4 template; rename existing Prelude special IDs; no ordinary-vocabulary replacement",
+    "length_policy": {
+      "max_input_tokens": 32768,
+      "overlength": "drop_whole_example_without_truncation"
+    },
+    "selected_counts": {
+      "dropped_input_tokens": 7845792,
+      "dropped_rows": 218,
+      "dropped_supervised_tokens": 7655391,
+      "kept_input_tokens": 139683288259,
+      "kept_rows": 408412482,
+      "kept_supervised_tokens": 50283565883
+    }
+  },
+  "optimizer_proposal": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "gradient_clip_norm": 1.0,
+    "new_optimizer_state": true,
+    "lr_auto": false
+  },
+  "batch_proposal": {
+    "global_nonpadding_input_tokens_per_update": 262144,
+    "context_length": 32768,
+    "microbatch_and_accumulation": "32K packed x 8 GPUs x GAS1; 32K sample cap; six-block full-resharding candidate passed nine-update fit test",
+    "world_size": 8,
+    "gradient_accumulation_steps": 1,
+    "max_sample_input_tokens": 32768,
+    "packed_input_tokens_per_gpu": 32768
+  },
+  "lr_schedule_proposal": {
+    "clock": "optimizer_updates",
+    "initial_lr": 0.0,
+    "peak_lr": 0.0001,
+    "warmup": "linear",
+    "warmup_updates": 5000,
+    "after_warmup": "cosine_to_epoch_end",
+    "final_lr": 1e-05,
+    "total_updates": 534425,
+    "resume": "preserve optimizer and completed update count; do not restart warmup"
+  },
+  "implementation_pending": [
+    "Extended six-block full-resharding pilot/restart",
+    "Isolated Prelude CUDA suspend/resume qualification",
+    "HF/vLLM serving verification",
+    "Scheduler plan, artifact isolation and continuation preflight"
+  ],
+  "launch_authorized": false,
+  "superseded_lr_schedule_proposal_20261130": {
+    "clock": "cumulative_actual_nonpadding_input_tokens",
+    "initial_lr": 0.0,
+    "peak_lr": 2e-05,
+    "warmup": "linear",
+    "warmup_input_tokens": 262144000,
+    "after_warmup": "cosine_to_epoch_end",
+    "final_lr": 2e-06,
+    "epoch_end_input_tokens": null,
+    "resume": "preserve token counter and optimizer; never restart warmup"
+  }
+}
