@@ -4,7 +4,7 @@ title: Fixed-membership multi-node CUDA suspension
 description: Opt-in global rank quiescence, SSH-controlled offload and restore, and qualification-gated scheduler integration.
 tags: [training, multinode, cuda, checkpointing, operations]
 status: draft
-last_updated: 2026-11-30
+last_updated: 2026-12-21
 confidence: high
 ---
 # Fixed-membership multi-node CUDA suspension
@@ -107,3 +107,19 @@ Regression execution note: hide GPUs (`CUDA_VISIBLE_DEVICES=''`) for CPU-only
 DCP comparison tests on a busy production host. PyTorch's DCP writer otherwise
 tries to initialize a CUDA stream even for CPU tensors; the first rerun failed
 with allocation OOM for that reason. No CUDA checkpoint/offload test was run.
+
+## Prelude disk handoff on 2026-12-21
+
+The opening deployment restriction describes the November rollout. For
+the two December Prelude jobs, the scheduler uses the multi-node launcher.
+The DFM15 280K handoff used a complete disk checkpoint, with all ranks
+paused before shutdown. The backup receipt records 19 files totalling
+109,140,697,469 bytes. All 13,230 old jobs are pending behind the explicit
+stop. The new [DFM16 plan](../dfm16-final.md) has its own scheduler.
+
+The old launcher waited 120 seconds on an already exited child. Calling
+`Popen.wait()` inside the signal handler reentered the wait while the outer
+call still held its lock. The repository launcher now unwinds the wait
+before terminating and reaping the child and dedicated KVS. The CPU test
+`tests/test_multinode_launcher_exit.py` covers SIGTERM and SIGINT. This
+change has not been installed over the active trainers' launchers.

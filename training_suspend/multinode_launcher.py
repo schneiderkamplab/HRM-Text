@@ -34,14 +34,20 @@ def main():
                 child=subprocess.Popen(command,start_new_session=True)
                 atomic_write(root/'multinode-launcher.json',dict(identity=process_identity(),kvs=process_identity(redis.pid),agent_launcher=process_identity(child.pid),command=command))
                 def stop(*_):
-                    child.send_signal(signal.SIGTERM)
-                    child.wait(timeout=120)
+                    # Unwind wait() before cleanup acquires Popen's waitpid lock.
+                    for sig in (signal.SIGTERM, signal.SIGINT):
+                        signal.signal(sig, signal.SIG_IGN)
                     raise SystemExit(143)
-                for sig in (signal.SIGTERM,signal.SIGINT):signal.signal(sig,stop)
+                for sig in (signal.SIGTERM, signal.SIGINT):
+                    signal.signal(sig, stop)
                 raise SystemExit(child.wait())
             finally:
-                if child is not None and child.poll() is None:
-                    child.send_signal(signal.SIGTERM);child.wait(timeout=120)
-                redis.terminate();redis.wait(timeout=20)
+                try:
+                    if child is not None and child.poll() is None:
+                        child.terminate()
+                        child.wait(timeout=120)
+                finally:
+                    redis.terminate()
+                    redis.wait(timeout=20)
 
 if __name__=='__main__':main()
