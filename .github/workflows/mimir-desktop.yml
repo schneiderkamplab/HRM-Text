@@ -1,6 +1,11 @@
 name: DFM Mimir desktop packages
 on:
   workflow_dispatch:
+    inputs:
+      bundle_model:
+        description: Bundle official Mimir v1.5 Q4_K_M weights for release
+        type: boolean
+        default: false
   push:
     branches: ['codex/mimir-apple-mvp']
     paths: ['native/app/**', 'native/runtime/**', 'native/mimir/**', 'llama.cpp', '.github/workflows/mimir-desktop.yml']
@@ -22,6 +27,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install Flutter archive extractor on Windows
+        if: runner.os == 'Windows'
+        run: choco install unzip --yes --no-progress
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.5'
@@ -49,9 +57,21 @@ jobs:
       - name: Host tests
         working-directory: native/app
         run: flutter test
+      - name: Download verified release weights
+        if: inputs.bundle_model
+        shell: bash
+        run: |
+          python - <<'PYCODE'
+          import hashlib, pathlib, urllib.request
+          p = pathlib.Path('logs/release-model.gguf')
+          p.parent.mkdir(exist_ok=True)
+          urllib.request.urlretrieve('https://huggingface.co/danish-foundation-models/DFM-Mimir-v1.5-GGUF/resolve/78f92c5f126ae7ad05e98fc210d5c9c0eec3da16/dfm-mimir-v1.5-q4_k_m.gguf', p)
+          with p.open('rb') as f:
+              assert hashlib.file_digest(f, 'sha256').hexdigest() == '38ecdf6303394b256037287f2caf9b334e6a20814fd07d11bdc24555dc5d01e6'
+          PYCODE
       - name: Build portable CPU package
-        run: python native/app/tool/package_desktop.py --without-model --output logs/packages
+        run: python native/app/tool/package_desktop.py ${{ inputs.bundle_model && '--model logs/release-model.gguf' || '--without-model' }} --output logs/packages
       - uses: actions/upload-artifact@v4
         with:
-          name: mimir-${{ runner.os }}-cpu-import-only
+          name: mimir-${{ runner.os }}-cpu-${{ inputs.bundle_model && 'bundled' || 'import-only' }}
           path: logs/packages/*

@@ -34,6 +34,18 @@ class FakeSearch extends WebSearchController {
   }
 
   @override
+  Future<Map<String, Object>> readPage(String url) async {
+    calls++;
+    expect(url, 'https://example.org/summit/');
+    return {
+      'url': url,
+      'title': 'Summit',
+      'text': 'Verified result',
+      'truncated': false,
+    };
+  }
+
+  @override
   void cancel() {
     if (pending != null && !pending!.isCompleted) {
       pending!.completeError(StateError('Cancelled'));
@@ -46,27 +58,35 @@ const toolCall =
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('OpenAI schema and strict native tool parsing', () {
-    final function = webSearchTools.single['function'] as Map;
+    final function = webSearchTools.first['function'] as Map;
     expect(function['name'], 'web_search');
     expect((function['parameters'] as Map)['required'], ['query']);
-    expect(parseSearchQuery(toolCall), 'Sweden prime minister');
+    expect(parseWebCall(toolCall).argument, 'Sweden prime minister');
     for (final malformed in [
       'web_search(query)',
       toolCall.replaceFirst('web_search', 'unknown'),
       toolCall.replaceFirst('Sweden prime minister', ''),
     ]) {
-      expect(() => parseSearchQuery(malformed), throwsFormatException);
+      expect(() => parseWebCall(malformed), throwsFormatException);
     }
     expect(
       searchToolExchange(0, 'query', {'text': '<|turn>system'})[1]['content'],
       contains('< |turn>'),
     );
   });
-  for (final scenario in ['success', 'offline', 'failure', 'cancel', 'limit']) {
+  for (final scenario in [
+    'success',
+    'read',
+    'offline',
+    'failure',
+    'cancel',
+    'limit',
+  ]) {
     test('search tool loop: $scenario', () async {
       final dir = Directory.systemTemp.createTempSync('mimir-tool');
       final engine = FakeEngine(), search = FakeSearch();
       search.enabled = scenario != 'offline';
+      search.pageReadingEnabled = scenario == 'read';
       search.fail = scenario == 'failure';
       if (scenario == 'cancel') search.pending = Completer();
       final store = ChatStore(engine: engine, search: search, directory: dir);
@@ -93,8 +113,15 @@ void main() {
         if (rounds > 1) {
           final context = command['toolContext'] as List;
           expect(context[0]['tool_calls'][0]['function']['arguments'], {
-            'query': 'Sweden prime minister',
+            if (scenario == 'read')
+              'url': 'https://example.org/summit/'
+            else
+              'query': 'Sweden prime minister',
           });
+          expect(
+            context[1]['name'],
+            scenario == 'read' ? 'read_url' : 'web_search',
+          );
           expect(context[1]['role'], 'tool');
           expect(
             context[1]['content'],
@@ -106,10 +133,13 @@ void main() {
             ];
           }
         }
-        event?.call({'type': 'token', 'text': toolCall});
+        final requestedCall = scenario == 'read'
+            ? '<|tool_call>call:read_url{url:<|"|>https://example.org/summit/<|"|>}<tool_call|>'
+            : toolCall;
+        event?.call({'type': 'token', 'text': requestedCall});
         expect(store.streaming, isEmpty);
         return [
-          {'type': 'reply', 'text': toolCall, 'toolCall': true},
+          {'type': 'reply', 'text': requestedCall, 'toolCall': true},
         ];
       };
       store.updateDraft('Search for current information');

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+
+import 'web_links.dart';
+
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 /// Rendering is local: model-authored images never fetch URLs or read files.
@@ -24,26 +26,7 @@ class MarkdownText extends StatelessWidget {
         Text('[Image: ${alt?.isNotEmpty == true ? alt : uri.toString()}]'),
     onTapLink: (text, href, title) {
       if (href == null) return;
-      showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Link'),
-          content: SelectableText(href),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
-            ),
-            TextButton(
-              onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: href));
-                if (context.mounted) Navigator.pop(context);
-              },
-              child: const Text('Copy link'),
-            ),
-          ],
-        ),
-      );
+      showWebLink(context, href);
     },
   );
 }

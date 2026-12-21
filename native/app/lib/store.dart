@@ -20,10 +20,14 @@ class ChatStore extends ChangeNotifier {
   Directory? directory;
   final bool manualStartup;
   String? _sessionDevice;
-  ChatStore({InferenceEngine? engine, WebSearchController? search, this.directory, bool? manualStartup})
-    : manualStartup = manualStartup ?? Platform.isAndroid,
-      engine = engine ?? NativeEngine(),
-      search = search ?? WebSearchController();
+  ChatStore({
+    InferenceEngine? engine,
+    WebSearchController? search,
+    this.directory,
+    bool? manualStartup,
+  }) : manualStartup = manualStartup ?? Platform.isAndroid,
+       engine = engine ?? NativeEngine(),
+       search = search ?? WebSearchController();
   final ModelLibrary library = ModelLibrary();
   List<Conversation> chats = [];
   String? selected, notice;
@@ -63,14 +67,17 @@ class ChatStore extends ChangeNotifier {
       compacting = false,
       closing = false;
   final WebSearchController search;
+  String webActivity = 'searching';
   bool searching = false, _stopRequested = false;
   static const minimumTextScale = 0.75, maximumTextScale = 2.0;
   double _textScale = 1.0;
   double get textScale => _textScale;
 
   Future<void> setTextScale(double value) async {
-    if (!value.isFinite || value < minimumTextScale ||
-        value > maximumTextScale || value == _textScale) {
+    if (!value.isFinite ||
+        value < minimumTextScale ||
+        value > maximumTextScale ||
+        value == _textScale) {
       return;
     }
     _textScale = value;
@@ -92,15 +99,28 @@ class ChatStore extends ChangeNotifier {
       persistence = true;
   static const defaultRepetitionPenalty = 1.1;
   double temperature = 0, repetitionPenalty = defaultRepetitionPenalty;
-  static double _samplingValue(dynamic value, double fallback, double min, double max) {
+  static double _samplingValue(
+    dynamic value,
+    double fallback,
+    double min,
+    double max,
+  ) {
     return value is num && value.isFinite && value >= min && value <= max
-        ? value.toDouble() : fallback;
+        ? value.toDouble()
+        : fallback;
   }
 
-  Future<void> setSampling({required double temperature, required double repetitionPenalty}) async {
+  Future<void> setSampling({
+    required double temperature,
+    required double repetitionPenalty,
+  }) async {
     if (busy) return;
-    if (!temperature.isFinite || temperature < 0 || temperature > 2 ||
-        !repetitionPenalty.isFinite || repetitionPenalty < 1 || repetitionPenalty > 2) {
+    if (!temperature.isFinite ||
+        temperature < 0 ||
+        temperature > 2 ||
+        !repetitionPenalty.isFinite ||
+        repetitionPenalty < 1 ||
+        repetitionPenalty > 2) {
       notice = 'Temperature must be 0–2 and repetition penalty 1–2.';
       notifyListeners();
       return;
@@ -171,9 +191,19 @@ class ChatStore extends ChangeNotifier {
       : (visibleSummary!['position'] ?? visibleSummary!['covered'] as int)
                 .clamp(0, messages.length)
             as int;
-  String get activity =>
-      searching ? 'DFM Mimir is searching…' :
-      compacting ? 'DFM Mimir is compacting…' : 'DFM Mimir is thinking…';
+  List<Map<String, dynamic>> get availableWebTools =>
+      webSearchTools.where((tool) {
+        final name = (tool['function'] as Map)['name'];
+        return name == 'read_url'
+            ? search.pageReadingEnabled
+            : search.enabled && search.configured;
+      }).toList();
+
+  String get activity => searching
+      ? 'DFM Mimir is $webActivity…'
+      : compacting
+      ? 'DFM Mimir is compacting…'
+      : 'DFM Mimir is thinking…';
   void setNotice(String? value) {
     notice = value;
     notifyListeners();
@@ -212,14 +242,24 @@ class ChatStore extends ChangeNotifier {
             throw const FormatException('Duplicate chats');
           }
           selected = j['selected'];
-          _textScale = _samplingValue(j['textScale'], 1, minimumTextScale, maximumTextScale);
+          _textScale = _samplingValue(
+            j['textScale'],
+            1,
+            minimumTextScale,
+            maximumTextScale,
+          );
           onlineFeedback = j['onlineFeedback'] == true;
           search.enabled = j['onlineSearch'] == true;
+          search.restoreSettings(j);
           compact = j['compact'] ?? true;
           mixedLM = j['mixedLM'] ?? true;
           temperature = _samplingValue(j['temperature'], 0, 0, 2);
           repetitionPenalty = _samplingValue(
-            j['repetitionPenalty'], defaultRepetitionPenalty, 1, 2);
+            j['repetitionPenalty'],
+            defaultRepetitionPenalty,
+            1,
+            2,
+          );
           // Adopt the stronger default once; later explicit 1.0 choices persist.
           if (j['samplingDefaultsVersion'] == null && repetitionPenalty == 1) {
             repetitionPenalty = defaultRepetitionPenalty;
@@ -230,11 +270,16 @@ class ChatStore extends ChangeNotifier {
           reply = j['reply'] ?? 512;
           device = j['device'] ?? 'auto';
           model = j['model'];
-          cachedCatalog = j['modelCatalog'] == null ? null : jsonEncode(j['modelCatalog']);
-          library.setUserRepositories((j['userModelRepositories'] as List? ?? []).cast<String>());
+          cachedCatalog = j['modelCatalog'] == null
+              ? null
+              : jsonEncode(j['modelCatalog']);
+          library.setUserRepositories(
+            (j['userModelRepositories'] as List? ?? []).cast<String>(),
+          );
           library.online = j['modelNetwork'] == true;
           library.installed = (j['installedModels'] as List? ?? [])
-              .map((m) => Json.from(m)).toList();
+              .map((m) => Json.from(m))
+              .toList();
           library.unavailable = (j['unavailableModels'] as List? ?? [])
               .map((m) => Json.from(m))
               .where((m) => library.allowsRepository(m['repo']))
@@ -261,8 +306,11 @@ class ChatStore extends ChangeNotifier {
       library.readCatalog(await rootBundle.loadString('assets/models.json'));
       if (cachedCatalog != null) {
         final shippedCatalog = List<ModelArtifact>.of(library.catalog);
-        try { library.readCatalog(cachedCatalog); }
-        catch (_) { notice = 'Saved model catalog could not be read; using the bundled catalog.'; }
+        try {
+          library.readCatalog(cachedCatalog);
+        } catch (_) {
+          notice = 'Saved model catalog could not be read; using the bundled catalog.';
+        }
         final shippedIds = shippedCatalog.map((a) => a.id).toSet();
         library.catalog = [
           ...shippedCatalog,
@@ -439,7 +487,9 @@ class ChatStore extends ChangeNotifier {
   }
 
   Future<void> deleteModel(Json entry) async {
-    if (busy || entry['bundled'] == true || entry['id'] == model?['id'] ||
+    if (busy ||
+        entry['bundled'] == true ||
+        entry['id'] == model?['id'] ||
         entry['id'] == library.downloading) {
       return;
     }
@@ -449,7 +499,9 @@ class ChatStore extends ChangeNotifier {
       final file = File(entry['path']);
       // Only delete app-owned files, never an arbitrary imported source path.
       final owned = p.join(directory!.path, 'models', "${entry['id']}.gguf");
-      if (p.equals(file.path, owned) && await file.exists()) await file.delete();
+      if (p.equals(file.path, owned) && await file.exists()) {
+        await file.delete();
+      }
       library.installed.removeWhere((m) => m['id'] == entry['id']);
       await save();
       notifyListeners();
@@ -636,7 +688,7 @@ class ChatStore extends ChangeNotifier {
     try {
       final events = await engine.command({
         'op': 'count',
-        if (search.enabled && search.configured) 'tools': webSearchTools,
+        if (availableWebTools.isNotEmpty) 'tools': availableWebTools,
         'history': messages,
         'memory': active?.memory,
         'compact': compact,
@@ -683,13 +735,14 @@ class ChatStore extends ChangeNotifier {
           result = {'cancelled': true};
           break;
         }
-        final toolsEnabled = search.enabled && search.configured && round < 2;
+        final tools = availableWebTools;
+        final toolsEnabled = tools.isNotEmpty && round < 2;
         streaming = '';
         String rawStream = '';
         final events = await engine.command(
           {
             'op': 'reply',
-            if (toolsEnabled) 'tools': webSearchTools,
+            if (toolsEnabled) 'tools': tools,
             if (toolContext.isNotEmpty) 'toolContext': toolContext,
             'conversation': c.id,
             'history': c.messages,
@@ -733,40 +786,51 @@ class ChatStore extends ChangeNotifier {
         if (result['toolCall'] != true) {
           if ((result['text'] as String? ?? '').contains('<|tool_call>')) {
             throw StateError(
-              'Mimir produced an incomplete search request. Increase the reply budget or retry.',
+              'Mimir produced an incomplete web request. Increase the reply budget or retry.',
             );
           }
           break;
         }
         if (!toolsEnabled) {
           throw StateError(
-            'Mimir exceeded the two-search limit. Please try a more specific question.',
+            'Mimir exceeded the two-web-request limit. Please try a more specific question.',
           );
         }
-        final query = parseSearchQuery(result['text'] as String);
+        final call = parseWebCall(result['text'] as String);
+        if (!availableWebTools.any(
+          (tool) => (tool['function'] as Map)['name'] == call.name,
+        )) {
+          throw StateError('This web tool is disabled in settings.');
+        }
+        final query = call.argument;
+        webActivity = call.name == 'read_url' ? 'reading a page' : 'searching';
         searching = true;
         streaming = '';
         notifyListeners();
         Object searchResult;
         try {
-          final results = await search.search(query);
-          searchResult = {
-            'results': results
-                .map(
-                  (r) => {
-                    'title': r['title'],
-                    'url': r['url'],
-                    'description': (r['description'] ?? '').substring(
-                      0,
-                      (r['description'] ?? '').length.clamp(0, 500),
-                    ),
-                  },
-                )
-                .toList(),
-          };
+          if (call.name == 'read_url') {
+            searchResult = await search.readPage(query);
+          } else {
+            final results = await search.search(query);
+            searchResult = {
+              'results': results
+                  .map(
+                    (r) => {
+                      'title': r['title'],
+                      'url': r['url'],
+                      'description': (r['description'] ?? '').substring(
+                        0,
+                        (r['description'] ?? '').length.clamp(0, 500),
+                      ),
+                    },
+                  )
+                  .toList(),
+            };
+          }
         } catch (_) {
           searchResult = {
-            'error': 'Web search unavailable. Tell the user you could not verify current information.',
+            'error': 'Web request unavailable. Tell the user you could not read or verify the source.',
           };
         } finally {
           searching = false;
@@ -775,7 +839,9 @@ class ChatStore extends ChangeNotifier {
           result = {'cancelled': true};
           break;
         }
-        toolContext.addAll(searchToolExchange(round, query, searchResult));
+        toolContext.addAll(
+          searchToolExchange(round, query, searchResult, name: call.name),
+        );
         generationMemory = result['memory'] == null
             ? generationMemory
             : Json.from(result['memory']);
@@ -847,8 +913,12 @@ class ChatStore extends ChangeNotifier {
   Future<void> save() {
     if (!persistence || directory == null) return Future.value();
     if (model != null) model!['profile'] = profile.data;
-    final installedIndex = library.installed.indexWhere((m) => m['id'] == model?['id']);
-    if (installedIndex >= 0) library.installed[installedIndex] = Json.from(model!);
+    final installedIndex = library.installed.indexWhere(
+      (m) => m['id'] == model?['id'],
+    );
+    if (installedIndex >= 0) {
+      library.installed[installedIndex] = Json.from(model!);
+    }
     final data = jsonEncode({
       'version': 1,
       'chats': chats.map((c) => c.toJson()).toList(),
@@ -857,9 +927,15 @@ class ChatStore extends ChangeNotifier {
       'textScale': textScale,
       'onlineFeedback': onlineFeedback,
       'onlineSearch': search.enabled,
+      'pageReadingEnabled': search.pageReadingEnabled,
+      'searchProvider': search.provider.name,
+      'searxngEndpoint': search.searxngEndpoint,
       'modelNetwork': library.online,
       'userModelRepositories': library.userRepositories,
-      'modelCatalog': {'version': 1, 'models': library.catalog.map((a) => a.data).toList()},
+      'modelCatalog': {
+        'version': 1,
+        'models': library.catalog.map((a) => a.data).toList(),
+      },
       'installedModels': library.installed,
       'discoveredModels': library.discovered,
       'unavailableModels': library.unavailable,

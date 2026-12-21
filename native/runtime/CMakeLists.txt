@@ -16,6 +16,12 @@ if(MIMIR_BUILD_TESTS)
 endif()
 set(GGML_METAL_EMBED_LIBRARY ON CACHE BOOL "" FORCE)
 add_subdirectory(../mimir mimir)
+if(GGML_VULKAN)
+    # ggml includes SPIR-V types directly. SDKs with separate Vulkan/SPIR-V
+    # include roots (notably Android cross-builds) need this usage requirement.
+    find_package(SPIRV-Headers CONFIG REQUIRED)
+    target_link_libraries(ggml-vulkan PRIVATE SPIRV-Headers::SPIRV-Headers)
+endif()
 add_library(MimirRuntime SHARED mimir_ffi.cpp)
 target_include_directories(MimirRuntime PRIVATE ../mimir/tools ../../llama.cpp/vendor)
 target_link_libraries(MimirRuntime PRIVATE mimir-chat-lib)

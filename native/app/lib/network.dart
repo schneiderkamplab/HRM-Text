@@ -6,13 +6,15 @@ import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 
 /// Apple HTTPS uses URLSession; other platforms retain Dart's HTTP transport.
-http.Client createNetworkClient() {
+http.Client createNetworkClient({
+  Duration requestTimeout = const Duration(seconds: 30),
+}) {
   if (Platform.isIOS || Platform.isMacOS) {
     final config = URLSessionConfiguration.ephemeralSessionConfiguration()
       ..httpShouldSetCookies = false
       ..requestCachePolicy =
           NSURLRequestCachePolicy.NSURLRequestReloadIgnoringLocalCacheData
-      ..timeoutIntervalForRequest = const Duration(seconds: 30);
+      ..timeoutIntervalForRequest = requestTimeout;
     return CupertinoClient.fromSessionConfiguration(config);
   }
   return IOClient(
