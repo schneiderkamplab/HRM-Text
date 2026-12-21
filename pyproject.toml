@@ -30,6 +30,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+contamination-audit = [
+    "pyahocorasick",
+    "rapidfuzz",
+    "regex",
+    "tokenizers",
+]
 dfm12 = [
     "ijson>=3.4",
 ]
