@@ -13,6 +13,7 @@ from dfm12.io import load
 from dfm12.prepare import Renderer
 from dfm14.native_instructions import count, convert
 from scripts.dfm16_verification import check
+from scripts.dfm16_schema import preflight_schema
 
 
 class Answers(Audit):
@@ -27,9 +28,13 @@ class Answers(Audit):
                     raise ValueError('Changed verifier checkout: '+repo)
 
     def request(self, row):
+        if 'schema' in row and preflight_schema(row['schema']) != row['schema']:
+            raise ValueError('Schema requires a versioned preparation repair before generation')
         payload = dict(model=self.model, messages=row['messages'], temperature=.2,
                        max_tokens=row.get('max_tokens', 4096),
                        chat_template_kwargs=dict(enable_thinking=False))
+        if row.get('recovery_mode') == 'structured':
+            payload['response_format'] = dict(type='json_object')
         if row.get('tools'):
             payload.update(tools=row['tools'], tool_choice='auto')
         return payload
@@ -59,8 +64,12 @@ class Answers(Audit):
         row = item[1]
         result = dict(audit_id=row['audit_id'], input_id=row['id'], policy=review.VERSION)
         for attempt in (1, 2):
+            body = None
             try:
-                body = await http.post(await cpu.call(self.request, row))
+                request = await cpu.call(self.request, row)
+                if attempt == 2 and result.get('schema_backend_rejected'):
+                    request.pop('response_format', None)
+                body = await http.post(request)
                 candidate = await cpu.call(self.candidate, body, row)
                 verification = row.get('verification')
                 if verification:
@@ -85,6 +94,10 @@ class Answers(Audit):
                 break
             except (httpx.HTTPError, ValueError, KeyError, TypeError, IndexError,
                     jsonschema.ValidationError, jsonschema.SchemaError, Unresolvable, subprocess.TimeoutExpired) as exc:
+                if row.get('recovery_mode'):
+                    result.setdefault('failed_attempts', []).append(dict(attempt=attempt, generation=body, error=str(exc)[:1000]))
+                    if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 400:
+                        result['schema_backend_rejected'] = True
                 result.update(status='infrastructure_or_invalid_review', attempt=attempt,
                               error=dict(type=type(exc).__name__, message=str(exc)[:500]))
         await disk.call(self.commit, item, result)

@@ -99,9 +99,10 @@ def prepare_structured_answers(root):
         pending.clear()
     for record in rows(source/'generation-pending.jsonl'):
         raw = record['source']
-        from scripts.dfm16_schema import checked_schema
+        from scripts.dfm16_schema import checked_schema, preflight_schema, corrected_schema_messages
         try:
-            schema = checked_schema(json.loads(raw['schema_str']))
+            original_schema = checked_schema(json.loads(raw['schema_str']))
+            schema = preflight_schema(original_schema)
         except (ValueError, TypeError, jsonschema.SchemaError) as exc:
             invalid_schemas.append(dict(provenance=record['provenance'],
                 error=str(exc), schema=raw['schema_str']))
@@ -114,6 +115,7 @@ def prepare_structured_answers(root):
                 combined[-1]['content'] += '\n\n'+message['content']
             else:
                 combined.append(message)
+        combined = corrected_schema_messages(combined, original_schema, schema)
         key = digest(record['provenance'])
         pending.append(dict(id=key, audit_id=key, language='en', task='structured_answer',
             messages=combined, schema=schema, provenance=record['provenance']))

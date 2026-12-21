@@ -97,6 +97,9 @@ def calendar(text, expected):
 
 def check(text, verification):
     kind = verification['kind']
+    if kind == 'synlogic_cipher_v2':
+        from scripts.dfm16_cipher_verifier import verify
+        return verify(text, verification['answer'])
     if kind == 'calendar':
         return calendar(text, verification['expected'])
     if kind in ('synlogic', 'math', 'ifeval', 'code'):

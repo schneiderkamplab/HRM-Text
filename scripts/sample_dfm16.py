@@ -64,6 +64,9 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT/'data/sampled_dfm16')
     parser.add_argument('--additional-source', type=Path, action='append', default=[],
                         help='Prepared source receipt to append; never modifies an existing sample')
+    parser.add_argument('--extend-existing-dfm16', action='store_true',
+                        help='Keep the supplied DFM16 base and append only the additional receipts')
+    parser.add_argument('--prepared-token-copy', type=Path, help='Consume an independently staged private copy of the inherited backing')
     args = parser.parse_args()
     base, target = args.base.resolve(), args.output.resolve()
     stage = target.with_name(target.name+'.building')
@@ -78,10 +81,29 @@ def main():
         limit = metadata['max_seq_len']
         backing = np.load(base/'tokens.npy', mmap_mode='r')
         assert len(backing) == expected['stored_tokens']
-        sources = json.loads((ROOT/'data/dfm16/decisions-v1/preparation_summary.json').read_text())
-        assert not sources['pending']
-        sources = sources['sources'] + [json.loads((ROOT/'data/dfm16/hetionet/prepared.json').read_text())]
+        if args.extend_existing_dfm16:
+            if 'dfm16_sampling' not in metadata or not args.additional_source:
+                raise ValueError('An existing DFM16 base and additional source receipts are required')
+            sources = []
+        else:
+            preparation = json.loads((ROOT/'data/dfm16/decisions-v1/preparation_summary.json').read_text())
+            assert not preparation['pending']
+            sources = preparation['sources'] + [json.loads((ROOT/'data/dfm16/hetionet/prepared.json').read_text())]
         sources += [json.loads(path.read_text()) for path in args.additional_source]
+        if args.extend_existing_dfm16:
+            build_inputs = {
+                'base': str(base),
+                'validated_sha256': hashlib.sha256((base/'validated.json').read_bytes()).hexdigest(),
+                'receipts': [hashlib.sha256(path.read_bytes()).hexdigest() for path in args.additional_source],
+            }
+            build_pin = stage/'build-inputs.json'
+            if build_pin.exists():
+                if json.loads(build_pin.read_text()) != build_inputs:
+                    raise ValueError(f'Existing staged sample belongs to different inputs: {stage}')
+            elif (stage/'tokens-complete.json').exists():
+                raise ValueError(f'Existing staged token store has no input receipt: {stage}')
+            else:
+                write_json(build_pin, build_inputs)
         if len({source['repo_id'] for source in sources}) != len(sources):
             raise ValueError('Duplicate source receipts')
         template_hash = hashlib.sha256((base/'chat_template.jinja').read_bytes()).hexdigest()
@@ -90,10 +112,17 @@ def main():
         pieces = {k: [] for k in (*FIELDS, 'category_id')}
         totals, payloads = [], []
         offset = len(backing)
+        policy = {}
         for source in sources:
             assert source['template_sha256'] == template_hash
             assert source['tokenizer_sha256'] == tokenizer_hash
-            repeat, category = POLICY[source['repo_id']]
+            if source['repo_id'] in POLICY:
+                repeat, category = POLICY[source['repo_id']]
+            else:
+                repeat, category = source['repeat'], source['category']
+                if type(repeat) is not int or repeat < 1 or category not in (0,1,2):
+                    raise ValueError('Invalid source repeat or category')
+            policy[source['repo_id']] = [repeat, category]
             rows = tokens = rejected = 0
             for path in sorted(Path(source['tokenized_path']).rglob('inst_len.npy')):
                 arrays = {k: np.load(path.parent/(k+'.npy'), mmap_mode='r') for k in FIELDS}
@@ -125,7 +154,23 @@ def main():
         token_receipt = stage/'tokens-complete.json'
         if not token_receipt.exists():
             print('Copying inherited token store (reflink if supported)', flush=True)
-            subprocess.run(['cp', '--reflink=auto', '--sparse=always', str(base/'tokens.npy'), str(stage/'tokens.npy')], check=True)
+            copied = False
+            if args.prepared_token_copy:
+                pin = json.loads(args.prepared_token_copy.read_text())
+                candidate = Path(pin['path'])
+                if candidate.is_file():
+                    def identity(path):
+                        stat = path.stat()
+                        return [stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns]
+                    assert pin['base'] == str(base)
+                    assert pin['base_manifest_sha256'] == hashlib.sha256((base/'validated.json').read_bytes()).hexdigest()
+                    assert pin['source_identity'] == identity(base/'tokens.npy')
+                    assert pin['copy_identity'] == identity(candidate)
+                    assert candidate.stat().st_nlink == 1 and not candidate.samefile(base/'tokens.npy')
+                    os.replace(candidate, stage/'tokens.npy')
+                    copied = True
+            if not copied:
+                subprocess.run(['cp', '--reflink=auto', '--sparse=always', str(base/'tokens.npy'), str(stage/'tokens.npy')], check=True)
             from scripts.build_dfm15_full_sample import append_tokens
             stored = append_tokens(stage/'tokens.npy', payloads, len(backing))
             assert stored == offset
@@ -179,7 +224,7 @@ def main():
         metadata['vocab_size'] = 262144
         metadata['tokenizer_info']['tokenizer_path'] = str(tokenizer)
         metadata['tokenizer_info']['chat_template_path'] = str(target/'chat_template.jinja')
-        metadata['dfm16_sampling'] = {'base': str(base), 'repeat_policy': POLICY, 'seed': 16000,
+        metadata['dfm16_sampling'] = {'base': str(base), 'repeat_policy': policy, 'seed': 16000,
                                      'inherited_epochs_unchanged': True, 'length_limit': limit}
         write_json(stage/'metadata.json', metadata)
         receipt = dict(base=str(base), epochs=reports, additions=totals, stored_tokens=offset,
