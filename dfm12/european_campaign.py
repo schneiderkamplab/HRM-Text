@@ -19,14 +19,16 @@ from .io import load, lock, write_json
 from .jobs import audit_payload, query, validate_audit
 
 
-def available():
+def available(count=8, *, indices=None):
+    selected = set(range(count) if indices is None else indices)
+    if len(selected) != count:raise ValueError("Selected GPU count mismatch")
     lines=subprocess.check_output(['nvidia-smi','--query-gpu=index,uuid,memory.used,memory.total','--format=csv,noheader,nounits'],text=True,timeout=20).splitlines()
     devices=[]
     for line in lines:
         index,gpu,used,total=[v.strip() for v in line.split(',')]
-        if int(index)<8:devices.append(dict(index=int(index),uuid=gpu,used=int(used),total=int(total)))
-    pids=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True,timeout=20).strip()
-    return len(devices)==8 and not pids and all(d['used']<1024 for d in devices),sorted(devices,key=lambda d:d['index'])
+        if int(index) in selected:devices.append(dict(index=int(index),uuid=gpu,used=int(used),total=int(total)))
+    pids=subprocess.check_output(['nvidia-smi','--query-compute-apps=gpu_uuid','--format=csv,noheader,nounits'],text=True,timeout=20).strip()
+    return len(devices)==count and not ({d['uuid'] for d in devices} & set(pids.splitlines())) and all(d['used']<1024 for d in devices),sorted(devices,key=lambda d:d['index'])
 
 
 def ready(endpoint):

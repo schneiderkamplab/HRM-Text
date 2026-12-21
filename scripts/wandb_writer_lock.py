@@ -11,13 +11,30 @@ post row in the scheduler monitor.
 """
 from __future__ import annotations
 
+import configparser
+from pathlib import Path
+from urllib.parse import urlparse
 import fcntl
 import os
 from contextlib import contextmanager
 
 
+def validate_wandb_endpoint():
+    """Reject the known web-only URL before acquiring a publication lease."""
+    settings = configparser.ConfigParser()
+    config_dir = Path(os.environ.get("WANDB_CONFIG_DIR", str(Path.home() / ".config/wandb")))
+    settings.read([str(config_dir / "settings"), "wandb/settings"])
+    endpoint = os.environ.get("WANDB_BASE_URL") or settings.get("default", "base_url", fallback="https://api.wandb.ai")
+    parsed = urlparse(endpoint)
+    if parsed.hostname == "forge.coreweave.com":
+        raise ValueError("W&B publication is configured with the CoreWeave web UI URL. "
+                         "Use https://api.wandb.ai for the existing DFM5 runs; "
+                         "the web UI /wandb/graphql endpoint returns HTTP 405.")
+
+
 @contextmanager
 def wandb_writer_lock(run_id: str):
+    validate_wandb_endpoint()
     lock_path = os.environ.get("WANDB_WRITER_LOCK", f"/tmp/wandb_writer_{run_id}.lock")
     fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o666)
     try:

@@ -4,7 +4,7 @@ from collections import defaultdict, Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from datasets import load_dataset, get_dataset_config_names
+from datasets import load_dataset
 from math_verify import parse, verify
 from lm_eval.tasks.drop.utils import process_results as drop_process_results, process_docs as drop_process_docs
 import pandas as pd
@@ -25,6 +25,32 @@ class BaseBenchmark:
 
     def compute_metrics(self, generations: list[str]) -> dict:
         raise NotImplementedError
+
+class BenchMaxOriginals(BaseBenchmark):
+    """Generate single-fold originals. The campaign scores saved responses on CPU."""
+
+    fold = "A"
+
+    def __init__(self, path: str):
+        import pyarrow.parquet as pq
+
+        table = pq.read_table(path, columns=["prompt", "uid", "fold"])
+        if set(table["fold"].unique().to_pylist()) != {self.fold}:
+            raise ValueError(f"Expected fold {self.fold} originals only")
+        self.prompts = table["prompt"].to_pylist()
+        self.ground_truths = table["uid"].to_pylist()
+        if len(set(self.ground_truths)) != len(self.prompts):
+            raise ValueError("Duplicate BenchMax UID")
+
+    def compute_metrics(self, generations: list[str]) -> dict:
+        if len(generations) != len(self.ground_truths):
+            raise ValueError("Incomplete BenchMax generations")
+        return {"responses": len(generations)}
+
+
+class BenchMaxHeldB(BenchMaxOriginals):
+    fold = "B"
+
 
 # --- Mathematical Reasoning ---
 
@@ -66,14 +92,31 @@ class GSM8k(BaseBenchmark):
             "invalid": invalid / max(1, total)
         }
 
+def _math_splits(split):
+    # Each shard starts a separate client. Avoid a Hub config listing per
+    # client when the complete, verified benchmark revision is already local.
+    from datasets import Dataset, config
+    revision = "21a5633873b6a120296cce3e2df9d5550074f4a3"
+    subsets = ("algebra", "counting_and_probability", "geometry",
+               "intermediate_algebra", "number_theory", "prealgebra", "precalculus")
+    root = Path(config.HF_DATASETS_CACHE) / "EleutherAI___hendrycks_math"
+    files = [root / name / "0.0.0" / revision / "hendrycks_math-test.arrow"
+             for name in subsets]
+    if split == "test" and all(path.is_file() for path in files):
+        for path in files:
+            yield Dataset.from_file(str(path))
+        return
+    for subset in subsets:
+        yield load_dataset("EleutherAI/hendrycks_math", subset, split=split)
+
+
 class MATH(BaseBenchmark):
     def __init__(self, split: str = "test", num_shards: int = 1, shard_index: int = 0):
         super().__init__()
         assert num_shards >= 1, "num_shards must be >= 1"
         assert 0 <= shard_index < num_shards, "shard_index must be in [0, num_shards)"
 
-        for subset in get_dataset_config_names("EleutherAI/hendrycks_math"):
-            dataset = load_dataset("EleutherAI/hendrycks_math", subset, split=split)
+        for dataset in _math_splits(split):
             for item in dataset:
                 label = last_boxed_only_string(item["solution"])  # type: ignore
                 assert label is not None

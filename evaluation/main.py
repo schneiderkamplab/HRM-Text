@@ -1,3 +1,9 @@
+import os
+
+if __name__ == "__main__":
+    # Direct launches and older scheduler processes also use this entry point.
+    os.environ.update(HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
+
 from typing import Any, Optional
 from collections import defaultdict
 import pydantic

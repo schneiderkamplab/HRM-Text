@@ -111,13 +111,13 @@ def main(argv=None):
         finally:
             if os.path.exists(name):
                 os.unlink(name)
-    if args.dry_run:
-        return result
     require_complete = args.require_complete or any(
         p['kind'] == 'cross_language' for p in registry['populations'])
     if require_complete and not all(p['complete'] or p.get('available_metrics', False)
                                     for p in report['populations'].values()):
         raise ValueError('Required average population incomplete; see coverage report')
+    if args.dry_run:
+        return result
     import wandb
     log_atomic(wandb, row, project=args.project, run_id=args.run_id, run_name=args.run_name, entity=args.entity)
     return result

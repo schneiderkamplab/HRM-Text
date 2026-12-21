@@ -145,6 +145,7 @@ def main() -> None:
     metrics = compute_metrics(scores, prefix=args.prefix)
     payload: dict[str, Any] = {
         "epoch": args.epoch,
+        "step": args.step,
         "num_samples": len(scores),
         "metrics": metrics,
         "inputs": [str(path) for path in args.eval],

@@ -260,7 +260,11 @@ def make_app(args: argparse.Namespace) -> FastAPI:
     def chat_completions(req: ChatCompletionRequest) -> dict[str, Any]:
         if req.model not in {model_name, f"openai/{model_name}"}:
             raise HTTPException(status_code=404, detail=f"Unknown model: {req.model}")
-        prompt = messages_to_prompt(req.messages)
+        # Cross-state checkpoints use the original structured training template.
+        # Preserve roles and whitespace; tokenization happens exactly once.
+        cross_state = any(hasattr(module, "cross_injection") for module in engine.ckpt.model.modules())
+        prompt = ([{"role": msg.role, "content": content_to_text(msg.content)} for msg in req.messages]
+                  if cross_state else messages_to_prompt(req.messages))
         output = generate(
             [prompt],
             max_tokens=req.requested_max_tokens,

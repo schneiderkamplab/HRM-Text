@@ -118,12 +118,12 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     dtype = getattr(torch, args.dtype)
-    config = AutoConfig.from_pretrained(args.model)
-    tokenizer = AutoTokenizer.from_pretrained(args.model)
+    config = AutoConfig.from_pretrained(args.model, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     model_kwargs = {"torch_dtype": dtype}
     if args.attn_implementation:
         model_kwargs["attn_implementation"] = args.attn_implementation
-    model = AutoModelForCausalLM.from_pretrained(args.model, **model_kwargs).to(args.device).eval()
+    model = AutoModelForCausalLM.from_pretrained(args.model, local_files_only=True, **model_kwargs).to(args.device).eval()
 
     bos_id = tokenizer.convert_tokens_to_ids("[BOS]")
     sep_id = tokenizer.convert_tokens_to_ids("[SEP]")

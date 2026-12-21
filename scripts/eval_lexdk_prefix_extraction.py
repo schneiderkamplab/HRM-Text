@@ -228,7 +228,7 @@ def main() -> None:
     if not 0 <= args.shard_index < args.num_shards:
         parser.error("--shard-index must be in [0, --num-shards)")
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, use_fast=True)
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, use_fast=True)
     template = jinja2.Environment().from_string(args.chat_template.read_text(encoding="utf-8"))
     assistant_header = render_generation_prompt(template, tokenizer)
     bos_id = tokenizer.bos_token_id

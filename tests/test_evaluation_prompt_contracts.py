@@ -98,3 +98,44 @@ def test_choice_letter_extractor_accepts_unambiguous_formatting(text: str, expec
 @pytest.mark.parametrize("text", ["A or B", "I think C", "Answer: A or B", ""])
 def test_choice_letter_extractor_preserves_ambiguous_or_empty_output(text: str) -> None:
     assert _extract_choice_letter(text) == text
+
+
+def test_deferred_endpoint_after_prompt_preparation(monkeypatch):
+    from io import StringIO
+    from evaluation.engines import OpenAIEngine
+
+    events = []
+
+    class Admission(StringIO):
+        def readline(self):
+            events.append("admitted")
+            return super().readline()
+
+    monkeypatch.setenv("HRM_EVAL_ENDPOINT_STDIN", "1")
+    monkeypatch.setattr("sys.stdin", Admission('{"base_url":"http://localhost/v1/","model":"selected"}\n'))
+    engine = OpenAIEngine("pending", "pending", context_window=32)
+
+    def count(prompt):
+        events.append(prompt)
+        return 30
+
+    def request(prompt, **kwargs):
+        events.append((engine.base_url, engine.model, prompt, kwargs["max_tokens"]))
+        return "ok"
+
+    monkeypatch.setattr(engine, "_prompt_token_count", count)
+    monkeypatch.setattr(engine, "_generate_one", request)
+    assert engine.generate(["one", "two"], batch_size=1) == ["ok", "ok"]
+    assert events == ["one", "two", "admitted", ("http://localhost/v1", "selected", "one", 2),
+                      ("http://localhost/v1", "selected", "two", 2)]
+    assert engine.generate(["three"]) == ["ok"]
+
+
+def test_deferred_endpoint_closed_without_admission(monkeypatch):
+    from io import StringIO
+    from evaluation.engines import OpenAIEngine
+
+    monkeypatch.setenv("HRM_EVAL_ENDPOINT_STDIN", "1")
+    monkeypatch.setattr("sys.stdin", StringIO())
+    with pytest.raises(RuntimeError, match="before admission"):
+        OpenAIEngine("pending", "pending").generate(["one"])

@@ -1,0 +1,156 @@
+{
+  "description": "Frozen verified reference scores; paper protocols remain separate. Live Micro and Mini-Helpful checkpoints are discovered from scheduler records.",
+  "rows": [
+    {
+      "model": "v1.8-Mini",
+      "protocol": "semantic_v1",
+      "step": 300000,
+      "source": "wandb/run-20261104_081548-B-dfm15-gemma4-epoch1/run-B-dfm15-gemma4-epoch1.wandb",
+      "overall": 34.96362577378112,
+      "danish": 49.77960820992391,
+      "english": 50.79078976226062,
+      "math_code": 23.824711725124356,
+      "standard": 46.15363266729883,
+      "dfm": 42.765075997175586,
+      "euroeval": 41.71903651305699
+    },
+    {
+      "model": "v1.8-Mini",
+      "protocol": "semantic_v1",
+      "step": 350000,
+      "source": "wandb/run-20261104_125918-B-dfm15-gemma4-epoch1/run-B-dfm15-gemma4-epoch1.wandb",
+      "overall": 35.46208998464882,
+      "danish": 50.195874106965135,
+      "english": 52.17343824555131,
+      "math_code": 24.948183083109893,
+      "standard": 47.08310731357687,
+      "dfm": 42.65066920869464,
+      "euroeval": 42.64410532628562
+    },
+    {
+      "model": "v1.8-Mini epoch 3",
+      "protocol": "semantic_v1",
+      "step": 1538766,
+      "source": "/work/dfm/HRM-Text/wandb/run-20261109_132140-B-dfm15-gemma4-epoch1/run-B-dfm15-gemma4-epoch1.wandb",
+      "overall": 45.43662202512151,
+      "danish": 50.9902928900273,
+      "english": 55.170277106019896,
+      "math_code": 42.09295872684406,
+      "standard": 56.74861535751498,
+      "dfm": 50.0629046858823,
+      "euroeval": 47.05965103163235
+    },
+    {
+      "model": "B H2/L3 residual \u00b7 full BP8 \u00b7 epoch 1",
+      "step": 393997,
+      "epoch": 1.0,
+      "source": "/work/mimir/HRM-Text/wandb/run-20261123_022015-B-fullbp-prefix-target-dfm11-epoch1/run-B-fullbp-prefix-target-dfm11-epoch1.wandb",
+      "overall": 42.525765381298605,
+      "danish": 57.13342381684869,
+      "english": 55.61430006202664,
+      "math_code": 28.89676857482572,
+      "standard": 54.18255356492696,
+      "dfm": 50.76773894368295,
+      "euroeval": 47.20432548354946,
+      "protocol": "semantic_v1"
+    },
+    {
+      "model": "B H2/L3 cross \u00b7 BP warmup \u00b7 epoch 1",
+      "step": 393997,
+      "epoch": 1.0,
+      "source": "/work/mimir/HRM-Text/wandb/run-20261124_155912-B-cross-state-prefixlm-lrauto-bpwarmup-targetonly-epoch1/run-B-cross-state-prefixlm-lrauto-bpwarmup-targetonly-epoch1.wandb",
+      "overall": 42.31801784832592,
+      "danish": 50.42589030161749,
+      "english": 56.307140293176474,
+      "math_code": 34.79139064570351,
+      "standard": 53.910400802825464,
+      "dfm": 47.19065007372318,
+      "euroeval": 48.6530006181533,
+      "protocol": "semantic_v1"
+    },
+    {
+      "model": "Transformer48 \u00b7 epoch 1",
+      "step": 393997,
+      "epoch": 1.0,
+      "source": "/work/dfm/HRM-Text/wandb/run-20261117_035607-transformer48-dfm11-prefixlm-targetonly-epoch1/run-transformer48-dfm11-prefixlm-targetonly-epoch1.wandb",
+      "overall": 40.481999656374356,
+      "danish": 48.90697307922789,
+      "english": 55.50402529748624,
+      "math_code": 28.306954994443316,
+      "standard": 54.067824905681924,
+      "dfm": 46.870170517897506,
+      "euroeval": 43.95730212182743,
+      "protocol": "semantic_v1"
+    },
+    {
+      "model": "v1.8 release",
+      "step": 3800000,
+      "protocol": "semantic_v1",
+      "source": "wandb/run-20261020_052011-dfm8-xl-from-dfm6-dfm7-epoch5-clean-full/files/wandb-summary.json",
+      "overall": 69.89723209719592,
+      "danish": 71.18979176961354,
+      "english": 77.58047011104865,
+      "math_code": 75.77509604119899,
+      "standard": null,
+      "dfm": null,
+      "euroeval": null,
+      "caveat": "Headline summary is labeled 3800000; suite summary is 3768319. Do not combine as same-checkpoint results."
+    },
+    {
+      "model": "Qwen 3.5 0.8B",
+      "protocol": "historical_paper",
+      "source": "/work/dfm/HRM-test/model_cards/mimir_v1_5/publish/original_comparisons.md",
+      "danish": 34.2,
+      "english": 50.5,
+      "math_code": 38.6
+    },
+    {
+      "model": "Gemma 3 1B",
+      "protocol": "historical_paper",
+      "source": "/work/dfm/HRM-test/model_cards/mimir_v1_5/publish/original_comparisons.md",
+      "danish": 36.8,
+      "english": 37.1,
+      "math_code": 43.2
+    },
+    {
+      "model": "OLMo 2 1B",
+      "protocol": "historical_paper",
+      "source": "/work/dfm/HRM-test/model_cards/mimir_v1_5/publish/original_comparisons.md",
+      "danish": 28.9,
+      "english": 42.9,
+      "math_code": 31.4
+    },
+    {
+      "model": "Qwen 3.5 2B",
+      "protocol": "historical_paper",
+      "source": "/work/dfm/HRM-test/model_cards/mimir_v1_5/publish/original_comparisons.md",
+      "danish": 34.4,
+      "english": 58.2,
+      "math_code": 59.0
+    },
+    {
+      "model": "SmolLM3 3B",
+      "protocol": "historical_paper",
+      "source": "/work/dfm/HRM-test/model_cards/mimir_v1_5/publish/original_comparisons.md",
+      "danish": 31.7,
+      "english": 63.1,
+      "math_code": 67.9
+    },
+    {
+      "model": "Gemma 4 E2B",
+      "protocol": "historical_paper",
+      "source": "/work/dfm/HRM-test/model_cards/mimir_v1_5/publish/original_comparisons.md",
+      "danish": 44.6,
+      "english": 56.6,
+      "math_code": 75.4
+    },
+    {
+      "model": "Gemma 4 E2B thinking",
+      "protocol": "historical_paper",
+      "source": "/work/dfm/HRM-test/model_cards/mimir_v1_5/publish/original_comparisons.md",
+      "danish": 49.9,
+      "english": 66.6,
+      "math_code": 70.5
+    }
+  ]
+}

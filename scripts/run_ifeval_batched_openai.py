@@ -12,9 +12,13 @@ import asyncio
 import importlib.util
 import json
 import math
+import os
 import time
 from pathlib import Path
 from typing import Any
+
+if __name__ == "__main__":
+    os.environ.update(HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
 
 import httpx
 import numpy as np
@@ -242,6 +246,7 @@ def write_outputs(
         for idx in rows_by_index
     }
     iteration_scores: list[float] = []
+    bootstrap_results: list[list[list[bool]]] = []
     total_instructions = 0
     failed_indices: set[int] = set()
     scored_rows = []
@@ -257,6 +262,7 @@ def write_outputs(
 
     for iteration in iterations:
         instruction_results: list[bool] = []
+        iteration_results: list[list[bool]] = []
         for idx in iteration:
             cached_row = response_by_text[dataset[idx]["text"]]
             if cached_row.get("error") or cached_row.get("response") is None:
@@ -269,10 +275,16 @@ def write_outputs(
             else:
                 results = score_response(cached_row["response"], dataset[idx]["target_text"])
             instruction_results.extend(results)
+            iteration_results.append(list(results))
+        bootstrap_results.append(iteration_results)
         total_instructions += len(instruction_results)
         iteration_scores.append(sum(instruction_results) / len(instruction_results) if instruction_results else 0.0)
 
     summary = aggregate_iteration_scores(iteration_scores)
+    (args.output_dir / "bootstrap_indices.json").write_text(
+        json.dumps({"seed": args.seed, "iterations": iterations, "dataset_size": len(dataset),
+                    "instruction_results": bootstrap_results}) + "\n"
+    )
     metric_key = cfg["metric"]
     metrics = {
         metric_key: summary["value"],

@@ -176,6 +176,7 @@ run_euroeval_with_server_monitor() {
   (
     cd "${LOG_ROOT}"
     # shellcheck disable=SC2086
+    export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
     ${EUROEVAL_BIN} "${euroeval_args[@]}"
   ) > "${EUROEVAL_LOG}" 2>&1 &
   local client_pid="$!"

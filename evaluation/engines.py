@@ -3,6 +3,7 @@ from typing import Optional
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -195,7 +196,7 @@ class SimpleEngine(BaseEngine):
             max_tokens = max_context
 
         # Launch generation
-        engine_prompts = [(i, (condition, p.strip())) for i, p in enumerate(prompts)]
+        engine_prompts = [(i, (condition, p.strip() if isinstance(p, str) else p)) for i, p in enumerate(prompts)]
         outputs = [""] * len(engine_prompts)
 
         pbar = tqdm(total=len(outputs), desc="generation")
@@ -230,6 +231,7 @@ class OpenAIEngine(BaseEngine):
     ):
         self.model = model
         self.base_url = base_url.rstrip("/")
+        self._await_endpoint = os.environ.get("HRM_EVAL_ENDPOINT_STDIN") == "1"
         self.api_key = api_key or os.environ.get("OPENAI_API_KEY", "inspectai")
         self.timeout = timeout
         self.context_window = context_window
@@ -331,6 +333,17 @@ class OpenAIEngine(BaseEngine):
                         1,
                         min(max_tokens, self.context_window - prompt_tokens),
                     )
+        # The scheduler sends the actual replica identity only after admission.
+        # Prepare all prompts and token budgets before blocking on the pipe.
+        if self._await_endpoint:
+            print("Prompts ready. Waiting for scheduler endpoint.", flush=True)
+            line = sys.stdin.readline()
+            if not line:
+                raise RuntimeError("Scheduler closed the endpoint pipe before admission")
+            endpoint = json.loads(line)
+            self.base_url = endpoint["base_url"].rstrip("/")
+            self.model = endpoint["model"]
+            self._await_endpoint = False
         outputs = [""] * len(prompts)
         workers = max(1, int(batch_size))
         with ThreadPoolExecutor(max_workers=workers) as pool:

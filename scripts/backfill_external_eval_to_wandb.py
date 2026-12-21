@@ -70,6 +70,8 @@ def main() -> None:
         help="Additional average namespaces to log with the same values.",
     )
     parser.add_argument("--log-averages", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--output", type=Path)
     parser.add_argument(
         "--averages-only",
         action="store_true",
@@ -186,6 +188,19 @@ def main() -> None:
                     prefix_kwargs.update(include_sections=False, include_overall=False,
                                          overall_only=False)
                 row.update(build_row(item, metric_prefix=average_prefix, **prefix_kwargs))
+
+    if args.output is not None:
+        # Keep raw checkpoint metrics available to local paper/table consumers.
+        raw = {**collect_standard(args.standard_root), **collect_dfm(args.dfm_root),
+               **collect_euroeval(args.euroeval_root)}
+        payload = dict(step=args.step, epoch=args.epoch, row=row, raw_metrics=raw)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        temporary = args.output.with_suffix('.json.tmp')
+        temporary.write_text(json.dumps(payload, indent=2, allow_nan=False)+'\n')
+        temporary.replace(args.output)
+    if args.dry_run:
+        print(f"Computed {len(row)} keys locally; no W&B session")
+        return
 
     try:
         from wandb_writer_lock import wandb_writer_lock

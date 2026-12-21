@@ -28,6 +28,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--target-model-name", default=None, help="Model name served by the target; defaults to --model-name")
     parser.add_argument("--api-key", default="inspectai")
     parser.add_argument("--log-jsonl", type=Path, default=None)
+    parser.add_argument("--generations-jsonl", type=Path, help="Append paired request and response records for offline evaluation")
     parser.add_argument("--timeout", type=float, default=600.0)
     parser.add_argument("--prompt-tokenizer", type=Path)
     parser.add_argument("--prompt-chat-template", type=Path)
@@ -432,6 +433,17 @@ def make_app(args: argparse.Namespace) -> FastAPI:
         with args.log_jsonl.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
 
+    archive = getattr(args, "generations_jsonl", None)
+    if archive:
+        archive.parent.mkdir(parents=True, exist_ok=True)
+
+    def save_generation(incoming, outgoing, raw, response):
+        if archive:
+            record = dict(time=time.time(), incoming=incoming, outgoing=outgoing,
+                          raw_response=raw, response=response)
+            with archive.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
     async def post_json(endpoint: str, payload: dict[str, Any]) -> dict[str, Any]:
         try:
             response = await app.state.target_client.post(
@@ -530,6 +542,7 @@ def make_app(args: argparse.Namespace) -> FastAPI:
                 )
             else:
                 raise
+        raw = json.loads(json.dumps(response)) if archive else None
         response["model"] = args.model_name
         if bfcl_tools is not None:
             response, changed = adapt_bfcl_response(response)
@@ -541,6 +554,7 @@ def make_app(args: argparse.Namespace) -> FastAPI:
                     "response_id": response.get("id"),
                 }
             )
+        save_generation(incoming, outgoing, raw, response)
         return response
 
     @app.post("/v1/completions")
@@ -570,7 +584,9 @@ def make_app(args: argparse.Namespace) -> FastAPI:
             }
         )
         response = await post_json("/completions", outgoing)
+        raw = response.copy()
         response["model"] = args.model_name
+        save_generation(incoming, outgoing, raw, response)
         return response
 
     return app

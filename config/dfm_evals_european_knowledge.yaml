@@ -1,0 +1,1255 @@
+sets:
+  eu_mmlu_bg_bg:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=BG_BG
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_cs_cz:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=CS_CZ
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_da_dk:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=DA_DK
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_de_de:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=DE_DE
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_el_gr:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=EL_GR
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_en_gb:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=EN_GB
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_es_es:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=ES_ES
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_et_ee:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=ET_EE
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_fi_fi:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=FI_FI
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_fr_fr:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=FR_FR
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_ga_ie:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=GA_IE
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_hr_hr:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=HR_HR
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_hu_hu:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=HU_HU
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_it_it:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=IT_IT
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_lt_lt:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=LT_LT
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_lv_lv:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=LV_LV
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_mt_mt:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=MT_MT
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_nl_nl:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=NL_NL
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_pl_pl:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=PL_PL
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_pt_pt:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=PT_PT
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_ro_ro:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=RO_RO
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_sk_sk:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=SK_SK
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_sl_si:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=SL_SI
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  eu_mmlu_sv_se:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@eu_mmlu
+      args:
+      - -T
+      - locale=SV_SE
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_at_de:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=AT-de
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_at_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=AT-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_be_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=BE-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_be_fr:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=BE-fr
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_be_nl:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=BE-nl
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_bg_bg:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=BG-bg
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_bg_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=BG-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_cy_el:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=CY-el
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_cy_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=CY-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_cy_tr:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=CY-tr
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_cz_cs:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=CZ-cs
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_cz_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=CZ-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_de_de:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=DE-de
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_de_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=DE-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_dk_da:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=DK-da
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_dk_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=DK-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_ee_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=EE-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_ee_et:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=EE-et
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_es_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=ES-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_es_es:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=ES-es
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_fi_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=FI-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_fi_fi:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=FI-fi
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_fi_sv:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=FI-sv
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_fo_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=FO-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_fo_fo:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=FO-fo
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_fr_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=FR-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_fr_fr:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=FR-fr
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_gr_el:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=GR-el
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_gr_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=GR-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_hr_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=HR-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_hr_hr:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=HR-hr
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_hu_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=HU-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_hu_hu:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=HU-hu
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_ie_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=IE-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_ie_ga:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=IE-ga
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_is_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=IS-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_is_is:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=IS-is
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_it_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=IT-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_it_it:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=IT-it
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_lt_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=LT-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_lt_lt:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=LT-lt
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_lu_de:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=LU-de
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_lu_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=LU-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_lu_fr:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=LU-fr
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_lu_lb:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=LU-lb
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_lv_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=LV-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_lv_lv:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=LV-lv
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_mt_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=MT-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_mt_mt:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=MT-mt
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_nl_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=NL-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_nl_nl:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=NL-nl
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_no_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=NO-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_no_nb:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=NO-nb
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_no_nn:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=NO-nn
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_pl_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=PL-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_pl_pl:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=PL-pl
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_pt_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=PT-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_pt_pt:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=PT-pt
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_ro_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=RO-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_ro_ro:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=RO-ro
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_se_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=SE-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_se_sv:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=SE-sv
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_si_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=SI-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_si_sl:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=SI-sl
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_sk_en:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=SK-en
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'
+  first_facts_sk_sk:
+    tasks:
+    - name: /work/dfm/HRM-Text/evaluation/european_knowledge.py@first_facts
+      args:
+      - -T
+      - locale=SK-sk
+      - -T
+      - judge_model={{judge_model}}
+      - -T
+      - judge_base_url={{judge_base_url}}
+    args:
+    - --model
+    - '{{target_model}}'
+    - --temperature
+    - '0'

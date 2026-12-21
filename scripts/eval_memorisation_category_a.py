@@ -506,7 +506,7 @@ def prepare(args: argparse.Namespace) -> None:
             if total % 1_000_000 == 0:
                 print(f"scanned {total:,} source rows", flush=True)
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, use_fast=True)
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, use_fast=True)
     prepared: list[dict[str, Any]] = []
     preparation = {}
     for cohort in sorted(pools):
@@ -607,7 +607,7 @@ def prepare_exhaustive(args: argparse.Namespace) -> None:
         with gzip.open(path, "rt", encoding="utf-8") as handle:
             exclude_hashes.update(json.loads(line)["content_hash"] for line in handle)
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, use_fast=True)
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, use_fast=True)
     seen_hashes: set[str] = set(exclude_hashes)
     counters: dict[str, Counter[str]] = defaultdict(Counter)
     pending: list[tuple[SourceRow, str, int]] = []
@@ -735,7 +735,7 @@ def run_shard(args: argparse.Namespace) -> None:
     from vllm import LLM, SamplingParams
     from vllm.inputs import TokensPrompt
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, use_fast=True)
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, use_fast=True)
     if tokenizer.bos_token_id is None:
         raise RuntimeError("export tokenizer has no BOS token")
     chat_header = render_chat_header(args.chat_template, tokenizer)

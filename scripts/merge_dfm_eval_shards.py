@@ -187,6 +187,24 @@ def mcc(pairs: list[tuple[str, str | None]], labels: list[str]) -> float:
 
 
 def task_metrics(task: str, samples: list[dict[str, Any]]) -> dict[str, float]:
+    if task in ("ult_daisy", "ult_angry_tweets", "ult_hellaswag_da"):
+        expected = {"ult_daisy": 592, "ult_angry_tweets": 1047, "ult_hellaswag_da": 2048}
+        if len(samples) != expected[task] or any(s.get("error") for s in samples):
+            raise ValueError(f"Incomplete {task} samples")
+        key = "hellaswag_da_scorer" if task == "ult_hellaswag_da" else "ult_score"
+        scores = [s["scores"][key]["value"] for s in samples]
+        if not all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in scores):
+            raise ValueError(f"Invalid {task} scores")
+        avg, se = mean_stderr(scores)
+        return {"exact_match/mean" if task == "ult_daisy" else "accuracy": avg, "stderr": se}
+    if task.startswith(("eu_mmlu_", "first_facts_")):
+        names = ("choice",) if task.startswith("eu_mmlu_") else ("alias_exact", "fact_correct")
+        result = {}
+        for name in names:
+            if not samples or any(sample.get("scores", {}).get(name, {}).get("value") not in ("C", "I") for sample in samples):
+                raise ValueError(f"Incomplete {task} scores for {name}")
+            result.update(accuracy_from_values(samples, name))
+        return result
     if re.fullmatch(r'(?:dala|gec_dala)_v2_[a-z]{2}(?:_[a-z]{2})?', task):
         return task_metrics(task.replace('_v2_', '_', 1), samples)
     # Multilingual tasks retain their language-specific output namespace while

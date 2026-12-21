@@ -119,6 +119,7 @@ def main() -> None:
     logged_metrics = {f"{metric_prefix}/{key}": value for key, value in metrics.items()}
     payload: dict[str, Any] = {
         "epoch": args.epoch,
+        "step": args.step,
         "num_samples": int(metrics["n"]),
         "metrics": logged_metrics,
         "inputs": [str(path) for path in args.logs],

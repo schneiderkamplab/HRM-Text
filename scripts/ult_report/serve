@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+args=("$@")
+for ((i=0;i<${#args[@]}-1;i++)); do
+ if [[ "${args[i]}" == --model ]]; then
+  directory=${args[i+1]}
+  test -s "$directory/gpu-parity.json" && test -s "$directory/model.safetensors" || exit 44
+  exec /home/ucloud/miniforge3/envs/hrm/bin/python "$@"
+ fi
+done
+exit 45
