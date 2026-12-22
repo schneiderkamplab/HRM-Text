@@ -374,3 +374,25 @@ response offsets to UltraData conversion indexes found 47,823 distinct
 responses with the exact heading token sequence [7371, 27687, 155044]
 among 756,743 matched UltraData rows. This is a plausible source of
 style transfer. A controlled ablation would be needed for attribution.
+
+### Matched final-integer rerun, 2026-12-22
+
+Both DFM16-European 50K exports ran the GSM8k entry from
+[evaluation/config/external_chat_benchmarking.yaml](../../evaluation/config/external_chat_benchmarking.yaml)
+on NorPrelude's 16 GPUs. The isolated distributed plan and outputs are
+under `/work/mimir/HRM-Text/logs/repairs/norprelude-european/gsm50-final`.
+The scheduler completed 16 shards and two merges. The sorted prompt and
+reference pairs match the saved Qwen 3.5 9B no-thinking run for every
+question. Counts below use the 1,319 saved outputs per model directly.
+
+| Model | Correct | Invalid | Accuracy |
+|---|---:|---:|---:|
+| Prelude DFM16-European 50K | 1133 | 99 | 85.90% |
+| NorPrelude DFM16-European 50K | 1106 | 11 | 83.85% |
+| Qwen 3.5 9B no thinking | 1093 | 190 | 82.87% |
+
+The explicit instruction and extractor changed together. The extractor
+also accepts alternate answer labels and falls back to the existing
+numeric scorer. These are separate protocol results. Keep the original
+headline series unchanged. The DFM15 checkpoint has not been rerun with
+this protocol in this experiment.
