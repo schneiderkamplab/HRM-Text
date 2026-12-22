@@ -161,3 +161,10 @@ from the CUDA checkpoint action after all 16 locks on driver 620.70.10.
 This establishes the error for Prelude only. It does not isolate a
 specific unsupported resource or establish the cause on NorPrelude.
 The complete 16-shard disk checkpoint preceded the offload attempt.
+
+Recovery completed. The scheduler exported the 50K checkpoint, completed
+1,045 inference jobs including four judge admission retries, then restored
+from disk with batch 50,001 and the expected LR. Both runs verified 3,436
+remote W&B keys on the second publication attempt. If initial verification
+times out, check the unchanged publication ID and allow the scheduler's
+idempotent retry before intervening.
