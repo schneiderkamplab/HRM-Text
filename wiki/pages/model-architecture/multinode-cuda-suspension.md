@@ -4,7 +4,7 @@ title: Fixed-membership multi-node CUDA suspension
 description: Opt-in global rank quiescence, SSH-controlled offload and restore, and qualification-gated scheduler integration.
 tags: [training, multinode, cuda, checkpointing, operations]
 status: draft
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 confidence: high
 ---
 # Fixed-membership multi-node CUDA suspension
@@ -123,3 +123,23 @@ call still held its lock. The repository launcher now unwinds the wait
 before terminating and reaping the child and dedicated KVS. The CPU test
 `tests/test_multinode_launcher_exit.py` covers SIGTERM and SIGINT. This
 change has not been installed over the active trainers' launchers.
+
+## NorPrelude 50K on 2026-12-22
+
+All 16 locks succeeded. Rank 0's first CUDA checkpoint action exited 1
+at 13:54 CET. The old controller discarded the captured diagnostic in
+the SSH traceback, so the underlying driver error remains unknown.
+The complete regular 50K checkpoint and backup survived. The bounded
+scheduler recovery loop retired the generation, checked both nodes and
+released the evaluation block for export. The old cluster launcher again
+waited 120 seconds on shutdown.
+
+Superseding the 2026-12-21 deployment note, both DFM16 campaigns now
+load the corrected launcher and controller from their individual
+`cuda-1222` directories through `suspend_entry.py` for newly started
+cluster and controller processes only. Each directory includes
+`entry.original`. This preserves the live trainers, frozen source trees
+and scheduler authority. The controller now forwards bounded tool
+output with action failures. A running cluster parent retains its
+original shutdown behavior until the next launch. Qualification of
+CUDA offload still requires an observed successful production cycle.

@@ -35,7 +35,15 @@ class CudaBackend:
         args = [self.executable, '--action', action, '--pid', str(pid)]
         if action == 'lock':
             args += ['--timeout', '60000']
-        run(args, timeout=self.action_timeout)
+        try:
+            run(args, timeout=self.action_timeout)
+        except subprocess.CalledProcessError as error:
+            # SSH workers forward the traceback, but CalledProcessError hides output.
+            for stream in ("stdout", "stderr"):
+                detail = getattr(error, stream)
+                if detail:
+                    error.add_note(f"cuda-checkpoint {stream}: {detail[-3000:]}")
+            raise
 
     def memory(self):
         output = run(['nvidia-smi', '--query-compute-apps=pid,gpu_uuid,used_gpu_memory',
