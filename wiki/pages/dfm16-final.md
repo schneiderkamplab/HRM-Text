@@ -4,7 +4,7 @@ title: DFM16 local research edition of December 17
 description: Data qualification, release location, Faroese substitutions, story exclusions and verification.
 tags: [dfm16, data-quality, multilingual]
 status: draft
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 confidence: high
 ---
 # DFM16 local research edition of December 17
@@ -342,3 +342,35 @@ matches NorPrelude except for base snapshot and run-specific identities
 and paths. Both warm up for 1,000 updates to 2e-5 and decay by cosine to
 2e-6 at step 513,739 on the same packs. The existing NorPrelude run on
 port 2201 continues independently.
+
+## GSM8K format audit at 50K, 2026-12-22
+
+The three Prelude runs have the same 1,319 GSM8K questions and references.
+The scheduler uses the bare question and 512 output tokens. The direct
+condition is ignored by OpenAIEngine. The scorer expects a boxed number
+or a wholly numeric response after stripping currency and commas. The
+external Qwen comparison uses a different explicit final-integer prompt
+and extractor. Treat its GSM8K comparisons as protocol-dependent.
+
+| 50K | Correct | Invalid | Exact Final Conclusion heading | Extra correct with bold fallback |
+|---|---:|---:|---:|---:|
+| Prelude DFM15-decontaminated | 1134 | 66 | 0 | 14 |
+| Prelude DFM16-European | 591 | 668 | 269 | 519 |
+| NorPrelude DFM16-European | 480 | 768 | 382 | 605 |
+
+Diagnostic only. On originally invalid responses take the last single-line
+Markdown bold span, remove commas, require exactly one signed decimal or
+integer and compare its value to gold. This can extract intermediate values.
+Keep the official scores separate. All occurrences of the heading in the
+two European runs were invalid under the official parser.
+
+Epoch-zero response offsets mapped to source ranges show unchanged
+GSM-Symbolic draws (3,425 English and 10,500 Danish). In the converted
+store all 3,799 English source responses used boxes and all 2,100 Danish
+ones used four hashes. Neither used the heading. The new UltraData-SFT-2605
+source contributes 7,764,412 European epoch draws. Replaying the 16-way
+pack allocator through 50K consumed 32,784,546 draws. Matching original
+response offsets to UltraData conversion indexes found 47,823 distinct
+responses with the exact heading token sequence [7371, 27687, 155044]
+among 756,743 matched UltraData rows. This is a plausible source of
+style transfer. A controlled ablation would be needed for attribution.
