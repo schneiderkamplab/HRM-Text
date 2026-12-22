@@ -143,3 +143,21 @@ and scheduler authority. The controller now forwards bounded tool
 output with action failures. A running cluster parent retains its
 original shutdown behavior until the next launch. Qualification of
 CUDA offload still requires an observed successful production cycle.
+
+NorPrelude completed all 1,045 inference jobs. On the first cold launch,
+54 GPU admission timeouts preceded server readiness. Four more waited
+for generator and judge capacity while generator-only leases occupied
+the GPUs. Retry only failed admission rows through the scheduler after
+compatible capacity opens. All 58 passed on retry. The scheduler resumed
+from disk at batch 50,001 with continuous LR on 16 GPUs while CPU
+publication continued. Its second publication attempt verified 3,436
+remote keys against the existing receipt. Pending teardown rows do not
+gate training.
+
+## Prelude DFM16-European 50K on 2026-12-22
+
+The new diagnostics captured rank 0 returning “operation not supported”
+from the CUDA checkpoint action after all 16 locks on driver 620.70.10.
+This establishes the error for Prelude only. It does not isolate a
+specific unsupported resource or establish the cause on NorPrelude.
+The complete 16-shard disk checkpoint preceded the offload attempt.
