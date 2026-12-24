@@ -4,7 +4,7 @@ title: Prelude low-LR continuation on one eight-GPU Mimir node
 description: Qualified CPU state migration, preserved virtual packs, and scheduler-gated GPU qualification after Mini epoch three.
 status: draft
 confidence: high
-last_updated: 2026-12-21
+last_updated: 2026-12-24
 ---
 # Prelude single-node migration
 
@@ -409,3 +409,29 @@ GPU fields are count, minimum and maximum occupied MiB and mean utilization
 percentage per node. The sampler is read-only with respect to the campaign.
 Investigate alerts in context before intervening. The scheduler and its
 recovery loop own training. The sampler alone does not perform repairs.
+
+## DFM15 continuation on DFM from 280K, December 24
+
+The December 21 two-node DFM15 placement was superseded at step 280,000.
+Keep the Mimir return263 plan held. Both remote clusters run DFM16-European.
+The DFM host runs DFM15-decontaminated on eight B200s under the
+[new SQLite plan](../../../logs/repairs/prelude-dfm15-return280/plan/plan.tsv).
+The previous local plan remains stopped at 263,500. Only the new plan owns
+the continuation and writes future checkpoints to the existing
+`checkpoints/hrm/prelude-sft-lr2e5-decontaminated-dfm` directory.
+
+All 19 files in the Mimir 280K backup receipt and all five epoch indexes
+passed SHA-256 verification. The [CPU check](../../../logs/repairs/prelude-dfm15-return280/verify.py)
+validated all 399 AdamW counters at 280,000. The eight-rank trainer restored
+the exact epoch-1 row cursor 213,387,815 and advanced through 280,003.
+The saved batch count 491,000 is approximate. Use row-cursor resume.
+Two accumulation passes preserve 16 virtual packs of 16,384 tokens each.
+The original schedule ends at 531,827. Suspension boundaries are 300K
+through 500K every 50K, followed by final evaluation at epoch end.
+
+The local scheduler database is `/var/tmp/prelude-dfm15-return280/jobs.sqlite`.
+The shared plan retains its SQLite backup. The active training log is
+`logs/repairs/prelude-dfm15-return280/control/training.log`.
+Metrics and W&B relay receipts continue in
+`logs/repairs/prelude-decontaminated-dfm`. The gap in that local metrics
+file from 263,501 through 280,000 was trained on Mimir.
