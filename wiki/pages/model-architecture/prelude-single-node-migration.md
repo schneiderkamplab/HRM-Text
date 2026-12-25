@@ -4,7 +4,7 @@ title: Prelude low-LR continuation on one eight-GPU Mimir node
 description: Qualified CPU state migration, preserved virtual packs, and scheduler-gated GPU qualification after Mini epoch three.
 status: draft
 confidence: high
-last_updated: 2026-12-24
+last_updated: 2026-12-25
 ---
 # Prelude single-node migration
 
@@ -448,3 +448,18 @@ population reader. The manifest names their equivalent `wandb_metrics.json`
 files. Recomputing with the v3 headline and DFM14 multilingual population
 scripts reproduced the published 100K aggregates exactly. At 50K, coverage
 was 396/396 and the six-language Scandinavian mean was 74.38.
+
+## NorPrelude DFM16-European comparison, December 25
+
+The six-track Scandinavian score fell from 76.27 at 150K to 74.61 at
+200K. Using each task's normalized difference divided by the number of
+tasks in its language and by six, EuroEval grammatical acceptability
+contributed −1.032 points and named-entity recognition −0.775. All other
+tasks combined contributed +0.147. Source reports are under
+`logs/training/norprelude-dfm16-european/evals/step_{150000,200000}/rows/*2198-average/population_metrics.json`
+on Mimir. Each of ScaLA nb, nn, sv and NorNE nb, nn had 1,634 matching
+outgoing requests excluding model name and one-token probes. ScaLA nb
+and sv each had one additional request at one checkpoint. NorNE Bokmål
+micro-F1 fell 47.85 to 38.72 while F1 excluding MISC rose 66.23 to 70.28.
+The proxy logs retain requests. These comparisons alone cannot separate
+output parsing from prediction errors.
