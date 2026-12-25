@@ -435,3 +435,16 @@ The shared plan retains its SQLite backup. The active training log is
 Metrics and W&B relay receipts continue in
 `logs/repairs/prelude-decontaminated-dfm`. The gap in that local metrics
 file from 263,501 through 280,000 was trained on Mimir.
+
+## Reconstructing the DFM15 50K comparison, December 25
+
+The remote 50K publication directory has a manifest but lacks a consolidated
+metrics file. Use the 440 available merge inputs under Mimir
+`logs/training/prelude-sft-lr2e5-decontaminated/evals/step_50000` and the
+[completed DFM idiom merge](../../../logs/repairs/prelude-idioms-before-100k/prelude-sft-lr2e5-decontaminated/evals/step_50000/dfm_log_root/generative_talemaader/merged_metrics.json)
+covering all 808 examples. The remote idiom directory alone has five shards.
+Include the English and Danish IFEval `merged_metrics.json` files for the
+population reader. The manifest names their equivalent `wandb_metrics.json`
+files. Recomputing with the v3 headline and DFM14 multilingual population
+scripts reproduced the published 100K aggregates exactly. At 50K, coverage
+was 396/396 and the six-language Scandinavian mean was 74.38.
