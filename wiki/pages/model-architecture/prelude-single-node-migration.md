@@ -4,7 +4,7 @@ title: Prelude low-LR continuation on one eight-GPU Mimir node
 description: Qualified CPU state migration, preserved virtual packs, and scheduler-gated GPU qualification after Mini epoch three.
 status: draft
 confidence: high
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 ---
 # Prelude single-node migration
 
@@ -463,3 +463,22 @@ and sv each had one additional request at one checkpoint. NorNE Bokmål
 micro-F1 fell 47.85 to 38.72 while F1 excluding MISC rose 66.23 to 70.28.
 The proxy logs retain requests. These comparisons alone cannot separate
 output parsing from prediction errors.
+
+## DFM15 evaluation client imports on 2026-12-26
+
+At 350K the eight local servers stopped receiving requests after 87 jobs.
+108 evaluation clients were waiting in `folio_wait_bit_common`. Their
+`/proc/<pid>/io` read counts increased and open files moved through
+`inspect_evals` metadata and Python bytecode on shared storage. Check
+those signals alongside server throughput before considering recovery.
+The following read-only cache warmup ran from the repo root during the
+delay. Requests resumed and completed jobs rose to 148 without restarting
+the servers. The timing alone does not establish how much time it saved.
+
+```bash
+(
+  cd dfm-evals/.venv/lib/python3.13/site-packages || exit 1
+  find inspect_evals -type f -print0 | xargs -0 -P 12 -n 16 cat >/dev/null
+  find . -name '*.pyc' -print0 | xargs -0 -P 16 -n 16 cat >/dev/null
+)
+```
