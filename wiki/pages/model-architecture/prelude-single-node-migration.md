@@ -4,7 +4,7 @@ title: Prelude low-LR continuation on one eight-GPU Mimir node
 description: Qualified CPU state migration, preserved virtual packs, and scheduler-gated GPU qualification after Mini epoch three.
 status: draft
 confidence: high
-last_updated: 2026-12-26
+last_updated: 2026-12-28
 ---
 # Prelude single-node migration
 
@@ -482,3 +482,19 @@ the servers. The timing alone does not establish how much time it saved.
   find . -name '*.pyc' -print0 | xargs -0 -P 16 -n 16 cat >/dev/null
 )
 ```
+
+## DFM15 explicit disk stop at 408K (2026-12-28)
+
+The user stopped local DFM15 after the 400K evaluations. This supersedes
+automatic continuation on DFM. Leave both `plan/stop.request` and
+`control/stop.request` under `logs/repairs/prelude-dfm15-return280/`
+in place until authorized to resume. The supervisor exited and all eight
+GPUs were released. There is no suspended process to restore.
+
+The committed tag is `ephemeral_step_408000` under
+`checkpoints/hrm/prelude-sft-lr2e5-decontaminated-dfm` with eight shards,
+epoch 1, batch 747000 and global row cursor 310951497. The scheduler
+marked the 450K train row failed because the stop preceded that boundary.
+For an authorized continuation, verify the disk tag and cursor and requeue
+that train row through the scheduler before dispatch. The two remote
+DFM16-European plans remain independent.
