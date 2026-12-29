@@ -4,7 +4,7 @@ title: Training Continuity Across Evaluations
 description: Evaluation and administrative failures must not strand the next training segment.
 status: stable
 confidence: high
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 tags: [training, scheduler, operations, recovery]
 ---
 # Training Continuity Across Evaluations
@@ -761,3 +761,22 @@ A new EuroEval working cache can be empty even when Hub snapshots are staged. Th
 New shared-pool runners launch the CPU-only [standard client](../../eval_scheduler/eval_scheduler/runtime.py) under the existing job CPU allocation before waiting for replica admission. The [OpenAI engine](../../evaluation/engines.py) prepares the shard, prompts and token budgets first. A per-process stdin pipe supplies the assigned endpoint and served model only after admission. Failed admission closes the pipe and cleans up the child. No preparation cache crosses jobs. Standalone, DFM and EuroEval clients keep their existing launch order.
 
 A local HTTP comparison on a two-example BoolQ shard confirmed zero requests before admission and identical request payloads on both paths. Actual startup savings depend on CPU contention. The running A3–D3 schedulers predate this change. In those runs, separate mid-generation pauses of approximately 40 seconds on GPUs 5–7 coincided with Triton convolution and packed decode JIT warnings despite hundreds of active requests. All three recovered without intervention. Startup overlap does not address these pauses.
+
+## DFM16-European recovery at 450K (2026-12-29)
+
+Both Prelude jobs reached 450K. A shared Mimir W&B login had valid
+credentials but lacked access to the project. HTTP 403 at rank-zero
+initialization exhausted scheduler retries and prematurely completed
+future administrative rows. Verify read access to each actual run before
+relying on a login. Check both train rows (500000 and 513739), their
+terminal GPU dependencies, and any early barriers or teardowns when
+repairing these plans. Preserve explicit holds and claimed jobs.
+
+The restored trainers use offline W&B from the complete 450K disk tags.
+Under each remote run directory, `relay.py` and `remote_publish.py`
+forward training rows after 450000 from `metrics.jsonl` through the
+per-run writer lock and TrainingWandbLogger until step 513739.
+Check `relay.json`, `training-receipt.json`, and the remote train/step.
+Avoid an additional online trainer writer or a duplicate offline sync.
+Evaluation publication stays with the scheduler. After access returned,
+both 450K publications verified 3,436 remote keys each.
