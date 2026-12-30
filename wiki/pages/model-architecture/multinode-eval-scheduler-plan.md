@@ -4,7 +4,7 @@ title: Multi-Node Evaluation Scheduler Plan
 description: Coordinator-worker design for safe multi-node evaluation, persistent vLLM reuse, cluster training handoff, and aggregate monitoring.
 tags: [evaluation, scheduler, multi-node, vllm, monitoring, operations]
 status: draft
-last_updated: 2026-11-30
+last_updated: 2026-12-30
 confidence: high
 ---
 # Multi-Node Evaluation Scheduler Plan
@@ -479,3 +479,13 @@ Raw results, repeatable runner and summary are saved on DFM under
 `logs/analysis/mimir2-rdma-20261130/`. Server logs' “Data ex. method: Ethernet”
 refers to connection setup; test transport explicitly reports IB and uses RDMA
 Write, so that label does not mean a TCP data-plane measurement.
+
+## DFM16 to DFM17 handoff (2026-12-30)
+
+Both DFM16 European coordinators reported `Foreign GPU processes during
+eval-pool drain` after the last report. Each SQLite plan had all 24,255 jobs
+done. The DFM17 trainers had acquired the released GPUs during CPU publication.
+Before intervening, match every GPU PID on both hosts to the successor run,
+verify the old plan and publication receipts, and check new training steps
+in metrics and W&B. Leave verified successor processes alone. Investigate
+unknown owners separately. Keep CPU publication independent of GPU admission.
