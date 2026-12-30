@@ -4,7 +4,7 @@ title: SQLite-coordinated multi-node evaluations
 description: Single SQLite coordinator dispatches token-owned eval clients to node-local persistent server pools.
 tags: [evaluation, multinode, scheduler, operations]
 status: draft
-last_updated: 2026-12-04
+last_updated: 2026-12-30
 confidence: high
 ---
 # SQLite-coordinated multi-node evaluations
@@ -237,3 +237,30 @@ External HF publication manifests identify the pinned snapshot using
 the revision directory and config before assembling metrics. Native checkpoint
 publications still require their trainer state. Marianna validated 5,174
 metric entries from 450 source artifacts.
+
+## DFM17 MBPP recovery on Mimir (2026-12-30)
+
+The Dec 5 stdin workaround above is superseded for MBPP. On Prelude 5K,
+shard index 3 hit the OS argument limit at sample 315/320. Switching to
+`python -` exposed a second failure at 317/320. On early parser exit,
+Inspect could still be writing stdin and raised `anyio.BrokenResourceError`.
+The shared Mimir installation in
+`dfm-evals/.venv/lib/python3.13/site-packages/inspect_evals/mbpp/mbpp.py`
+now reads the entire UTF-8 input before compiling. Preserve the sandbox,
+timeout, generated program and assertions when reapplying after upgrades.
+
+```python
+result = await sandbox().exec(
+    cmd=["python", "-c", "exec(compile(__import__('sys').stdin.buffer.read().decode('utf-8'), '<string>', 'exec'))"],
+    input=code,
+    timeout=VERIFY_TIMEOUT,
+)
+```
+
+Tested valid and invalid 500 KB inputs with Inspect's subprocess wrapper.
+The NorPrelude scheduler ran the repair during the 15K pause with the
+original Prelude 5K HF export. All 320 samples completed. Verify the server
+model path, checkpoint receipt, sample IDs, scores, absence of sample errors
+and archive checksum before reconciling a failed source row. The receipt is
+`logs/training/prelude-dfm17-post/mbpp-repair-proof.json`. Count the extra
+`repair-prelude-` row separately from NorPrelude's own 385 inference jobs.
