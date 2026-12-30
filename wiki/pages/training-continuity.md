@@ -4,7 +4,7 @@ title: Training Continuity Across Evaluations
 description: Evaluation and administrative failures must not strand the next training segment.
 status: stable
 confidence: high
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 tags: [training, scheduler, operations, recovery]
 ---
 # Training Continuity Across Evaluations
@@ -780,3 +780,18 @@ Check `relay.json`, `training-receipt.json`, and the remote train/step.
 Avoid an additional online trainer writer or a duplicate offline sync.
 Evaluation publication stays with the scheduler. After access returned,
 both 450K publications verified 3,436 remote keys each.
+
+## DFM17-post handoffs from DFM16-European (2026-12-30)
+
+On Mimir each `logs/training/{prelude,norprelude}-dfm17-post/handoff.log`
+tracks a separate scheduler waiting for the corresponding DFM16 final GPU
+evaluations, disk checkpoint, loader checks, free GPUs and release of
+holds. Keep each non-EMA HF step_513739 export for fresh AdamW training.
+Warm up 1,000 steps to 1e-5 then cosine decay to 1e-6 at 150K.
+
+Use DFM `data/dfm17/post/150k/` with weighted order and every target.
+`logs/repairs/dfm17post/` converts, checks label lengths, replays all
+2.4M lanes and stages `/dev/shm/dfm17-post-150k`. Each plan has 11,942
+rows. At 5K, 10K, 15K, 20K, 25K, 75K and 125K, 385 jobs cover 123
+English and North Germanic benchmarks including seven ScaLA tracks.
+50K, 100K and 150K use all 441 benchmarks (1,045 jobs).
