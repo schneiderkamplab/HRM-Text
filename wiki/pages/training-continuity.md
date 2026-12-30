@@ -784,9 +784,9 @@ both 450K publications verified 3,436 remote keys each.
 ## DFM17-post handoffs from DFM16-European (2026-12-30)
 
 On Mimir each `logs/training/{prelude,norprelude}-dfm17-post/handoff.log`
-tracks a separate scheduler waiting for the corresponding DFM16 final GPU
-evaluations, disk checkpoint, loader checks, free GPUs and release of
-holds. Keep each non-EMA HF step_513739 export for fresh AdamW training.
+tracks the wait for DFM16 final GPU evals, loader checks, free GPUs and
+released holds. Dec 30 supersedes the SFT export plan. Each run uses its
+original pretrained base, fresh AdamW and a W&B ID matching its directory.
 Warm up 1,000 steps to 1e-5 then cosine decay to 1e-6 at 150K.
 
 Use DFM `data/dfm17/post/150k/` with weighted order and every target.
