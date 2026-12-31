@@ -4,7 +4,7 @@ title: SQLite-coordinated multi-node evaluations
 description: Single SQLite coordinator dispatches token-owned eval clients to node-local persistent server pools.
 tags: [evaluation, multinode, scheduler, operations]
 status: draft
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 confidence: high
 ---
 # SQLite-coordinated multi-node evaluations
@@ -264,3 +264,20 @@ model path, checkpoint receipt, sample IDs, scores, absence of sample errors
 and archive checksum before reconciling a failed source row. The receipt is
 `logs/training/prelude-dfm17-post/mbpp-repair-proof.json`. Count the extra
 `repair-prelude-` row separately from NorPrelude's own 385 inference jobs.
+
+## DFM17 dual loss of contact (2026-12-31)
+
+Both runs had published through 25K. Last W&B heartbeats at 08:52 CET
+reported history steps 33,863 for Prelude and 31,401 for NorPrelude.
+Both SSH endpoints timed out at the 09:03 and 09:20 checks. W&B reported
+both as crashed. These observations cannot establish process death or the
+latest complete disk checkpoint. Verify old ownership and holds before
+scheduler recovery. Preserve the two DFM17 W&B IDs.
+
+On a replacement pair check the shared scheduler backup against actual
+publication receipts. Restore each node's local data cache with the
+DFM17 cache verifier before launch. The DFM operator helper
+`logs/repairs/dfm17post/check_resume.py CHECKPOINT_DIRECTORY TAG` checks
+DCP extents, 399 AdamW counters and the cursor. Its common checks passed
+on the local 408K DFM15 ephemeral checkpoint. DFM17-specific checks still
+require access to Mimir storage.
