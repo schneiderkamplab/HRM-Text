@@ -315,3 +315,21 @@ on Prelude's terminal training, wait, export and inference rows. Publication
 runs independently. Check the current database via `plan/database.json` and
 the trainer logs under each run's `control/disk/`. Do not relaunch the
 archived shim attempt.
+
+### DFM17-post local epoch extension (2027-01-02)
+
+The 50K endpoint above is superseded for both models. The same DFM SQLite
+runner now alternates Prelude then NorPrelude at 50K, 75K, 100K, 125K and
+150K. Each run resumes its own previous regular disk checkpoint after 50K.
+The 75K and 125K blocks select 123 benchmarks including seven ScaLA tasks.
+The other three blocks use the full suite. CPU publication and checksummed
+backups proceed independently of the GPU handoff.
+
+Under `logs/repairs/dfm17post/local50/`, `extend.py` was a one-time import
+that preserved the running claim. The combined plan passed preflight for
+16,274 rows. Use `plan/plan.snapshot.tsv` for the extended definitions,
+`plan/database.json` for live state and `watch_epoch.log` for two-minute
+samples. The original TSV covers only 50K. Each run has separate backup
+workers for 50K and later checkpoints. Verify receipts under
+`backups/<run>/step_<step>.json` and each evaluation's
+`publication/published.json` before declaring completion.
