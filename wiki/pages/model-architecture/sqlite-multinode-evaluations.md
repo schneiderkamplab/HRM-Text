@@ -4,7 +4,7 @@ title: SQLite-coordinated multi-node evaluations
 description: Single SQLite coordinator dispatches token-owned eval clients to node-local persistent server pools.
 tags: [evaluation, multinode, scheduler, operations]
 status: draft
-last_updated: 2026-12-31
+last_updated: 2027-01-02
 confidence: high
 ---
 # SQLite-coordinated multi-node evaluations
@@ -281,3 +281,37 @@ DFM17 cache verifier before launch. The DFM operator helper
 DCP extents, 399 AdamW counters and the cursor. Its common checks passed
 on the local 408K DFM15 ephemeral checkpoint. DFM17-specific checks still
 require access to Mimir storage.
+
+## DFM17 local 50K recovery (2027-01-02)
+
+This supersedes the December 31 access blocker. The UCloud job API returned
+SUCCESS for both retired Mimir jobs. No source compute instance was needed.
+A short-lived [platform token](https://platform.cloud.sdu.dk/overview/platform-api-tokens.html)
+in the Mimir workspace allowed listing drives via GET
+`/api/files/collections/browse`, enumerating native checkpoint files via GET
+`/api/files/browse` with sizes and obtaining individual transfer endpoints
+via POST `/api/files/download`. Do not log tokens or transfer URLs.
+The DFM operator scripts are under `logs/repairs/dfm17post/local50/`.
+The incoming directories contain the original configuration, metadata,
+optimizer state and 16 shards per model. The latest complete checkpoints were
+
+| Run | Step | Next row cursor | Shifted tokens consumed |
+|---|---:|---:|---:|
+| prelude-dfm17-post | 33,500 | 22,743,494 | 8,781,824,000 |
+| norprelude-dfm17-post | 31,000 | 21,040,535 | 8,126,464,000 |
+
+Both passed the DCP extent check, all 399 AdamW counters, topology contract
+and cursor verification. The local dataset is a checksum-verified copy of
+`data/dfm17/post/prelude150k/dataset` in `/dev/shm/dfm17-post-150k`. Remap
+only the tokenizer paths in the RAM copy after verification. The original
+dataset and checkpoints stay unchanged.
+
+The prior CUDA shim under `/work/dfm/tmp` was absent. The initial scheduler
+attempt stopped before trainer entry. Use the local SQLite disk-resume plan
+for these terminal segments. It runs eight ranks with two accumulation steps,
+16 virtual packs, unchanged 150K cosine schedules and the existing W&B IDs.
+Each segment stops at 50K and has 1,045 GPU evaluation jobs. NorPrelude waits
+on Prelude's terminal training, wait, export and inference rows. Publication
+runs independently. Check the current database via `plan/database.json` and
+the trainer logs under each run's `control/disk/`. Do not relaunch the
+archived shim attempt.
